@@ -1,75 +1,458 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agostino Contemi</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link href='https://fonts.googleapis.com/css?family=JetBrains Mono' rel='stylesheet'>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <style>
-      #loading-screen {
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%; height: 100%;
-        background-color: black;
-        color: #0ff;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 1.5rem;
-        z-index: 50;
-        flex-direction: column;
-      }
-    </style>
-    <script type="module" crossorigin src="/assets/index-Bi_eAE_a.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CYU8E253.css">
-  </head>
-  <body>
-    
-    <div id="tooltip" style="
-    position: absolute;
-    pointer-events: none;
-    background: rgba(0,0,0,0.8);
-    color: #0ff;
-    padding: 6px 10px;
-    border-radius: 4px;
-    font-family: sans-serif;
-    font-size: 14px;
-    display: none;
-    white-space: nowrap;
-    z-index: 10;
-    ">
-    </div>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agostino Contemi · AI for healthcare</title>
+<meta name="description" content="Agostino Contemi, computer science engineer in Milan. I develop reliable, explainable AI models that doctors can trust and use in clinical practice.">
+<meta property="og:title" content="Agostino Contemi">
+<meta property="og:description" content="Reliable, explainable AI models for clinical practice.">
+<meta property="og:url" content="https://ago19pc.github.io/">
+<meta name="theme-color" content="#04060a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2304060a%27/%3E%3Cpath d=%27M14 7c-3 0-4 4-3 9s-1 8 1 9 3-4 3-9 1-9-1-9zM18 7c3 0 4 4 3 9s1 8-1 9-3-4-3-9-1-9 1-9z%27 fill=%27%233ff0d0%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04060a;--ink:#e9eef2;--dim:#8a96a3;--acc:#3ff0d0;--hot:#ff5a7a;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+::selection{background:var(--acc);color:#02110d}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#gl{z-index:0}#fib{z-index:1;pointer-events:none}#ov{z-index:1;pointer-events:none}#nn{z-index:1;pointer-events:none}
+.veil{position:fixed;inset:0;pointer-events:none;z-index:2;background:linear-gradient(90deg,rgba(4,6,10,.94) 0%,rgba(4,6,10,.6) 36%,rgba(4,6,10,0) 56%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);font-size:14px}
+nav b{font:600 15px Sora,sans-serif}
+nav div{display:flex;gap:24px}
+nav a{color:var(--dim);text-decoration:none;position:relative;transition:color .2s}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on::after{transform:none}
+main{position:relative;z-index:3}
+section{min-height:100vh;display:flex;align-items:center;padding:120px clamp(20px,6vw,96px)}
+.panel{max-width:540px}
+.tag{font:500 12px 'IBM Plex Mono',monospace;color:var(--acc);margin-bottom:20px;display:flex;gap:10px;align-items:center}
+.tag::before{content:"";width:22px;height:1px;background:var(--acc)}
+h1{font:300 clamp(46px,7.4vw,104px)/.95 Sora,sans-serif;letter-spacing:-.04em;margin:0 0 26px}
+h1 span{display:block;font-weight:600}
+h2{font:300 clamp(34px,4.6vw,60px)/1.02 Sora,sans-serif;letter-spacing:-.03em;margin:0 0 28px}
+p{margin:0 0 16px;color:#c3ccd5}
+.lede{font-size:19px;color:var(--ink);max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);text-decoration:none;font-weight:500;transition:background .2s,color .2s,transform .15s var(--ease)}
+.btn.fill{background:var(--acc);color:#02110d}
+.btn:hover{background:var(--acc);color:#02110d}
+.btn.fill:hover{background:#fff;border-color:#fff}
+.btn:active{transform:scale(.97)}
+.study{padding:22px 0;border-top:1px solid rgba(255,255,255,.12)}
+.study .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font:12px 'IBM Plex Mono',monospace;color:var(--dim);margin-bottom:6px}
+.study .meta b{color:var(--acc);font-weight:500}
+.study h3{font:400 24px/1.2 Sora,sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.study p{font-size:15px;margin:0}
+blockquote{margin:0 0 26px;font:300 clamp(24px,2.8vw,36px)/1.2 Sora,sans-serif;color:#fff;letter-spacing:-.02em}
+.evans{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;font-size:14px;color:#aeb9c4;margin:22px 0 4px;padding:16px 18px;border:1px solid rgba(63,240,208,.3);border-radius:10px;background:rgba(63,240,208,.04)}
+.evans b{font:500 13px 'IBM Plex Mono',monospace;color:var(--acc)}
+.link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
+.link::after{content:" →";display:inline-block;transition:transform .2s var(--ease)}
+.link:hover::after{transform:translateX(4px)}
+.feat{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:20px;margin:0 0 22px;border:1px solid rgba(255,90,122,.35);border-radius:14px;background:linear-gradient(135deg,rgba(255,90,122,.1),rgba(63,240,208,.04));color:inherit;text-decoration:none;transition:border-color .3s,transform .3s var(--ease)}
+.feat:hover{border-color:var(--hot);transform:translateY(-2px)}
+.feat .fk{font:500 12px 'IBM Plex Mono',monospace;color:var(--hot);margin-bottom:6px}
+.feat h3{font:400 26px/1.15 Sora,sans-serif;margin:0 0 8px;letter-spacing:-.015em}
+.feat p{font-size:15px;margin:0 0 12px}
+.fm{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.fm span{font:12px 'IBM Plex Mono',monospace;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.2)}
+.fl{font-size:14px;color:var(--ink);border-bottom:1px solid var(--hot)}
+.fl::after{content:" →"}
+.kgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-self:start;aspect-ratio:1}
+.kgrid i{border-radius:3px;background:rgba(255,255,255,.08);transition:background .5s var(--ease),transform .5s var(--ease)}
+@media(max-width:560px){.feat{grid-template-columns:1fr}.kgrid{width:112px}}
+.mid{display:grid;gap:10px;margin:0 0 18px}
+.pm{display:block;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08);color:inherit;text-decoration:none;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.pm:hover,.pm:focus-visible{border-color:rgba(255,90,122,.5);background:rgba(255,90,122,.06);transform:translateY(-1px);outline:none}
+.pm .pk{font:12px 'IBM Plex Mono',monospace;color:var(--dim)}
+.pm h3{font:400 21px/1.2 Sora,sans-serif;margin:2px 0 4px;letter-spacing:-.01em}
+.pm h3 small{font:12px 'IBM Plex Mono',monospace;color:var(--acc);margin-left:6px}
+.pm p{font-size:14px;margin:0 0 4px;color:#aeb9c4}
+.pm .fl{font-size:13px}
+.proj{list-style:none;padding:0;margin:0}
+.proj li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12);cursor:crosshair;transition:padding .3s var(--ease),background .3s}
+.proj li:hover,.proj li:focus-visible{padding-left:14px;background:linear-gradient(90deg,rgba(255,90,122,.12),transparent 70%);outline:none}
+.proj strong{font:400 16px Sora,sans-serif;transition:color .2s}
+.proj li:hover strong{color:var(--hot)}
+.proj em{font:normal 12px 'IBM Plex Mono',monospace;color:var(--dim);align-self:center}
+.proj span{grid-column:1/-1;font-size:14px;color:#9eabb8}
+.proj a{color:inherit;text-decoration:none}
+.hint{font:12px 'IBM Plex Mono',monospace;color:var(--hot);margin:-12px 0 18px}
+.langs{display:grid;gap:10px;margin:18px 0 22px}
+.lang{display:grid;grid-template-columns:72px minmax(0,1fr) 40px;gap:12px;align-items:center;font-size:14px}
+.lang .bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;overflow:hidden}
+.lang .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff4d5e,#4dff88,#4d8bff);border-radius:2px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.in .lang .bar i{transform:scaleX(var(--w))}
+.lang em{font:normal 12px 'IBM Plex Mono',monospace;color:var(--dim)}
+dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 18px;margin:0;font-size:15px}
+dt{color:var(--dim);font:12px/1.9 'IBM Plex Mono',monospace}
+dd{margin:0}
+.hobbies{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.hobbies li{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.18)}
+#contact .mail{font:300 clamp(22px,3vw,34px) Sora,sans-serif;color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(63,240,208,.4)}
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);filter:blur(6px);transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.in .rv{opacity:1;transform:none;filter:none}
+.in .rv:nth-child(2){transition-delay:.08s}.in .rv:nth-child(3){transition-delay:.16s}.in .rv:nth-child(4){transition-delay:.24s}.in .rv:nth-child(5){transition-delay:.32s}.in .rv:nth-child(6){transition-delay:.4s}
+/* HUD */
+.hud{position:fixed;right:clamp(16px,3vw,40px);bottom:clamp(16px,3vw,32px);z-index:6;font:11px/1.7 'IBM Plex Mono',monospace;color:var(--dim);text-align:right;display:flex;gap:16px;align-items:flex-end}
+.hud .mode{color:var(--acc);font-size:12px}
+.hud svg{width:64px;height:76px}
+.series{position:fixed;right:clamp(16px,3vw,40px);top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:14px}
+.series a{display:block;width:26px;height:3px;background:rgba(255,255,255,.2);border-radius:2px;transition:width .3s var(--ease),background .3s;position:relative}
+.series a.on{width:44px;background:var(--acc)}
+.series a span{position:absolute;right:54px;top:-7px;font:11px 'IBM Plex Mono',monospace;color:var(--dim);white-space:nowrap;opacity:0;transition:opacity .2s}
+.series a:hover span,.series a.on span{opacity:1}
+.series a.on span{color:var(--acc)}
+#lens{position:fixed;z-index:6;pointer-events:none;font:11px 'IBM Plex Mono',monospace;color:var(--acc);background:rgba(4,6,10,.75);padding:3px 7px;border-radius:4px;opacity:0;transition:opacity .2s;white-space:nowrap}
+#boot{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:7;font:12px 'IBM Plex Mono',monospace;color:var(--acc);text-align:center;transition:opacity .5s;pointer-events:none}
+.scrollcue{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:6;font:11px 'IBM Plex Mono',monospace;color:var(--dim);transition:opacity .4s;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue i{width:1px;height:34px;background:linear-gradient(var(--acc),transparent);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size:12px;color:#5d6873}
+@media(max-width:900px){
+ .veil{background:linear-gradient(180deg,rgba(4,6,10,.3),rgba(4,6,10,.8) 60%)}
+ nav div,.series,.hud svg,#lens{display:none}
+ section{align-items:flex-end;padding-bottom:90px}
+ .hud{display:none}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{transition:none;opacity:1;transform:none;filter:none}.scrollcue i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="fib" aria-hidden="true"></canvas>
+<canvas id="ov" aria-hidden="true"></canvas>
+<canvas id="nn" aria-hidden="true"></canvas>
+<div class="veil"></div>
+<div id="boot">ACQUIRING · <span id="bn">000</span> / 128</div>
 
-    <div class="background"></div>
+<nav><b>Agostino Contemi</b><div><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<div class="series" aria-label="Sections"><a href="#hero"><span>Axial T1</span></a><a href="#work"><span>T2</span></a><a href="#research"><span>Morphology</span></a><a href="#projects"><span>Neural network</span></a><a href="#about"><span>Tractography</span></a><a href="#contact"><span>Ventricles</span></a></div>
 
-    <section id="hello" class="frame">
-        <div class="content" data-animation="fade">
-            <h1 class="text-center font-bold" style="font-size: min(10vh, 10vw);">Welcome to Ago's World! 🌎</h1>
-            <p>Hi my name is Ago. I'm a computer science engineer 💻 specializing in AI model 🤖 for healthcare 🏥. <br>
-                 I love playing the piano 🎹 and the guitar 🎸. <br>
-                 In my free time I enjoy riding my bike 🏍️ and travel around the world 🌎. <br>
-                 Sometimes I also edit some epic videos 📹! You can find them on my Instagram 📷 @ago_contemi, but I'll add you only if we know each other! 
-            </p>
-        </div>
-    </section>
+<main>
+<section id="hero"><div class="panel">
+ <div class="tag rv">AI for healthcare · Milan</div>
+ <h1 class="rv">Agostino <span>Contemi</span></h1>
+ <p class="lede rv">I develop reliable, explainable AI models that doctors can trust and use in clinical practice.</p>
+ <div class="btns rv"><a class="btn fill" href="#work">Start the scan</a><a class="btn" href="/docs/CV%20Contemi%20Agostino.pdf">Download CV</a></div>
+</div></section>
 
-    <h1 class="text-center font-bold" style="font-size: min(2vh, 2vw);">Play in the room below! Click on the items to see some of my activities and informations!</h1>
-  <div class="canv_wrap">
-    <canvas id="three_canvas"></canvas>
-    <div id="loading-screen" style="max-width: 100%; max-height: 100%;">
-      <p>Loading... Please wait</p>
-    </div>
-  </div>
+<section id="work"><div class="panel">
+ <div class="tag rv">Work · T2, where fluid shines</div>
+ <h2 class="rv">Where I've worked</h2>
+ <div class="study rv"><div class="meta"><b>Feb 2026 – Nov 2026</b><span>Milan</span></div><h3>Research Data Scientist<br>Istituto Neurologico Carlo Besta</h3>
+ <p>Collected data from doctors and hospital datasets, extracted features from CT and MR images, clinical records and doctors' notes, and built models explainable enough for clinical use.</p></div>
+ <div class="study rv"><div class="meta"><b>2023 – 2024</b><span>Milan</span></div><h3>Intern, AI Lab<br>Università San Raffaele</h3>
+ <p>Literature research on PubMed, public datasets, data cleaning, then building, tuning and presenting machine learning models.</p></div>
+</div></section>
 
+<section id="research"><div class="panel">
+ <div class="tag rv">Research · master's thesis</div>
+ <blockquote class="rv">Can the shape of the brain ventricles predict how a patient with normal pressure hydrocephalus responds to the tap test?</blockquote>
+ <p class="rv">My thesis at Università San Raffaele looked for the answer in the morphology of the ventricles, the fluid-filled spaces outlined on the scan.</p>
+ <div class="evans rv"><b>Fun fact</b><span>Doctors size the ventricles with the Evans index: frontal horns (A) divided by skull width (B). Above 0.3 hints at enlargement.</span></div>
+</div></section>
 
-    <footer id="footer">
-      <div class="bg-gray-800 text-white p-4" style="height: 100%; width: 100%;">
-          <p class="text-center">&copy; 2025 Ago19's Website</p>
-      </div>
-    </footer>
+<section id="projects"><div class="panel">
+ <div class="tag rv">Projects · neural network</div>
+ <h2 class="rv">Things I've built</h2>
+ <p class="hint rv">Hover a project to run it through the network.</p>
+<a class="feat rv" href="https://github.com/Ago19pc/keccak" data-h="-.3,-.15" data-o="0">
+  <div class="kgrid" id="kgrid" aria-hidden="true"></div>
+  <div><div class="fk">Featured · Post-quantum crypto</div>
+  <h3>Faster Keccak (SHA-3)</h3>
+  <p>I optimised the SHA-3 hash family, the Keccak permutation that post-quantum schemes rely on, with SIMD vector instructions on x86 and ARM. I wrote the performance-critical parts in assembly and profiled the C and assembly code to find each further gain.</p>
+  <div class="fm"><span>C</span><span>Assembly</span><span>SIMD</span><span>x86 · ARM</span></div>
+  <span class="fl">View on GitHub</span></div>
+ </a>
+ <div class="mid rv">
+  <a class="pm" href="https://github.com/Ago19pc/IS24-AM04" data-h=".3,-.2" data-o="1"><div class="pk">Java · online multiplayer</div><h3>Codex Naturalis</h3><p>I coded and deployed the board game as a 2D online card game in Java, built for maintainability, scalability and clean code.</p><span class="fl">GitHub</span></a>
+  <a class="pm" href="http://quick-share.it" data-h="-.22,.3" data-o="2"><div class="pk">React · NGINX · Docker · AWS EC2</div><h3>TaroccDrop <small>qShare</small></h3><p>Fast, reliable file sharing between any devices and operating systems, containerised with Docker and running on AWS EC2.</p><span class="fl">quick-share.it</span></a>
+  <div class="pm" tabindex="0" data-h=".25,.32" data-o="3"><div class="pk">Python · Playwright · Docker · cron</div><h3>Gym booking bot</h3><p>Books gym slots the moment they open at midnight, with a Playwright script in an Ubuntu container and a small web page to choose future slots.</p></div>
+ </div>
+ <ul class="proj rv">
+  <li tabindex="0" data-h="0,-.5" data-o="4"><a href="https://github.com/fillododi/chess"><strong>Chess</strong></a><em>Game</em></li>
+  <li tabindex="0" data-h="-.1,-.45" data-o="4"><strong>Festival database</strong><em>MySQL</em></li>
+  <li tabindex="0" data-h=".1,-.45" data-o="4"><strong>Pizzeria web app</strong><em>React · TypeScript</em></li>
+ </ul>
+</div></section>
 
-  </body>
+<section id="about"><div class="panel">
+ <div class="tag rv">About · tractography</div>
+ <h2 class="rv">Everything's connected</h2>
+ <ul class="hobbies rv"><li>Piano</li><li>Guitar</li><li>Motorbike</li><li>Travel</li><li>Video editing</li></ul>
+ <div class="langs rv">
+  <div class="lang"><span>Italian</span><div class="bar"><i style="--w:1"></i></div><em>native</em></div>
+  <div class="lang"><span>English</span><div class="bar"><i style="--w:.85"></i></div><em>C1</em></div>
+  <div class="lang"><span>Spanish</span><div class="bar"><i style="--w:.55"></i></div><em>B1</em></div>
+ </div>
+ <dl class="rv">
+  <dt>Education</dt><dd>AI for the medical field, San Raffaele, 2024 – 2026 (110)<br>Computer Science Engineering, PoliMi, 2021 – 2024 (100)</dd>
+  <dt>Stack</dt><dd>Python, PyTorch, scikit-learn, pandas, NumPy, JS/TS, React, Java, C/C++, SQL, Docker, AWS</dd>
+ </dl>
+</div></section>
+
+<section id="contact"><div class="panel">
+ <div class="tag rv">End of scan</div>
+ <h2 class="rv">Let's work together.</h2>
+ <p class="rv"><a class="mail" href="mailto:ago19pc@gmail.com">ago19pc@gmail.com</a></p>
+ <div class="btns rv"><a class="btn" href="https://www.linkedin.com/in/agostino-contemi-b0b211293/">LinkedIn</a><a class="btn" href="https://github.com/Ago19pc">GitHub</a><a class="btn" href="/docs/CV%20Contemi%20Agostino.pdf">CV</a></div>
+</div></section>
+</main>
+<footer>© 2026 Agostino Contemi · The brain on this page is generated, not a real patient's scan. · <a href="/room/" style="color:inherit">Visit my old 3D room</a></footer>
+
+<div class="hud" aria-hidden="true"><div><span class="mode" id="hm">AX · T1</span><br><span id="hs">slice 076 / 128</span><br><span id="hz">z +12.0 mm</span></div>
+<svg viewBox="0 0 64 76"><ellipse cx="32" cy="40" rx="27" ry="33" fill="none" stroke="#3a4652"/><path d="M14 30 Q32 8 50 30" fill="none" stroke="#3a4652"/><path d="M24 34 q8 -6 16 0 v10 q-8 5 -16 0z" fill="none" stroke="#3a4652"/><line id="sl" x1="2" x2="62" y1="40" y2="40" stroke="#3ff0d0"/></svg></div>
+<div id="lens"></div>
+<div class="scrollcue" id="cue"><i></i>scroll</div>
+
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=document.getElementById('gl'),fc=document.getElementById('fib'),oc=document.getElementById('ov');
+const gl=cv.getContext('webgl',{antialias:false});
+const nc=document.getElementById('nn');
+const fx=fc.getContext('2d'),ox=oc.getContext('2d'),nx=nc.getContext('2d');
+const VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+const FS=`precision highp float;
+uniform vec2 R,C,M,HS;uniform float S,Z,T,F,PR,REV,T2,ISO,SAL,GLI,DIM,PRAD,NET;
+float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+vec3 heat(float t){vec3 a=vec3(.08,.03,.3),b=vec3(.95,.2,.42),c=vec3(1.,.86,.35);return t<.5?mix(a,b,t*2.):mix(b,c,t*2.-1.);}
+void main(){
+ vec2 fc=gl_FragCoord.xy;
+ float band=floor(fc.y/5.);
+ fc.x+=GLI*(h(vec2(band,floor(T*.03)))-.5)*80.*step(.75,h(vec2(band*.37,floor(T*.05))));
+ vec2 p=(fc-C)/S;
+ vec3 q=vec3(p,Z);
+ vec3 r=vec3(.64,.8,.6);r.x*=1.-.08*smoothstep(0.,.7,q.y);
+ float e=length(q/r)-1.;
+ vec3 w=q+.035*vec3(sin(q.y*9.+q.z*4.),sin(q.x*8.-q.z*5.),0.);
+ float fold=sin(w.x*41.+sin(w.y*19.+w.z*7.)*2.)*sin(w.y*36.+sin(w.z*23.+w.x*5.)*2.)*sin(w.z*29.+w.x*13.);
+ float d=e+.05*fold*smoothstep(-.3,0.,e);
+ d+=exp(-abs(q.x)*70.)*smoothstep(.15,.4,abs(q.y+.02))*.5;
+ float e2=length(q/(r*1.09))-1.;
+ float gm=smoothstep(.0,-.012,d);
+ float wm=smoothstep(-.05,-.13,d+.025*fold)*gm;
+ float cy=q.y+.03;
+ float br=1.+.035*sin(T*.0016);
+ float cx=.05+.5*cy*cy+.12*max(cy-.1,0.);
+ float rad=(.02+.017*exp(-pow((cy-.16)/.08,2.))+.024*exp(-pow((cy+.21)/.07,2.)))*br;
+ cx*=1.+(.08-q.z)*.5;
+ float dv=length(vec2(abs(q.x)-cx,max(abs(q.z-.08)-.22,0.)*3.))-rad;
+ dv=max(dv,max(cy-.26,-.33-cy));
+ float d3=max(max(abs(q.x)-.007*br,abs(cy+.02)-.09),abs(q.z+.06)-.08);
+ dv=min(dv,d3);
+ float ven=smoothstep(.006,-.006,dv)*gm;
+ float scalp=smoothstep(.035,.0,abs(e2-.01));
+ float csf=smoothstep(.0,-.03,e2)*step(0.,d);
+ float t1=.85*scalp+.12*csf;
+ t1=max(t1,gm*(.46+.06*fold));t1=mix(t1,.8+.03*fold,wm);t1=mix(t1,.06,ven);
+ float t2=.3*scalp+.62*csf;
+ t2=max(t2,gm*(.66+.05*fold));t2=mix(t2,.44,wm);t2=mix(t2,.97,ven);
+ float v=mix(t1,t2,T2);
+ v*=1.-.12*length(p-vec2(.2,.3));
+ v*=mix(1.,.1,F)*mix(1.,.35,DIM);
+ v+=(h(gl_FragCoord.xy+floor(T*.06))-.5)*.05;
+ vec3 col=vec3(v)*mix(vec3(.93,.98,1.04),vec3(1.,.96,.92),T2);
+ vec3 acc=vec3(.25,.94,.82);
+ float il=1.-smoothstep(.0,.12,abs(fract(d*22.)-.5)*2.);
+ float il2=1.-smoothstep(.0,.2,abs(fract(dv*40.)-.5)*2.);
+ col=mix(col,col*.32+acc*il*.3*gm,ISO*.85);
+ float sd=length(p-HS);
+ float sal=exp(-sd*sd*16.)*(.75+.25*fold)+.35*exp(-max(dv,0.)*25.);
+ sal=clamp(sal*gm,0.,1.);
+ col=mix(col,col*.5+heat(sal)*sal*1.15,SAL);
+ float edge=smoothstep(.014,.0,abs(dv))*gm;
+ col+=acc*(edge*(.7+.4*ISO)+exp(-max(dv,0.)*40.)*.25*gm)*(.8+.2*sin(T*.002))*(1.-SAL*.7);
+ col+=acc*ven*.1;
+ col+=acc*edge*F*1.3;
+ float md=length(gl_FragCoord.xy-M)/PRAD;
+ float pr=smoothstep(1.,.96,md)*PR;
+ vec3 seg=vec3(.03,.04,.06);
+ if(gm>.5)seg=mix(vec3(.95,.33,.55),vec3(.98,.9,.78),wm);
+ seg=mix(seg,acc,ven);seg+=scalp*vec3(.4,.5,.9)*.6;seg+=vec3(v*.2);
+ col=mix(col,seg,pr*.85);
+ col+=acc*smoothstep(.025,0.,abs(md-.985))*PR*.9;
+ float sweep=exp(-pow((gl_FragCoord.y/R.y-fract(T*.00006))*50.,2.))*.06;
+ col+=sweep*gm;
+ col*=1.-.9*NET;
+ col*=1.-.4*length(gl_FragCoord.xy/R-.5);
+ float ry=1.-gl_FragCoord.y/R.y;
+ col*=step(ry,REV);
+ col+=acc*exp(-pow((ry-REV)*R.y/2.5,2.))*step(REV,.999)*.9;
+ gl_FragColor=vec4(col,1.);
+}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o}
+const pg=gl.createProgram();gl.attachShader(pg,sh(gl.VERTEX_SHADER,VS));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);gl.useProgram(pg);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const al=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+const U={};'R C M HS S Z T F PR REV T2 ISO SAL GLI DIM PRAD NET'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
+
+// section states: z, zoom, fade, t2, iso, sal, fib, dim
+const ids=['hero','work','research','projects','about','contact'];
+const MODES=['AX · T1','AX · T2','MORPHOLOGY · Evans','NN · inference','DTI · tractography','VENTRICLES'];
+const K=[[.28,1,0,0,0,0,0,0],[.2,.95,0,1,0,0,0,0],[.12,1.2,0,0,1,0,0,0],[.04,1.02,0,0,0,1,0,0],[-.04,.95,0,0,0,0,1,.6],[-.12,1.2,1,0,0,0,0,0]];
+const cur=K[0].slice();
+let dpr=Math.min(devicePixelRatio||1,1.5),W,H,cw,ch;
+let mx=-1e4,my=-1e4,tmx=-1e4,tmy=-1e4,probe=0,tprobe=0,rev=reduce?1:0,gli=0,lastSec=0;
+let hx=-.2,hy=.25,thx=-.2,thy=.25,hoverH=false;
+function size(){cw=innerWidth;ch=innerHeight;W=cv.width=cw*dpr;H=cv.height=ch*dpr;gl.viewport(0,0,W,H);
+ [fc,oc,nc].forEach(c=>{c.width=cw*dpr;c.height=ch*dpr});fx.setTransform(dpr,0,0,dpr,0,0);ox.setTransform(dpr,0,0,dpr,0,0);nx.setTransform(dpr,0,0,dpr,0,0)}
+size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{tmx=e.clientX;tmy=e.clientY;tprobe=e.pointerType==='mouse'?1:0;if(mx<-1e3){mx=tmx;my=tmy}});
+document.addEventListener('pointerleave',()=>tprobe=0);
+// Keccak 5x5 state: lanes light up as the permutation runs
+const kg=document.getElementById('kgrid');
+if(kg){kg.innerHTML='<i></i>'.repeat(25);const cells=[...kg.children];let st=Array.from({length:25},()=>Math.random());
+ const paint=()=>cells.forEach((c,i)=>{const v=st[i];c.style.background=v>.66?'rgba(255,90,122,'+(.35+v*.6)+')':v>.33?'rgba(63,240,208,'+(.2+v*.5)+')':'rgba(255,255,255,.08)'});
+ paint();if(!reduce)setInterval(()=>{const n=st.slice();for(let x=0;x<5;x++)for(let y=0;y<5;y++){n[y*5+x]=st[((2*x+3*y)%5)*5+y]}st=n.map((v,i)=>(v+st[(i+1)%25]*.618+(i===0?.13:0))%1);paint()},700)}
+
+// ---- neural network that the brain turns into ----
+const OUTS=['Keccak SIMD','Codex Naturalis','TaroccDrop (qShare)','Gym bot','Chess · DB · Pizzeria'];
+const LAYERS=[6,9,10,8,OUTS.length];let actO=-1;
+const NN=[],NE=[],NP=[];
+{const rr=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(5);
+ LAYERS.forEach((n,l)=>{for(let j=0;j<n;j++){const a=rr()*6.283,r=Math.sqrt(rr())*.9;
+  NN.push({l,j,tx:-.8+l*(1.2/(LAYERS.length-1)),ty:(n===1?0:.66-j*(1.32/(n-1))),ox:Math.cos(a)*.6*r,oy:Math.sin(a)*.76*r,out:[],act:0,ph:rr()*6.28,lab:l===LAYERS.length-1?OUTS[j]:''})}});
+ const byL=l=>NN.filter(n=>n.l===l);
+ for(let l=0;l<LAYERS.length-1;l++){const A=byL(l),B=byL(l+1);A.forEach(a=>B.forEach(b=>{if(rr()<(l===LAYERS.length-2?.55:.5)){const e={a,b,w:rr(),h:0};NE.push(e);a.out.push(e)}}))}
+ byL(LAYERS.length-1).forEach(o=>{if(!NE.some(e=>e.b===o)){const e={a:byL(LAYERS.length-2)[0],b:o,w:.5,h:0};NE.push(e);e.a.out.push(e)}});
+}
+const outsN=NN.filter(n=>n.lab);
+function pathTo(o){const p=[];let cur=o;while(cur.l>0){const ins=NE.filter(e=>e.b===cur);const e=ins[Math.floor(Math.random()*ins.length)];p.unshift(e);cur=e.a}return p}
+function fireOut(i){for(let k=0;k<2;k++){const p=pathTo(outsN[i]);setTimeout(()=>NP.push({p,i:0,t:0,hot:1}),k*450)}}
+let lastFire=0;
+function drawNet(k,now){
+ nx.clearRect(0,0,cw,ch);if(k<.01)return;
+ const e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+ NN.forEach(n=>{const wob=Math.sin(now*.0012+n.ph)*.008;n.x=n.ox+(n.tx-n.ox)*e;n.y=n.oy+(n.ty-n.oy)*e+wob;n.act*=.94});
+ if(now-lastFire>(actO>=0?1800:1100)&&e>.9){lastFire=now;if(actO>=0)fireOut(actO);else{const o=Math.floor(Math.random()*outsN.length);NP.push({p:pathTo(outsN[o]),i:0,t:0,hot:0})}}
+ const ea=Math.max(0,(e-.35)/.65);
+ NE.forEach(ed=>{ed.h*=.95;const[a,b]=toS(ed.a.x,ed.a.y),[c,d]=toS(ed.b.x,ed.b.y);
+  const lit=actO>=0&&ed.b===outsN[actO];
+  nx.strokeStyle=ed.h>.05||lit?'rgba(255,90,122,'+(Math.min(1,ed.h+.25)*ea)+')':'rgba(63,240,208,'+((.05+ed.w*.1)*ea)+')';
+  nx.lineWidth=ed.h>.05?1.4:.8;nx.beginPath();nx.moveTo(a,b);nx.lineTo(c,d);nx.stroke()});
+ for(let i=NP.length-1;i>=0;i--){const q=NP[i],ed=q.p[q.i];if(!ed){NP.splice(i,1);continue}
+  q.t+=reduce?1:(q.hot?.028:.035);ed.h=Math.max(ed.h,.6);
+  const x0=ed.a.x+(ed.b.x-ed.a.x)*Math.min(q.t,1),y0=ed.a.y+(ed.b.y-ed.a.y)*Math.min(q.t,1);const[px,py]=toS(x0,y0);
+  nx.fillStyle=q.hot?'#ff5a7a':'#3ff0d0';nx.shadowColor=nx.fillStyle;nx.shadowBlur=14;nx.beginPath();nx.arc(px,py,q.hot?3.2:2.4,0,7);nx.fill();nx.shadowBlur=0;
+  if(q.t>=1){ed.b.act=1;q.i++;q.t=0}}
+ NN.forEach(n=>{const[px,py]=toS(n.x,n.y);const isO=!!n.lab,on=isO&&NN.indexOf(n)===NN.indexOf(outsN[actO]);
+  const r=(isO?6:3.4)*(1+n.act*.6)*(.4+.6*e);
+  if(n.act>.05||on){nx.fillStyle='rgba(255,90,122,'+(.18*(n.act+(on?1:0)))+')';nx.beginPath();nx.arc(px,py,r*3.2,0,7);nx.fill()}
+  nx.fillStyle=on||n.act>.5?'#ff5a7a':isO?'#3ff0d0':'rgba(233,238,242,'+(.55+n.act*.45)+')';nx.beginPath();nx.arc(px,py,r,0,7);nx.fill();
+  if(isO&&e>.85&&cw>900){nx.globalAlpha=(e-.85)/.15;nx.font=(on?'500 ':'')+'13px Manrope, sans-serif';nx.fillStyle=on?'#ff5a7a':'#c3ccd5';nx.textAlign='left';nx.textBaseline='middle';nx.fillText(n.lab,px+14,py);nx.globalAlpha=1}});
+ if(e>.85&&cw>900){nx.globalAlpha=(e-.85)/.15;nx.font='11px "IBM Plex Mono", monospace';nx.fillStyle='#5d6873';nx.textAlign='center';
+  ['input','hidden','hidden','hidden','output'].forEach((t,l)=>{const[px,py]=toS(-.8+l*(1.2/(LAYERS.length-1)),-.8);nx.fillText(t,px,py)});nx.globalAlpha=1}
+}
+// hotspot from project hover
+document.querySelectorAll('.proj li,.feat,.pm').forEach(li=>{const[a,b]=li.dataset.h.split(',').map(Number);
+ const oi=+li.dataset.o;const on=()=>{thx=a;thy=b;hoverH=true;actO=oi;fireOut(oi)},off=()=>{hoverH=false;actO=-1};
+ li.addEventListener('pointerenter',on);li.addEventListener('focus',on);li.addEventListener('pointerleave',off);li.addEventListener('pointerleave',off);li.addEventListener('blur',off)});
+// reveal text
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+document.querySelectorAll('section').forEach(s=>{if(s.id!=='hero')io.observe(s)});
+// boot sequence
+const boot=document.getElementById('boot'),bn=document.getElementById('bn');
+const t0=performance.now();
+function bootDone(){boot.style.opacity=0;document.getElementById('hero').classList.add('in')}
+if(reduce)bootDone();
+
+function target(){
+ const y=scrollY+ch*.5;let i=0;const tops=ids.map(id=>document.getElementById(id).offsetTop);
+ while(i<tops.length-1&&y>tops[i+1])i++;
+ const a=tops[i],b=tops[i+1]??a+ch;let t=Math.min(Math.max((y-a)/(b-a),0),1);
+ t=t<.55?0:(t-.55)/.45;t=t*t*(3-2*t);
+ const A=K[i],B=K[Math.min(i+1,K.length-1)];
+ return{v:A.map((x,j)=>x+(B[j]-x)*t),i:t>.5?Math.min(i+1,K.length-1):i};
+}
+// geometry helpers (brain coords -> CSS px)
+let Cx,Cy,Sc;
+const toS=(bx,by)=>[Cx+bx*Sc,Cy-by*Sc];
+const vcx=cy=>.05+.5*cy*cy+.12*Math.max(cy-.1,0),vrad=cy=>.02+.017*Math.exp(-(((cy-.16)/.08)**2))+.024*Math.exp(-(((cy+.21)/.07)**2));
+function venHalf(cy){return vcx(cy)+vrad(cy)}
+function tissue(bx,by){
+ const z=cur[0];const rx=.64*(1-.08*Math.min(1,Math.max(0,by/.7)));
+ const e=Math.hypot(bx/rx,by/.8,z/.6)-1;const e2=Math.hypot(bx/(rx*1.09),by/(.8*1.09),z/(.6*1.09))-1;
+ const cy=by+.03;
+ const dv=Math.max(Math.hypot(Math.abs(bx)-vcx(cy)*(1+(.08-z)*.5),Math.max(Math.abs(z-.08)-.22,0)*3)-vrad(cy),Math.max(cy-.26,-.33-cy));
+ if(e<0&&dv<0)return'ventricle · CSF';if(e<-.09)return'white matter';if(e<0)return'grey matter';if(Math.abs(e2)<.03)return'scalp';if(e2<0)return'CSF';return'background'}
+// fibres
+const FN=reduce?0:900;const fibs=[];
+function spawn(f){const a=Math.random()*6.283,rr=Math.sqrt(Math.random())*.95;f.x=Math.cos(a)*.56*rr;f.y=Math.sin(a)*.7*rr;f.life=60+Math.random()*120;return f}
+for(let i=0;i<FN;i++)fibs.push(spawn({}));
+function fibStep(alpha){
+ fx.globalCompositeOperation='destination-out';fx.fillStyle='rgba(0,0,0,'+(alpha>0.02?.05:.3)+')';fx.fillRect(0,0,cw,ch);fx.globalCompositeOperation='lighter';
+ if(alpha<.02)return;
+ fx.lineWidth=1.5;
+ fibs.forEach(f=>{const sgn=f.x<0?-1:1;
+  let vx=-f.y/(.7*.7)*sgn,vy=f.x/(.56*.56)*sgn;
+  const crossing=Math.exp(-(f.x*f.x)*40)*(f.y>.05?1:0);vx=vx*(1-crossing)+crossing*sgn*2;vy*=1-crossing;
+  const l=Math.hypot(vx,vy)||1;vx/=l;vy/=l;
+  const nx=f.x+vx*.006,ny=f.y+vy*.006;
+  const cy=ny+.03;const inV=Math.abs(Math.abs(nx)-vcx(cy))<vrad(cy)+.015&&cy<.27&&cy>-.34;
+  if(--f.life<0||Math.hypot(nx/.58,ny/.73)>1||inV){spawn(f);return}
+  const[a,b]=toS(f.x,f.y),[c,d]=toS(nx,ny);
+  const R=Math.round(255*Math.abs(vx)),G=Math.round(255*Math.abs(vy)),B=Math.round(160*(1-Math.abs(vx*vy)*2));
+  fx.strokeStyle='rgba('+R+','+G+','+B+','+(alpha*.85)+')';fx.beginPath();fx.moveTo(a,b);fx.lineTo(c,d);fx.stroke();
+  f.x=nx;f.y=ny});
+ fx.globalCompositeOperation='source-over';
+}
+function overlay(iso){
+ ox.clearRect(0,0,cw,ch);
+ if(iso<.02)return;
+ const k=Math.min(1,iso*1.15);
+ ox.strokeStyle='rgba(63,240,208,'+k+')';ox.fillStyle='rgba(63,240,208,'+k+')';ox.lineWidth=1.2;ox.font='12px "IBM Plex Mono", monospace';
+ // A: frontal horns
+ const ya=.13,ha=venHalf(ya+.03);
+ const yb=-.05,hb=.64*.98;
+ function cal(y,half,lab,above){const[x1,y1]=toS(-half*k,y),[x2]=toS(half*k,y);
+  ox.beginPath();ox.moveTo(x1,y1);ox.lineTo(x2,y1);ox.stroke();
+  [x1,x2].forEach(xx=>{ox.beginPath();ox.moveTo(xx,y1-7);ox.lineTo(xx,y1+7);ox.stroke()});
+  ox.textAlign='center';ox.fillText(lab,(x1+x2)/2,y1+(above?-12:20))}
+ cal(ya,ha,'A',true);cal(yb,hb,'B',false);
+ const ev=(ha/hb);
+ if(cw<=900)return;
+ const[tx,ty]=toS(-.3,-.86);ox.textAlign='left';ox.globalAlpha=k;ox.fillText('Fun fact · Evans index A/B = '+ev.toFixed(2),tx,ty);ox.fillStyle='rgba(138,150,163,'+k+')';ox.fillText('this generated brain is in the normal range',tx,ty+16);ox.globalAlpha=1;
+}
+const hm=document.getElementById('hm'),hsEl=document.getElementById('hs'),hz=document.getElementById('hz'),sl=document.getElementById('sl'),cue=document.getElementById('cue'),lens=document.getElementById('lens');
+const navs=[...document.querySelectorAll('nav a')],ser=[...document.querySelectorAll('.series a')];
+function frame(now){
+ const el=now-t0;
+ if(!reduce&&rev<1){rev=Math.min(1,el/1800);bn.textContent=String(Math.round(rev*128)).padStart(3,'0');if(rev>=1)bootDone()}
+ const tg=target();const k=reduce?1:.07;
+ for(let j=0;j<cur.length;j++)cur[j]+=(tg.v[j]-cur[j])*k;
+ if(tg.i!==lastSec){lastSec=tg.i;gli=1}
+ gli*=.9;
+ if(!hoverH){thx=Math.sin(now*.0004)*.3;thy=Math.cos(now*.0003)*.35}
+ hx+=(thx-hx)*.06;hy+=(thy-hy)*.06;
+ mx+=(tmx-mx)*.2;my+=(tmy-my)*.2;probe+=(tprobe-probe)*.1;
+ const wide=cw>900;
+ Sc=Math.min(cw*(wide?.36:.62),ch*(wide?.44:.36))*cur[1];Cx=wide?cw*.66:cw*.5;Cy=wide?ch*.5:ch*.34;
+ gl.uniform2f(U.R,W,H);gl.uniform2f(U.C,Cx*dpr,(ch-Cy)*dpr);gl.uniform1f(U.S,Sc*dpr);
+ gl.uniform1f(U.Z,cur[0]);gl.uniform2f(U.M,mx*dpr,(ch-my)*dpr);gl.uniform2f(U.HS,hx,hy);gl.uniform1f(U.T,reduce?0:now);
+ gl.uniform1f(U.F,cur[2]);gl.uniform1f(U.T2,cur[3]);gl.uniform1f(U.ISO,cur[4]);gl.uniform1f(U.SAL,0);gl.uniform1f(U.NET,cur[5]);gl.uniform1f(U.DIM,cur[7]);
+ gl.uniform1f(U.PR,probe*(1-cur[5]));gl.uniform1f(U.PRAD,84*dpr);gl.uniform1f(U.REV,rev);gl.uniform1f(U.GLI,reduce?0:gli);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ fibStep(cur[6]);overlay(cur[4]);drawNet(cur[5],now);
+ const n=Math.round(64+cur[0]*100);
+ hm.textContent=MODES[tg.i];hsEl.textContent='slice '+String(n).padStart(3,'0')+' / 128';hz.textContent='z '+(cur[0]>=0?'+':'')+(cur[0]*100).toFixed(1)+' mm';
+ sl.setAttribute('y1',40-cur[0]*52);sl.setAttribute('y2',40-cur[0]*52);
+ cue.style.opacity=scrollY>40||rev<1?0:1;
+ navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ids[tg.i]));
+ ser.forEach((a,i)=>a.classList.toggle('on',i===tg.i));
+ if(probe>.5&&wide&&cur[5]<.3){const bx=(mx-Cx)/Sc,by=(Cy-my)/Sc;const t=tissue(bx,by);lens.style.opacity=t==='background'?0:1;lens.textContent=t;lens.style.left=(mx+92)+'px';lens.style.top=(my-8)+'px'}else lens.style.opacity=0;
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+</script>
+</body>
 </html>
