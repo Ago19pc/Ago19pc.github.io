@@ -208,8 +208,7 @@ footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size
 </main>
 <footer>© 2026 Agostino Contemi · The brain on this page is generated, not a real patient's scan. · <a href="/room/" style="color:inherit">Visit my old 3D room</a></footer>
 
-<div class="hud" aria-hidden="true"><div><span class="mode" id="hm">AX · T1</span><br><span id="hs">slice 076 / 128</span><br><span id="hz">z +12.0 mm</span></div>
-<svg viewBox="0 0 64 76"><ellipse cx="32" cy="40" rx="27" ry="33" fill="none" stroke="#3a4652"/><path d="M14 30 Q32 8 50 30" fill="none" stroke="#3a4652"/><path d="M24 34 q8 -6 16 0 v10 q-8 5 -16 0z" fill="none" stroke="#3a4652"/><line id="sl" x1="2" x2="62" y1="40" y2="40" stroke="#3ff0d0"/></svg></div>
+<div class="hud" aria-hidden="true"><div><span class="mode" id="hm">AX · T1</span></div></div>
 <div id="lens"></div>
 <div class="scrollcue" id="cue"><i></i>scroll</div>
 
@@ -424,7 +423,7 @@ function overlay(iso){
  if(cw<=900)return;
  const[tx,ty]=toS(-.3,-.86);ox.textAlign='left';ox.globalAlpha=k;ox.fillText('Fun fact · Evans index A/B = '+ev.toFixed(2),tx,ty);ox.fillStyle='rgba(138,150,163,'+k+')';ox.fillText('this generated brain is in the normal range',tx,ty+16);ox.globalAlpha=1;
 }
-const hm=document.getElementById('hm'),hsEl=document.getElementById('hs'),hz=document.getElementById('hz'),sl=document.getElementById('sl'),cue=document.getElementById('cue'),lens=document.getElementById('lens');
+const hm=document.getElementById('hm'),cue=document.getElementById('cue'),lens=document.getElementById('lens');
 const navs=[...document.querySelectorAll('nav a')],ser=[...document.querySelectorAll('.series a')];
 function frame(now){
  if(ready&&t0===null)t0=now+300;
@@ -446,8 +445,7 @@ function frame(now){
  gl.drawArrays(gl.TRIANGLES,0,3);
  fibStep(cur[6]);overlay(cur[4]);drawNet(cur[5],now);
  const n=Math.round(64+cur[0]*100);
- hm.textContent=MODES[tg.i];hsEl.textContent='slice '+String(n).padStart(3,'0')+' / 128';hz.textContent='z '+(cur[0]>=0?'+':'')+(cur[0]*100).toFixed(1)+' mm';
- sl.setAttribute('y1',40-cur[0]*52);sl.setAttribute('y2',40-cur[0]*52);
+ hm.textContent=MODES[tg.i];
  cue.style.opacity=scrollY>40||rev<1?0:1;
  navs.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+ids[tg.i]));
  ser.forEach((a,i)=>a.classList.toggle('on',i===tg.i));
