@@ -123,6 +123,20 @@ footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size
  .hud{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{transition:none;opacity:1;transform:none;filter:none}.scrollcue i{animation:none}}
+.rec{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:rec 1.4s steps(1) infinite}
+.tag:has(.rec)::before{display:none}
+@keyframes rec{50%{opacity:.15}}
+.vlogcard{margin-top:26px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"k a" "t a" "w w";gap:4px 18px;padding:20px 22px;border-radius:16px;border:1px solid rgba(255,90,122,.35);background:linear-gradient(135deg,rgba(255,90,122,.09),rgba(63,240,208,.04));color:inherit;text-decoration:none;transition:border-color .3s,transform .3s var(--ease),background .3s}
+.vlogcard:hover,.vlogcard:focus-visible{border-color:var(--hot);transform:translateY(-2px);outline:none}
+.vk{grid-area:k;font:12px 'IBM Plex Mono',monospace;color:var(--dim)}
+.vt{grid-area:t;font:400 26px/1.2 Sora,sans-serif;letter-spacing:-.01em}
+.va{grid-area:a;align-self:center;font:300 30px Sora,sans-serif;color:var(--hot);transition:transform .3s var(--ease)}
+.vlogcard:hover .va{transform:translateX(6px)}
+.vlines{grid-area:w;display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.vlines i{display:block;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--hot),rgba(255,90,122,.15));transform-origin:left;animation:wr 3.6s var(--ease) infinite}
+.vlines i:nth-child(1){width:92%}.vlines i:nth-child(2){width:78%;animation-delay:.35s}.vlines i:nth-child(3){width:54%;animation-delay:.7s;background:linear-gradient(90deg,var(--acc),rgba(63,240,208,.15))}
+@keyframes wr{0%{transform:scaleX(0)}35%,80%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rec,.vlines i{animation:none}}
 </style>
 </head>
 <body>
@@ -133,8 +147,8 @@ footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size
 <div class="veil"></div>
 <div id="boot">ACQUIRING · <span id="bn">000</span> / 128</div>
 
-<nav><b>Agostino Contemi</b><div><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
-<div class="series" aria-label="Sections"><a href="#hero"><span>Axial T1</span></a><a href="#work"><span>T2</span></a><a href="#research"><span>Morphology</span></a><a href="#projects"><span>Neural network</span></a><a href="#about"><span>Tractography</span></a><a href="#contact"><span>Ventricles</span></a></div>
+<nav><b>Agostino Contemi</b><div><a href="#work">Work</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#contact">Contact</a></div></nav>
+<div class="series" aria-label="Sections"><a href="#hero"><span>Axial T1</span></a><a href="#work"><span>T2</span></a><a href="#research"><span>Morphology</span></a><a href="#projects"><span>Neural network</span></a><a href="#about"><span>Tractography</span></a><a href="#blog"><span>Blog</span></a><a href="#contact"><span>Ventricles</span></a></div>
 
 <main>
 <section id="hero"><div class="panel">
@@ -197,6 +211,18 @@ footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size
   <dt>Education</dt><dd>AI for the medical field, San Raffaele, 2024 – 2026 (110)<br>Computer Science Engineering, PoliMi, 2021 – 2024 (100)</dd>
   <dt>Stack</dt><dd>Python, PyTorch, scikit-learn, pandas, NumPy, JS/TS, React, Java, C/C++, SQL, Docker, AWS</dd>
  </dl>
+</div></section>
+
+<section id="blog"><div class="panel">
+ <div class="tag rv"><i class="rec" aria-hidden="true"></i>Blog · AI governance</div>
+ <h2 class="rv">Who governs the model?</h2>
+ <p class="rv">A blog on AI governance: opinions and open discussions on how AI should be regulated, audited and trusted, especially when it reaches the clinic.</p>
+ <a class="vlogcard rv" href="blog/">
+  <span class="vk">ago19pc.github.io/blog</span>
+  <span class="vt">Read the blog</span>
+  <span class="vlines" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="va" aria-hidden="true">→</span>
+ </a>
 </div></section>
 
 <section id="contact"><div class="panel">
@@ -295,9 +321,9 @@ const al=gl.getAttribLocation(pg,'p');gl.enableVertexAttribArray(al);gl.vertexAt
 const U={};'R C M HS S Z T F PR REV T2 ISO SAL GLI DIM PRAD NET'.split(' ').forEach(n=>U[n]=gl.getUniformLocation(pg,n));
 
 // section states: z, zoom, fade, t2, iso, sal, fib, dim
-const ids=['hero','work','research','projects','about','contact'];
-const MODES=['AX · T1','AX · T2','MORPHOLOGY · Evans','NN · inference','DTI · tractography','VENTRICLES'];
-const K=[[.28,1,0,0,0,0,0,0],[.2,.95,0,1,0,0,0,0],[.12,1.2,0,0,1,0,0,0],[.04,1.02,0,0,0,1,0,0],[-.04,.95,0,0,0,0,1,.6],[-.12,1.2,1,0,0,0,0,0]];
+const ids=['hero','work','research','projects','about','blog','contact'];
+const MODES=['AX · T1','AX · T2','MORPHOLOGY · Evans','NN · inference','DTI · tractography','BLOG · governance','VENTRICLES'];
+const K=[[.28,1,0,0,0,0,0,0],[.2,.95,0,1,0,0,0,0],[.12,1.2,0,0,1,0,0,0],[.04,1.02,0,0,0,1,0,0],[-.04,.95,0,0,0,0,1,.6],[-.08,1.08,.35,1,0,0,0,.25],[-.12,1.2,1,0,0,0,0,0]];
 const cur=K[0].slice();
 let dpr=Math.min(devicePixelRatio||1,1.5),W,H,cw,ch;
 let mx=-1e4,my=-1e4,tmx=-1e4,tmy=-1e4,probe=0,tprobe=0,rev=reduce?1:0,gli=0,lastSec=0;
