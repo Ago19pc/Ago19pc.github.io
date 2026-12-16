@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>AM Next – Servizi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Saira:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FB}
+a{color:#0468A8;text-decoration:none}a:hover{color:#034E7E}
+input::placeholder,textarea::placeholder{color:#7C8A9A}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(26px,-30px) rotate(12deg)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+@keyframes ecg{0%{stroke-dashoffset:1600}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@keyframes count{to{--n:37}}
+.cnt{animation:count 2.6s cubic-bezier(.2,.7,.2,1) .4s both;counter-reset:n var(--n)}.cnt::before{content:counter(n)}
+.rv{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
+.lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<dc-import name="Nav" active="servizi" hint-size="100%,110px"></dc-import>
+<section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
+<img src="img/9083c12dec7890b881ff2c8a93f8487b.webp" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: center 35%; opacity: 0.6; animation: kb 26s ease-in-out infinite alternate"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061423 34%, rgba(6,20,35,0.72) 58%, rgba(6,20,35,0.3) 100%), linear-gradient(0deg, rgba(6,20,35,0.85), rgba(6,20,35,0) 45%)"></div><svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 6px; width: 100%; height: 70px; opacity: 0.8"><path d="M0 70 H760 L788 70 L806 28 L826 106 L846 10 L868 92 L886 70 H1120 L1144 70 L1160 46 L1178 86 L1196 70 H1440" fill="none" stroke="#8DC7D8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="1600" style="animation: ecg 6s ease-in-out infinite"></path></svg>
+<div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; right: -140px; top: -300px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.55), rgba(4,104,168,0) 65%); animation: glow 9s ease-in-out infinite"></div>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position: absolute; right: 18%; top: 30%; animation: drift 12s ease-in-out infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(141,199,216,0.35)"></path></svg>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; right: 34%; bottom: 22%; animation: drift 9s ease-in-out 1s infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(235,191,56,0.6)"></path></svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 48px 32px 80px">
+<nav aria-label="Percorso" class="rv" style="font-size: 14px; color: #B9C7D6; display: flex; gap: 10px"><a href="Main.dc.html" style="color: #8DC7D8">Home</a><span aria-hidden="true">/</span><span aria-current="page">Servizi</span></nav>
+<p class="rv" style="margin: 26px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8DC7D8; animation-delay: .05s">I nostri servizi</p>
+<h1 class="rv" style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 80px; line-height: 0.96; letter-spacing: -0.04em; max-width: 1000px; animation-delay: .1s">Consulenza, assistenza <span style="color: #8DC7D8">e formazione.</span></h1>
+<p class="rv" style="margin: 22px 0 0; font-size: 18.5px; line-height: 1.6; color: #B9C7D6; max-width: 720px; animation-delay: .2s">Un servizio completo che accompagna le strutture sanitarie dalla scelta della tecnologia al suo utilizzo quotidiano.</p>
+</div>
+</section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 90px 32px 40px; display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{items}}" as="s" hint-placeholder-count="4">
+<article class="sr" style="display: grid; grid-template-columns: 260px minmax(0, 1fr) {{s.iw}}; align-items: start; gap: 28px 48px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid {{s.bd}}; border-radius: 32px; padding: 44px; position: relative; overflow: hidden">
+<div style="min-width: 0">
+<span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 96px; line-height: 0.8; letter-spacing: -0.05em; color: {{s.num}}">{{s.n}}</span>
+<h2 style="margin: 22px 0 0; font-family: Saira, sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 44px">{{s.title}}</h2>
+<p style="margin: 10px 0 0; font-weight: 600; font-size: 17px; color: {{s.tagc}}">{{s.tag}}</p>
+</div>
+<div style="min-width: 0; display: flex; flex-direction: column; gap: 14px; font-size: 16.5px; line-height: 1.7; color: {{s.tx}}">
+<sc-for list="{{s.paras}}" as="t" hint-placeholder-count="2"><p style="margin: 0">{{t}}</p></sc-for>
+</div>
+<img src="{{s.img}}" alt="{{s.alt}}" style="width: 100%; aspect-ratio: {{s.ar}}; object-fit: {{s.fit}}; border-radius: 20px; background: #FFFFFF; box-shadow: {{s.sh}}; display: block">
+</article>
+</sc-for>
+</section>
+<section class="sr" style="max-width: 1280px; margin: 0 auto; padding: 20px 32px 110px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 28px; padding: 32px 40px">
+<p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 28px">Serve supporto su un'apparecchiatura?</p>
+<a href="Contatti.dc.html" style="color: #FFFFFF; background: #0468A8; font-weight: 600; font-size: 15.5px; padding: 15px 22px; border-radius: 14px; text-decoration: none">Richiedi assistenza</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3170}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const raw = [
+      { title: 'Consulenza', tag: 'Al fianco dei nostri clienti', paras: [
+        'Negli anni abbiamo realizzato installazioni ospedaliere anche complesse, acquisendo un’approfondita conoscenza delle nuove apparecchiature specialistiche. Offriamo progettazione e consulenza sia per l’acquisto di singoli dispositivi sia per sistemi tecnologici avanzati, come le sale operatorie ibride.',
+        'Il nostro team specializzato risponde alle complesse necessità che le nuove tecnologie impongono al lavoro degli operatori sanitari, per stare al passo con standard di cura sempre più alti.' ] },
+      { title: 'Assistenza', tag: 'Supporto e manutenzione, pre e post-vendita', dark: true, paras: [
+        'Dal primo contatto offriamo un servizio completo di assistenza differenziata e personalizzata: dalla manutenzione alle certificazioni, dall’aggiornamento al controllo qualità.',
+        'Affianchiamo medici e operatori sanitari con un’assistenza tecnica continua, per un uso corretto e sicuro delle apparecchiature e la loro massima efficienza nel tempo.' ] },
+      { title: 'Formazione', tag: 'Trasferiamo le giuste competenze', paras: [
+        'Formazione post-vendita per la puntuale gestione dei dispositivi medici, nel rispetto delle normative vigenti e delle linee guida in materia sanitaria.',
+        'Il nostro team è aggiornato direttamente dai partner produttori e parte dai fabbisogni di apprendimento del personale sanitario, utilizzatore finale delle apparecchiature.' ] },
+      { title: 'Qualità certificata', tag: 'UNI EN ISO 9001', gold: true, paras: [
+        'Da molti anni la nostra attività segue gli standard di riferimento del settore elettromedicale, conformi ai requisiti di qualità UNI EN ISO 9001.' ] }
+    ];
+    const imgs = ['img/caa3f48f734a3aee6bb57f0978dc15cb.webp', 'img/9083c12dec7890b881ff2c8a93f8487b.webp', 'img/7dea7237aeb09d0f391dabf3ad499977.webp', 'img/b40da36e6ed6561394ba61875d39edb8.webp'];
+    const items = raw.map((s, i) => ({ ...s, n: '0' + (i + 1), img: imgs[i], alt: s.gold ? 'Certificato di registrazione ISO 9001:2015 di AM Next S.r.l.' : 'Servizio ' + s.title,
+      iw: s.gold ? '230px' : '360px', ar: s.gold ? '595 / 841' : '3 / 2', fit: s.gold ? 'contain' : 'cover', sh: s.gold ? '0 24px 50px rgba(61,44,0,0.3)' : 'none',
+      bg: s.dark ? '#061423' : (s.gold ? '#EBBF38' : '#FFFFFF'), fg: s.dark ? '#FFFFFF' : '#0B1F33',
+      bd: s.dark ? '#061423' : (s.gold ? '#EBBF38' : '#DDE5EE'), num: s.dark ? '#8DC7D8' : (s.gold ? '#5C4300' : '#0468A8'),
+      tagc: s.dark ? '#8DC7D8' : (s.gold ? '#3D2C00' : '#0468A8'), tx: s.dark ? '#B9C7D6' : (s.gold ? '#2B2000' : '#3A4A5E') }));
+    return { items };
+  }
+}
+</script>
+</body>
+</html>

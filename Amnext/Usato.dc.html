@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>AM Next – Usato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Saira:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FB}
+a{color:#0468A8;text-decoration:none}a:hover{color:#034E7E}
+input::placeholder,textarea::placeholder{color:#7C8A9A}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(26px,-30px) rotate(12deg)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+@keyframes ecg{0%{stroke-dashoffset:1600}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@keyframes count{to{--n:37}}
+.cnt{animation:count 2.6s cubic-bezier(.2,.7,.2,1) .4s both;counter-reset:n var(--n)}.cnt::before{content:counter(n)}
+.rv{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
+.lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<dc-import name="Nav" active="prodotti" hint-size="100%,110px"></dc-import>
+<section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
+<img src="img/5b6c20f6172d43fac4b1b03cf7d4f25d.webp" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: center; opacity: 0.6; animation: kb 26s ease-in-out infinite alternate"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061423 34%, rgba(6,20,35,0.72) 58%, rgba(6,20,35,0.3) 100%), linear-gradient(0deg, rgba(6,20,35,0.85), rgba(6,20,35,0) 45%)"></div><svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 6px; width: 100%; height: 70px; opacity: 0.8"><path d="M0 70 H760 L788 70 L806 28 L826 106 L846 10 L868 92 L886 70 H1120 L1144 70 L1160 46 L1178 86 L1196 70 H1440" fill="none" stroke="#8DC7D8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="1600" style="animation: ecg 6s ease-in-out infinite"></path></svg>
+<div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; right: -140px; top: -300px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.55), rgba(4,104,168,0) 65%); animation: glow 9s ease-in-out infinite"></div>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position: absolute; right: 18%; top: 30%; animation: drift 12s ease-in-out infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(141,199,216,0.35)"></path></svg>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; right: 34%; bottom: 22%; animation: drift 9s ease-in-out 1s infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(235,191,56,0.6)"></path></svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 48px 32px 80px">
+<nav aria-label="Percorso" class="rv" style="font-size: 14px; color: #B9C7D6; display: flex; gap: 10px"><a href="Main.dc.html" style="color: #8DC7D8">Home</a><span aria-hidden="true">/</span><span aria-current="page">Usato</span></nav>
+<p class="rv" style="margin: 26px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8DC7D8; animation-delay: .05s">Prodotti · Linea 15</p>
+<h1 class="rv" style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 80px; line-height: 0.96; letter-spacing: -0.04em; max-width: 1000px; animation-delay: .1s">Usato <span style="color: #EBBF38">garantito.</span></h1>
+<p class="rv" style="margin: 22px 0 0; font-size: 18.5px; line-height: 1.6; color: #B9C7D6; max-width: 720px; animation-delay: .2s">Apparecchiature elettromedicali usate, verificate dal nostro servizio tecnico e disponibili subito.</p>
+</div>
+</section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px">
+<sc-for list="{{items}}" as="u" hint-placeholder-count="7">
+<article class="sr lift" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 24px; overflow: hidden">
+<div style="aspect-ratio: 4 / 3; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden"><img src="{{u.img}}" alt="{{u.name}}" style="width: 100%; height: 100%; object-fit: contain; display: block"><span style="position: absolute; top: 14px; left: 14px; font-size: 12px; font-weight: 700; color: #3D2C00; background: #EBBF38; border-radius: 999px; padding: 5px 11px">{{u.type}}</span></div>
+<div style="padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto">
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 21px; line-height: 1.2">{{u.name}}</h2>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.55; color: #4A5668">{{u.desc}}</p>
+<div style="margin-top: auto; padding-top: 14px; display: flex; gap: 10px">
+<a href="#" style="flex: 1 1 auto; text-align: center; color: #FFFFFF; background: #061423; font-weight: 600; font-size: 14.5px; padding: 12px; border-radius: 12px; text-decoration: none">Dettagli</a>
+<a href="Contatti.dc.html" style="flex: 1 1 auto; text-align: center; color: #0B1F33; border: 1px solid #C9D2DC; font-weight: 600; font-size: 14.5px; padding: 11px; border-radius: 12px; text-decoration: none">Richiedi</a>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+<section class="sr" style="max-width: 1280px; margin: 0 auto; padding: 20px 32px 110px">
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between; background: #EBBF38; border-radius: 28px; padding: 32px 40px">
+<p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 28px; color: #0B1F33">Cerchi un'apparecchiatura usata che non è in elenco?</p>
+<a href="Contatti.dc.html" style="color: #FFFFFF; background: #061423; font-weight: 600; font-size: 15.5px; padding: 15px 22px; border-radius: 14px; text-decoration: none">Contattaci</a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const items = [
+      { type: 'Ecografo', name: 'Ecografo Philips mod. HDE11XE', desc: 'Ecografo usato completo di 5 sonde.' },
+      { type: 'Telecamera', name: 'Telecamera Karl Storz modello Tricam SL II', desc: 'Telecamera Karl Storz 3 CCD modello Tricam SL II.' },
+      { type: 'Elettrobisturi', name: 'Elettrobisturi Karl Storz modello Autocon II 400', desc: 'Autocon II 400 SCB ad alta frequenza per applicazione interdisciplinare, con monitoraggio permanente dell’elettrodo neutro in unipolare.' },
+      { type: 'Fonte luce', name: 'Fonte luce Karl Storz modello TL100 combi LED', desc: 'Fonte luce LED Karl Storz modello TL100 combi LED.' },
+      { type: 'Telecamera', name: 'Telecamera Karl Storz modello Telecam SL PAL 20212020', desc: 'Telecamera Karl Storz 1 CCD modello Telecam SL.' },
+      { type: 'Testa telecamera', name: 'Testa telecamera Karl Storz modello 22200020 Image 1 Hub', desc: 'Image 1 Hub Karl Storz.' },
+      { type: 'Testa telecamera', name: 'Testa telecamera Karl Storz modello 22201020 Image 1 Hub', desc: 'Image 1 Hub Karl Storz con risoluzione HD.' }
+    ];
+    const ids = ['15672c75b51c12d516a39f324a743d80','2f3bde0c38be9de0714e6a108c6ac9ed','5b6c20f6172d43fac4b1b03cf7d4f25d','43c8a771bfdf62954e0a3d41feb0d099','e64bce1cdb7d022d94048acb552f9a70','123c9fcce61a17f9342153d92c00ff8f','95d6e779f3f568f84fe3822f8e9a1a69'];
+    return { items: items.map((u, i) => ({ ...u, img: 'img/' + ids[i] + '.webp' })) };
+  }
+}
+</script>
+</body>
+</html>

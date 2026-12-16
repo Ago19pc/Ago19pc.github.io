@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>AM Next – News</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Saira:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FB}
+a{color:#0468A8;text-decoration:none}a:hover{color:#034E7E}
+input::placeholder,textarea::placeholder{color:#7C8A9A}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(26px,-30px) rotate(12deg)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+@keyframes ecg{0%{stroke-dashoffset:1600}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@keyframes count{to{--n:37}}
+.cnt{animation:count 2.6s cubic-bezier(.2,.7,.2,1) .4s both;counter-reset:n var(--n)}.cnt::before{content:counter(n)}
+.rv{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
+.lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<dc-import name="Nav" active="news" hint-size="100%,110px"></dc-import>
+<section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
+<img src="img/a299575d76f8f41e7fc5e9810e5cf593.webp" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: center 90%; opacity: 0.6; animation: kb 26s ease-in-out infinite alternate"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061423 34%, rgba(6,20,35,0.72) 58%, rgba(6,20,35,0.3) 100%), linear-gradient(0deg, rgba(6,20,35,0.85), rgba(6,20,35,0) 45%)"></div><svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 6px; width: 100%; height: 70px; opacity: 0.8"><path d="M0 70 H760 L788 70 L806 28 L826 106 L846 10 L868 92 L886 70 H1120 L1144 70 L1160 46 L1178 86 L1196 70 H1440" fill="none" stroke="#8DC7D8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="1600" style="animation: ecg 6s ease-in-out infinite"></path></svg>
+<div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; right: -140px; top: -300px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.55), rgba(4,104,168,0) 65%); animation: glow 9s ease-in-out infinite"></div>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position: absolute; right: 18%; top: 30%; animation: drift 12s ease-in-out infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(141,199,216,0.35)"></path></svg>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; right: 34%; bottom: 22%; animation: drift 9s ease-in-out 1s infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(235,191,56,0.6)"></path></svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 48px 32px 80px">
+<nav aria-label="Percorso" class="rv" style="font-size: 14px; color: #B9C7D6; display: flex; gap: 10px"><a href="Main.dc.html" style="color: #8DC7D8">Home</a><span aria-hidden="true">/</span><span aria-current="page">News</span></nav>
+<p class="rv" style="margin: 26px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8DC7D8; animation-delay: .05s">News ed eventi</p>
+<h1 class="rv" style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 80px; line-height: 0.96; letter-spacing: -0.04em; max-width: 1000px; animation-delay: .1s">Congressi, corsi <span style="color: #8DC7D8">ed eventi.</span></h1>
+<p class="rv" style="margin: 22px 0 0; font-size: 18.5px; line-height: 1.6; color: #B9C7D6; max-width: 720px; animation-delay: .2s">Gli appuntamenti scientifici e formativi a cui partecipiamo con i nostri partner.</p>
+</div>
+</section>
+<section style="max-width: 1280px; margin: 0 auto; padding: 80px 32px 110px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="5">
+<article class="sr lift" style="display: flex; flex-wrap: wrap; gap: 24px; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 26px; padding: 26px">
+<div style="flex: 0 0 300px; max-width: 100%; position: relative"><img src="{{p.img}}" alt="Copertina evento {{p.title}}" style="width: 100%; aspect-ratio: 1170 / 550; object-fit: cover; border-radius: 18px; display: block"><div style="position: absolute; left: 10px; top: 10px; width: 64px; height: 64px; border-radius: 14px; background: {{p.bg}}; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(0,0,0,0.25)"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 28px; line-height: 0.9">{{p.d}}</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8DC7D8">{{p.m}}</span></div></div>
+<div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center">
+<span style="align-self: flex-start; font-size: 12px; font-weight: 700; color: #04558A; background: #E6F1F8; padding: 4px 10px; border-radius: 999px">{{p.tag}}</span>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em">{{p.title}}</h2>
+<p style="margin: 0; font-size: 15.5px; color: #3A4A5E">{{p.sub}}</p>
+<p style="margin: 0; font-size: 14.5px; color: #5B6675; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{p.where}}</p>
+</div>
+<a href="#" style="align-self: center; font-weight: 600; font-size: 15px">Leggi →</a>
+</article>
+</sc-for>
+</div>
+<aside class="sr" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<form role="search" style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1px solid #C9D2DC; border-radius: 14px; padding: 0 14px; min-height: 52px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4A5668" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label for="ns" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cerca nelle news</label>
+<input id="ns" type="search" placeholder="Cerca nelle news" style="flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; font-size: 15px">
+</form>
+<div style="background: #061423; color: #FFFFFF; border-radius: 24px; padding: 26px">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #8DC7D8">Articoli recenti</p>
+<sc-for list="{{posts}}" as="p" hint-placeholder-count="5">
+<a href="#" style="display: block; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.1); color: #FFFFFF; text-decoration: none"><span style="display: block; font-size: 12.5px; color: #8DC7D8">{{p.full}}</span><span style="display: block; font-weight: 600; font-size: 15px; line-height: 1.35">{{p.title}}</span></a>
+</sc-for>
+</div>
+</aside>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const posts = [
+      { d: '07', m: 'apr', full: '7 aprile 2025', tag: 'Congresso', title: 'IEA', sub: '24° Congresso Nazionale · 28/30 maggio 2025', where: 'Roma, Università Campus Bio-Medico' },
+      { d: '27', m: 'mar', full: '27 marzo 2025', tag: 'Bootcamp', title: 'GYNITALY 25', sub: 'Bootcamp in Venice · 27/29 maggio 2025', where: 'Venezia' },
+      { d: '21', m: 'mar', full: '21 marzo 2025', tag: 'Convegno', title: 'Disturbi respiratori del sonno (DRS-OSA) e patologie otorinolaringoiatriche', sub: 'Approccio multidisciplinare · 21/22 marzo 2025', where: 'Bari, Hotel Villa Romanazzi Carducci' },
+      { d: '19', m: 'dic', full: '19 dicembre 2024', tag: 'Convegno', title: 'Carcinoma del colon retto e dello stomaco. Stato dell’arte e prospettive future', sub: 'Giornate altamurane di Chirurgia, II edizione · 19 dicembre 2024', where: 'Altamura, Ospedale delle Murge “F. Perinei”' },
+      { d: '15', m: 'nov', full: '15 novembre 2024', tag: 'Convegno', title: 'AROUND PROSTATE', sub: '“Approccio terapeutico alla prostata a 360 gradi”', where: 'San Giovanni Rotondo (FG)' }
+    ].map((p, i) => ({ ...p, img: 'img/' + ['a299575d76f8f41e7fc5e9810e5cf593','f80b0de8ea5514c67e0c21969c4208b5','0d24ec28f02b472b81b1ca7251a65420','f53b3a1c1612f0473188dee7637ace07','4cf9a6c8fc0d9ebc7f7b2cb540ab1282'][i] + '.webp', bg: i === 0 ? '#0468A8' : '#061423' }));
+    return { posts };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>AM Next – Menu principale</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Saira:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #FFFFFF; background: #061423; position: relative; z-index: 30">
+<div style="border-bottom: 1px solid rgba(141,199,216,0.16); font-size: 12.5px; color: #B9C7D6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 8px 32px; display: flex; flex-wrap: wrap; gap: 6px 24px; justify-content: space-between; align-items: center">
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 7px; height: 7px; border-radius: 999px; background: #EBBF38; box-shadow: 0 0 0 4px rgba(235,191,56,0.18)"></span><strong style="color: #FFFFFF; font-weight: 600">Riservato agli operatori sanitari</strong> · informazioni su dispositivi medici per professionisti e distributori</span>
+<span style="display: flex; gap: 18px"><a href="tel:+390805022882" style="color: #B9C7D6; text-decoration: none">+39 080 5022882</a><a href="mailto:admin@amnext.it" style="color: #B9C7D6; text-decoration: none">admin@amnext.it</a><span style="color: #FFFFFF">IT · EN</span></span>
+</div>
+</div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 14px 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 10px 12px 10px 18px; backdrop-filter: blur(14px)">
+<a href="Main.dc.html" aria-label="AM Next, home" style="display: flex; align-items: center"><img src="img/6538a468d110922bed805f57babe21ab.png" alt="AM Next" style="height: 40px; width: auto; display: block; filter: brightness(1.5)"></a>
+<nav aria-label="Principale" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 15px; font-weight: 500; margin: 0 auto">
+<sc-for list="{{links}}" as="l" hint-placeholder-count="5">
+<sc-if value="{{l.menu}}" hint-placeholder-val="{{false}}">
+<button type="button" onClick="{{toggle}}" aria-expanded="{{open}}" style="font: inherit; color: {{l.fg}}; background: {{l.bg}}; border: 0; border-radius: 10px; padding: 0 14px; min-height: 44px; display: flex; align-items: center; gap: 6px; cursor: pointer">{{l.label}}<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</sc-if>
+<sc-if value="{{l.plain}}" hint-placeholder-val="{{true}}">
+<a href="{{l.href}}" style="color: {{l.fg}}; background: {{l.bg}}; border-radius: 10px; padding: 0 14px; min-height: 44px; display: flex; align-items: center; text-decoration: none">{{l.label}}</a>
+</sc-if>
+</sc-for>
+</nav>
+<a href="#" style="display: flex; align-items: center; gap: 8px; color: #061423; background: #FFFFFF; font-weight: 600; font-size: 14.5px; padding: 0 16px; min-height: 44px; border-radius: 12px; text-decoration: none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Area riservata</a>
+</div>
+<sc-if value="{{open}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; left: 32px; right: 32px; max-width: 1216px; margin: 10px auto 0; background: #FFFFFF; color: #0B1F33; border-radius: 20px; box-shadow: 0 30px 80px rgba(2,10,20,0.45); padding: 28px; display: flex; flex-wrap: wrap; gap: 28px">
+<div style="flex: 999 1 640px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5B6675">Linee di prodotti</p>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 16px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="15">
+<a href="{{c.href}}" style="display: flex; align-items: center; gap: 12px; padding: 9px 10px; border-radius: 10px; color: #0B1F33; font-size: 15px; text-decoration: none"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 12px; color: #0468A8; width: 22px">{{c.n}}</span>{{c.name}}</a>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 240px; min-width: 0; background: #061423; color: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 22px; line-height: 1.15">Cerchi un dispositivo preciso?</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #B9C7D6">Cerca per nome, codice o produttore e apri la scheda completa.</p>
+<a href="Prodotto.dc.html" style="margin-top: auto; color: #061423; background: #8DC7D8; font-weight: 600; font-size: 14.5px; padding: 12px 16px; border-radius: 10px; text-align: center; text-decoration: none">Vai alla ricerca prodotti</a>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"enum","options":["home","chi","prodotti","servizi","news","contatti"],"default":"home"},"$preview":{"width":1440,"height":110}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const open = !!(this.state && this.state.open);
+    const base = [
+      { key: 'home', label: 'Home', href: 'Main.dc.html' },
+      { key: 'chi', label: 'Chi siamo', href: 'ChiSiamo.dc.html' },
+      { key: 'prodotti', label: 'Prodotti', menu: true },
+      { key: 'servizi', label: 'Servizi', href: 'Servizi.dc.html' },
+      { key: 'news', label: 'News', href: 'News.dc.html' },
+      { key: 'contatti', label: 'Contatti', href: 'Contatti.dc.html' }
+    ];
+    const links = base.map(l => {
+      const on = l.key === active || (l.menu && open);
+      return { ...l, plain: !l.menu, fg: on ? '#061423' : '#DCE6F0', bg: on ? '#8DC7D8' : 'transparent' };
+    });
+    const names = ['Anestesia','Chirurgia cardiovascolare','Chirurgia toracica','Content management','Diagnostica per immagini','Ginecologia','Igiene','Imaging','Laparoscopia','Otorinolaringoiatria','Proctologia','Sale operatorie','Sistemi di retrazione','Urologia','Usato'];
+    const cats = names.map((name, i) => ({ name, n: String(i + 1).padStart(2, "0"), href: name === "Usato" ? "Usato.dc.html" : "Catalogo.dc.html" }));
+    return { links, cats, open, toggle: () => this.setState({ open: !open }) };
+  }
+}
+</script>
+</body>
+</html>

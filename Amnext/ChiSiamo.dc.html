@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>AM Next – Chi siamo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Saira:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F7FB}
+a{color:#0468A8;text-decoration:none}a:hover{color:#034E7E}
+input::placeholder,textarea::placeholder{color:#7C8A9A}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(26px,-30px) rotate(12deg)}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+@keyframes ecg{0%{stroke-dashoffset:1600}55%{stroke-dashoffset:0}100%{stroke-dashoffset:-1600}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes scan{0%{transform:translateY(-100%)}100%{transform:translateY(900%)}}
+@property --n{syntax:'<integer>';initial-value:0;inherits:false}
+@keyframes count{to{--n:37}}
+.cnt{animation:count 2.6s cubic-bezier(.2,.7,.2,1) .4s both;counter-reset:n var(--n)}.cnt::before{content:counter(n)}
+.rv{animation:rise 1s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
+.lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
+.lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<dc-import name="Nav" active="chi" hint-size="100%,110px"></dc-import>
+<section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
+<img src="img/982218d5ba964b88ae51415e28c3616f.webp" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: center 30%; opacity: 0.6; animation: kb 26s ease-in-out infinite alternate"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061423 34%, rgba(6,20,35,0.72) 58%, rgba(6,20,35,0.3) 100%), linear-gradient(0deg, rgba(6,20,35,0.85), rgba(6,20,35,0) 45%)"></div><svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 6px; width: 100%; height: 70px; opacity: 0.8"><path d="M0 70 H760 L788 70 L806 28 L826 106 L846 10 L868 92 L886 70 H1120 L1144 70 L1160 46 L1178 86 L1196 70 H1440" fill="none" stroke="#8DC7D8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="1600" style="animation: ecg 6s ease-in-out infinite"></path></svg>
+<div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; right: -140px; top: -300px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.55), rgba(4,104,168,0) 65%); animation: glow 9s ease-in-out infinite"></div>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position: absolute; right: 18%; top: 30%; animation: drift 12s ease-in-out infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(141,199,216,0.35)"></path></svg>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; right: 34%; bottom: 22%; animation: drift 9s ease-in-out 1s infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(235,191,56,0.6)"></path></svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 48px 32px 80px">
+<nav aria-label="Percorso" class="rv" style="font-size: 14px; color: #B9C7D6; display: flex; gap: 10px"><a href="Main.dc.html" style="color: #8DC7D8">Home</a><span aria-hidden="true">/</span><span aria-current="page">Chi siamo</span></nav>
+<p class="rv" style="margin: 26px 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #8DC7D8; animation-delay: .05s">Chi siamo</p>
+<h1 class="rv" style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 80px; line-height: 0.96; letter-spacing: -0.04em; max-width: 1000px; animation-delay: .1s">Oltre trent'anni di <span style="color: #8DC7D8">tecnologia medica.</span></h1>
+<p class="rv" style="margin: 22px 0 0; font-size: 18.5px; line-height: 1.6; color: #B9C7D6; max-width: 720px; animation-delay: .2s">Punto di riferimento in Puglia e Basilicata per dispositivi elettromedicali, tecnologia e sistemi avanzati.</p>
+</div>
+</section>
+<section class="sr" style="max-width: 1280px; margin: 0 auto; padding: 100px 32px 40px; display: flex; flex-wrap: wrap; gap: 56px">
+<div style="flex: 1 1 380px; min-width: 0">
+<p style="margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0468A8">L'azienda</p>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 48px; line-height: 1.02">Nata nel 1989, cresciuta con la medicina.</h2>
+<img src="img/982218d5ba964b88ae51415e28c3616f.webp" alt="La sede e il team di AM Next" style="margin-top: 32px; width: 100%; aspect-ratio: 9 / 7; object-fit: cover; border-radius: 24px; display: block">
+<div style="margin-top: 28px; display: flex; align-items: baseline; gap: 14px"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 120px; line-height: 0.8; letter-spacing: -0.05em; color: #0468A8">37</span><span style="font-size: 16px; color: #4A5668; line-height: 1.4">anni di attività<br>in Puglia e Basilicata</span></div>
+</div>
+<div style="flex: 1 1 520px; min-width: 0; font-size: 17px; line-height: 1.75; color: #3A4A5E; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0">AM Next s.r.l. nasce nel 1989. La nostra attività è rivolta alla commercializzazione di dispositivi elettromedicali, tecnologia e sistemi avanzati, con maggiore attenzione per attrezzature specialistiche di endoscopia, diagnostica per immagini e interventistica, sia per il comparto sanitario pubblico che privato, anche con la formula “chiavi in mano”.</p>
+<p style="margin: 0">Grazie alla gestione professionale e dinamica abbiamo visto crescere la nostra presenza nel settore delle tecnologie mediche. Siamo diventati un affidabile punto di riferimento sul mercato di Puglia e Basilicata, investendo costantemente nella qualità dei prodotti che distribuiamo e nella qualificazione del nostro personale.</p>
+<p style="margin: 0">In oltre trent'anni abbiamo acquisito esperienze e competenze che ci hanno permesso di rispondere ai cambiamenti dovuti all'introduzione di nuove tecnologie in ambito sanitario, offrendo prodotti fortemente innovativi in partnership con le primarie case produttrici.</p>
+</div>
+</section>
+
+<section class="sr" style="max-width: 1280px; margin: 0 auto; padding: 60px 32px">
+<div style="position: relative; overflow: hidden; background: #061423; color: #FFFFFF; border-radius: 36px; padding: 64px">
+<img src="img/930da4aa47c8551b5bcf6a67fcb8ece2.webp" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.22; mix-blend-mode: luminosity">
+<div aria-hidden="true" style="position: absolute; width: 640px; height: 640px; right: -160px; top: -320px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.6), rgba(4,104,168,0) 65%); animation: glow 10s ease-in-out infinite"></div>
+<svg aria-hidden="true" width="120" height="120" viewBox="0 0 24 24" style="position: absolute; right: 64px; bottom: 48px; animation: drift 14s ease-in-out infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(141,199,216,0.18)"></path></svg>
+<p style="position: relative; margin: 0 0 18px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0468A8; color: #8DC7D8">La nostra mission</p>
+<p style="position: relative; margin: 0; font-family: Saira, sans-serif; font-weight: 600; font-size: 40px; line-height: 1.2; letter-spacing: -0.02em; max-width: 980px">Ricerca e diffusione di apparecchiature elettromedicali hi-tech di qualità, per supportare gli operatori sanitari nella scelta delle tecniche di cura più efficaci <span style="color: #8DC7D8">e dare maggiore valore alla salute dei pazienti.</span></p>
+<p style="position: relative; margin: 28px 0 0; font-size: 16.5px; line-height: 1.65; color: #B9C7D6; max-width: 760px">I risultati ottenuti in oltre trent'anni di attività ci vedono ancora in cerca di spazio e stimoli nel presente, per continuare a lavorare con impegno verso i futuri traguardi della medicina.</p>
+</div>
+</section>
+
+<section class="sr" style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 110px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px">
+<a href="Servizi.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 40px; min-height: 200px; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 24px; padding: 28px; color: #0B1F33; text-decoration: none"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 14px; color: #0468A8">01</span><span style="margin-top: auto; display: flex; justify-content: space-between; align-items: end; font-family: Saira, sans-serif; font-weight: 700; font-size: 30px">Servizi<svg class="arw" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a>
+<a href="Main.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 40px; min-height: 200px; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 24px; padding: 28px; color: #0B1F33; text-decoration: none"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 14px; color: #0468A8">02</span><span style="margin-top: auto; display: flex; justify-content: space-between; align-items: end; font-family: Saira, sans-serif; font-weight: 700; font-size: 30px">Prodotti<svg class="arw" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a>
+<a href="News.dc.html" class="lift" style="display: flex; flex-direction: column; gap: 40px; min-height: 200px; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 24px; padding: 28px; color: #0B1F33; text-decoration: none"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 14px; color: #0468A8">03</span><span style="margin-top: auto; display: flex; justify-content: space-between; align-items: end; font-family: Saira, sans-serif; font-weight: 700; font-size: 30px">News<svg class="arw" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a>
+<a href="#" class="lift" style="display: flex; flex-direction: column; gap: 40px; min-height: 200px; background: #EBBF38; border: 1px solid #EBBF38; border-radius: 24px; padding: 28px; color: #0B1F33; text-decoration: none"><span style="display: flex; justify-content: space-between; align-items: flex-start"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 14px; color: #5C4300">04</span><img src="img/b40da36e6ed6561394ba61875d39edb8.webp" alt="Certificato ISO 9001:2015" style="width: 72px; aspect-ratio: 595 / 841; object-fit: contain; background: #FFFFFF; border-radius: 6px; box-shadow: 0 10px 24px rgba(61,44,0,0.35); transform: rotate(4deg)"></span><span style="margin-top: auto; display: flex; justify-content: space-between; align-items: end; font-family: Saira, sans-serif; font-weight: 700; font-size: 30px">Certificazioni<svg class="arw" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></a>
+</div>
+</section>
+
+<dc-import name="Footer" hint-size="100%,640px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
