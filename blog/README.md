@@ -1,25 +1,27 @@
-# Blog · AI governance
+# Note di governance · blog
 
-Home page: `/blog/` (this folder's `index.html`). It lists the posts in `posts.json`.
+A standalone blog (design B: white, IBM Plex Sans/Serif/Mono, accent #0B4FD6), reached from the main site's Blog button.
+Home page: `/blog/` (this folder's `index.html`). It lists the posts in `posts.json`, with an IT/EN switch.
 
 ## Adding a post
-1. Put the post page at `blog/<slug>/index.html`.
-2. Add an entry to `blog/posts.json` (order does not matter, posts are sorted by date, newest first):
+1. Put the post page at `blog/<slug>/index.html` (images in `blog/<slug>/img/`). Link back to `../` (blog home) and `../../` (main site).
+2. Add an entry to `blog/posts.json` (sorted by date automatically, newest first):
 
 ```json
 {
-  "slug": "who-audits-clinical-ai",
-  "title": "Who audits a clinical AI model?",
-  "date": "2027-01-10",
-  "excerpt": "One or two sentences shown on the card.",
-  "tags": ["Regulation", "Healthcare"],
-  "readtime": "6 min read",
-  "cover": "who-audits-clinical-ai/cover.jpg"
+  "slug": "chi-comanda-quando-i-soldati-sono-macchine",
+  "title": "Titolo in italiano",
+  "title_en": "English title",
+  "date": "2026-12-16",
+  "area": "istituzioni",
+  "excerpt": "Una o due frasi.",
+  "excerpt_en": "One or two sentences.",
+  "readtime": "14 min",
+  "langs": "IT · EN",
+  "cover": "<slug>/img/cover.jpg"
 }
 ```
 
-Only `slug`, `title` and `date` are required. `cover` is optional (a generated cover is drawn without it).
-Use `"url"` instead of the slug folder to link somewhere else. `"video": true` + `"duration"` add a play badge.
-Preview the card layout with example posts at `/blog/?demo`.
-Post pages should link back to `../` (blog home) and `../../` (main site), and reuse the palette:
-bg #04060a, ink #e9eef2, accent #3ff0d0, hot #ff5a7a; fonts Sora (titles), Manrope (body), IBM Plex Mono (labels).
+Only `slug`, `title` and `date` are required. `area` is one of `concetti`, `norme`, `istituzioni`, `casi`.
+Use `"url"` instead of the slug folder to link somewhere else.
+The chosen language is remembered in localStorage (`ng-lang`) and shared with the post pages.

@@ -1,132 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Blog · AI governance · Agostino Contemi</title>
-<meta name="description" content="A blog on AI governance by Agostino Contemi: opinions and discussions on how AI should be regulated, audited and trusted.">
-<meta property="og:title" content="Blog · AI governance · Agostino Contemi">
-<meta name="theme-color" content="#04060a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%2304060a%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23ff5a7a%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note di governance · Blog sulla governance dell'IA</title>
+<meta name="description" content="Note di governance: saggi su concetti, norme e istituzioni dell'intelligenza artificiale, in italiano e inglese.">
+<meta property="og:title" content="Note di governance">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 28 28%27%3E%3Crect width=%2728%27 height=%2728%27 fill=%27%23fff%27/%3E%3Cg fill=%27none%27 stroke=%27%230B4FD6%27 stroke-width=%272%27%3E%3Crect x=%273%27 y=%273%27 width=%2722%27 height=%2722%27/%3E%3Cpath d=%27M3 14h22M14 3v22%27/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&family=Manrope:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#04060a;--ink:#e9eef2;--dim:#8a96a3;--acc:#3ff0d0;--hot:#ff5a7a;--line:rgba(255,255,255,.08);--ease:cubic-bezier(.23,1,.32,1)}
+:root{color-scheme:light;--bg:#FFFFFF;--ink:#12161C;--text:#4A5462;--mute:#5B6573;--line:#E3E7ED;--acc:#0B4FD6;--tagline:#C9D6F2}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
-::selection{background:var(--acc);color:#02110d}
-a{color:inherit}
-nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(20px,4vw,56px);font-size:14px;background:linear-gradient(var(--bg) 60%,rgba(4,6,10,0))}
-nav a{text-decoration:none;color:var(--dim);transition:color .2s}
-nav a:hover{color:var(--ink)}
-nav b{font:600 15px Sora,sans-serif;color:var(--ink)}
-.live{display:inline-flex;align-items:center;gap:8px;font:500 12px 'IBM Plex Mono',monospace;color:var(--hot)}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:rec 1.4s steps(1) infinite}
-@keyframes rec{50%{opacity:.15}}
-header{position:relative;padding:72px clamp(20px,6vw,96px) 40px;max-width:1240px;margin:0 auto}
-#wave{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.9}
-.tag{font:500 12px 'IBM Plex Mono',monospace;color:var(--acc);display:flex;gap:10px;align-items:center;margin-bottom:18px}
-.tag::before{content:"";width:22px;height:1px;background:var(--acc)}
-h1{font:300 clamp(56px,10vw,132px)/.95 Sora,sans-serif;letter-spacing:-.04em;margin:0}
-h1 b{font-weight:600}
-.lede{max-width:560px;color:#c3ccd4;font-size:18px;margin:22px 0 0}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
-.chip{font:12px 'IBM Plex Mono',monospace;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.02);padding:7px 13px;border-radius:999px;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
-.chip:hover{color:var(--ink)}
-.chip[aria-pressed=true]{color:#02110d;background:var(--acc);border-color:var(--acc)}
-main{max-width:1240px;margin:0 auto;padding:10px clamp(20px,6vw,96px) 100px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
-.post{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.025);text-decoration:none;transition:border-color .3s,transform .35s var(--ease);opacity:0;transform:translateY(14px);animation:in .7s var(--ease) forwards}
-.post:hover,.post:focus-visible{border-color:rgba(255,90,122,.55);transform:translateY(-3px);outline:none}
-@keyframes in{to{opacity:1;transform:none}}
-.post.first{grid-column:1/-1;flex-direction:row}
-.post.first .cover{flex:1.3;aspect-ratio:auto;min-height:320px}
-.post.first .body{flex:1;padding:30px}
-.post.first h2{font-size:32px}
-.cover{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#1a0f18,#0a1a1a);overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--ease)}
-.post:hover .cover img{transform:scale(1.04)}
-.cover .gen{position:absolute;inset:0}
-.play{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;font:500 12px 'IBM Plex Mono',monospace;color:#fff;background:rgba(4,6,10,.65);backdrop-filter:blur(6px);padding:6px 12px 6px 8px;border-radius:999px}
-.play::before{content:"";width:0;height:0;border-left:9px solid var(--hot);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:4px}
-.body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.meta{font:12px 'IBM Plex Mono',monospace;color:var(--dim);display:flex;gap:10px;flex-wrap:wrap}
-.meta .t{color:var(--acc)}
-.post h2{font:400 22px/1.2 Sora,sans-serif;letter-spacing:-.01em;margin:0}
-.post p{margin:0;color:#b3bdc6;font-size:15px}
-.empty{border:1px dashed rgba(255,255,255,.14);border-radius:18px;padding:56px 28px;text-align:center;color:var(--dim)}
-.empty h2{font:300 30px Sora,sans-serif;color:var(--ink);margin:14px 0 6px}
-.empty .live{justify-content:center}
-footer{border-top:1px solid var(--line);padding:26px clamp(20px,6vw,96px);font-size:13px;color:var(--dim);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--dim)}
-@media(max-width:760px){nav .live,nav .lg{display:none}#wave{display:none}.post.first{flex-direction:column}.post.first .cover{min-height:0;aspect-ratio:16/9}.post.first .body{padding:20px 22px 22px}.post.first h2{font-size:24px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.post{opacity:1;transform:none}}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:600;font-size:18px}
+.brand:hover{text-decoration:none}
+.right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+nav.main{display:flex;flex-wrap:wrap;font:14px 'IBM Plex Mono',monospace}
+nav.main a{color:var(--ink);padding:12px}
+.lang{display:flex;border:1px solid var(--line);font:500 13px 'IBM Plex Mono',monospace}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:36px;display:grid;place-items:center;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html[lang=it] [data-l=en],html[lang=en] [data-l=it]{display:none!important}
+.hero{padding:clamp(48px,8vw,80px) 0 clamp(40px,6vw,64px);display:flex;flex-wrap:wrap;gap:32px 48px;align-items:end}
+.hero>div{flex:999 1 560px}
+.kick{margin:0 0 20px;font:14px 'IBM Plex Mono',monospace;color:var(--acc)}
+h1{margin:0;font-weight:600;font-size:clamp(34px,5.6vw,56px);line-height:1.08;letter-spacing:-0.02em}
+.lede{flex:1 1 280px;margin:0;font-size:18px;line-height:1.6;color:var(--text)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.areas button{all:unset;cursor:pointer;background:var(--bg);padding:24px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.areas button:hover{background:#F7F9FC}
+.areas button[aria-pressed=true]{box-shadow:inset 0 -3px 0 var(--acc)}
+.areas .n{font:13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.areas .l{font-size:20px;font-weight:600}
+.areas .d{font-size:15px;line-height:1.5;color:var(--text)}
+.areas .c{font:13px 'IBM Plex Mono',monospace;color:var(--acc)}
+.list{padding:72px 0 96px}
+.list .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:16px}
+.list h2{margin:0;font-size:28px;font-weight:600}
+.list .head button{all:unset;cursor:pointer;font:14px 'IBM Plex Mono',monospace;color:var(--acc);padding:12px 0}
+.rows{border-top:2px solid var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:12px 32px;padding:28px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.row .date{flex:0 0 120px;font:14px/1.9 'IBM Plex Mono',monospace;color:var(--mute)}
+.row .main{flex:999 1 420px}
+.row h3{margin:0;font-size:24px;font-weight:500;line-height:1.3}
+.row h3 a{color:var(--ink)}
+.row p{margin:8px 0 0;font-size:16px;line-height:1.6;color:var(--text)}
+.row .meta{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 16px;font:13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.row .tag{font:13px 'IBM Plex Mono',monospace;color:var(--acc);border:1px solid var(--tagline);padding:4px 10px;white-space:nowrap}
+.row .thumb{flex:0 0 200px;display:block;aspect-ratio:3/2;overflow:hidden;border:1px solid var(--line)}
+.row .thumb img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1)}
+@media(max-width:700px){.row .thumb{flex-basis:100%;order:-1}}
+.empty{padding:40px 0;color:var(--mute);font:14px 'IBM Plex Mono',monospace}
+footer{background:var(--ink);color:#C4CBD5}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-block:32px;font:14px 'IBM Plex Mono',monospace}
+footer a{color:#fff}
 </style>
 </head>
 <body>
-<nav><a href="../"><b>Agostino Contemi</b></a><span class="live"><i></i>Blog · AI governance</span><a href="../">← Back<span class="lg"> to the scan</span></a></nav>
-<header>
- <canvas id="wave" aria-hidden="true"></canvas>
- <div class="tag">Blog · opinions and discussions</div>
- <h1>AI, <b>governed.</b></h1>
- <p class="lede">Opinions and open discussions on AI governance: how AI should be regulated, audited and trusted, especially when it reaches the clinic.</p>
- <div class="bar" id="tags" role="group" aria-label="Filter by topic"></div>
-</header>
-<main><div class="grid" id="grid" aria-live="polite"></div></main>
-<footer><span>© 2026 Agostino Contemi</span><a href="../">ago19pc.github.io</a></footer>
-<script>
-// Posts live in posts.json (newest first is not required, they are sorted by date).
-// Each entry: {"slug","title","date":"YYYY-MM-DD","excerpt","tags":[...],"cover"?,"video"?:true,"duration"?,"url"?}
-// Without "url", a post links to ./<slug>/
-const grid=document.getElementById('grid'),tagsEl=document.getElementById('tags');
-const demo=new URLSearchParams(location.search).has('demo');
-const DEMO=[
- {slug:'demo-1',title:'Example post: who audits a clinical AI model?',date:'2027-01-10',excerpt:'This is how a post will look on the blog home page. The newest post is shown large.',tags:['Regulation','Healthcare']},
- {slug:'demo-2',title:'Example post: the AI Act in practice',date:'2027-01-03',excerpt:'A short excerpt, the date and the topics of the discussion.',tags:['AI Act']},
- {slug:'demo-3',title:'Example post: explainability is not optional',date:'2026-12-28',excerpt:'Covers can be an image; without one, a generated cover is drawn.',tags:['Explainability'],readtime:'6 min read'}
-];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=d=>{const x=new Date(d+'T12:00:00');return isNaN(x)?esc(d):x.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})};
-let posts=[],active=null;
-function cover(p,i){
- if(p.cover)return `<img src="${esc(p.cover)}" alt="" loading="lazy">`;
- const h=[340,170,200,20][i%4];
- return `<svg class="gen" viewBox="0 0 160 90" preserveAspectRatio="none"><defs><linearGradient id="g${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h} 70% 14%)"/><stop offset="1" stop-color="#04060a"/></linearGradient></defs><rect width="160" height="90" fill="url(#g${i})"/><text x="14" y="40" font-family="Sora,sans-serif" font-size="26" font-weight="600" fill="#3ff0d0" opacity=".85">§</text>${Array.from({length:6},(_,k)=>{const w=40+Math.abs(Math.sin(k*1.9+i*2.3))*90;return `<rect x="14" y="${50+k*6}" width="${w}" height="2.2" rx="1.1" fill="${k===0?'#ff5a7a':'#e9eef2'}" opacity="${k===0?.8:.22}"/>`}).join('')}</svg>`;
-}
-function render(){
- const list=posts.filter(p=>!active||(p.tags||[]).includes(active));
- if(!list.length){grid.innerHTML=`<div class="empty" style="grid-column:1/-1"><span class="live"><i></i>Drafting</span><h2>The first post is on its way.</h2><p>Opinions and discussions on AI governance will show up here soon.</p></div>`;return}
- grid.innerHTML=list.map((p,i)=>`<a class="post${i===0&&!active?' first':''}" style="animation-delay:${i*70}ms" href="${esc(p.url||p.slug+'/')}">
-  <div class="cover">${cover(p,i)}${p.video?`<span class="play">${esc(p.duration||'Watch')}</span>`:''}</div>
-  <div class="body"><div class="meta"><span>${fmt(p.date)}</span>${p.readtime?`<span>${esc(p.readtime)}</span>`:''}${(p.tags||[]).map(t=>`<span class="t">#${esc(t)}</span>`).join('')}</div>
-  <h2>${esc(p.title)}</h2>${p.excerpt?`<p>${esc(p.excerpt)}</p>`:''}</div></a>`).join('');
-}
-function tags(){
- const all=[...new Set(posts.flatMap(p=>p.tags||[]))];
- if(!all.length){tagsEl.innerHTML='';return}
- tagsEl.innerHTML=['All',...all].map(t=>`<button class="chip" aria-pressed="${(t==='All'&&!active)||t===active}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
-}
-tagsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;active=b.dataset.t==='All'?null:b.dataset.t;tags();render()});
-(demo?Promise.resolve(DEMO):fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[]))
- .then(d=>{posts=(Array.isArray(d)?d:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));tags();render()});
+<header class="top"><div class="wrap">
+<a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="22" height="22"/><path d="M3 14h22M14 3v22"/></svg>Note di governance</a>
+<div class="right">
+<nav class="main" aria-label="Sezioni"><a href="#saggi"><span data-l="it">/saggi</span><span data-l="en">/essays</span></a><a href="../">/ago19pc</a></nav>
+<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-set="it" aria-pressed="true" lang="it">IT</button><button type="button" data-set="en" aria-pressed="false" lang="en">EN</button></div>
+</div>
+</div></header>
 
-// header waveform
-const cv=document.getElementById('wave'),cx=cv.getContext('2d'),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,dpr;
-function size(){dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)}
-addEventListener('resize',size);size();
-function draw(t){
- cx.clearRect(0,0,W,H);
- const x0=W*.58,mid=H*.74;
- [['rgba(63,240,208,.5)',0,1],['rgba(255,90,122,.45)',1.7,.7],['rgba(255,255,255,.12)',3.1,.45]].forEach(([c,ph,amp])=>{
-  cx.beginPath();
-  for(let x=x0;x<=W;x+=3){const u=(x-x0)/(W-x0);const env=Math.sin(u*Math.PI);
-   const y=mid+env*amp*(Math.sin(u*18+t*.0016+ph)*26+Math.sin(u*47-t*.0023+ph)*10+Math.sin(u*5+t*.0007)*18);
-   x===x0?cx.moveTo(x,y):cx.lineTo(x,y)}
-  cx.strokeStyle=c;cx.lineWidth=1.5;cx.stroke()});
- if(!reduce)requestAnimationFrame(draw);
+<main class="wrap">
+<section class="hero">
+<div>
+<p class="kick" data-l="it">// governance dell'IA, un concetto alla volta</p>
+<p class="kick" data-l="en" lang="en">// AI governance, one concept at a time</p>
+<h1 data-l="it">Concetti, norme e istituzioni dell'intelligenza artificiale, discussi con metodo.</h1>
+<h1 data-l="en" lang="en">Concepts, rules and institutions of artificial intelligence, discussed with method.</h1>
+</div>
+<p class="lede" data-l="it">Saggi e riflessioni su chi controlla l'intelligenza artificiale, con quali regole e con quali responsabilità. Ogni articolo è in italiano e in inglese.</p>
+<p class="lede" data-l="en" lang="en">Essays and reflections on who controls artificial intelligence, under which rules and with which responsibilities. Every article is in Italian and English.</p>
+</section>
+
+<section class="areas" id="areas" aria-label="Aree"></section>
+
+<section class="list" id="saggi">
+<div class="head"><h2 id="listTitle"></h2><button type="button" id="all" hidden></button></div>
+<div class="rows" id="rows" aria-live="polite"></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Agostino Contemi · Note di governance</span><span style="display:flex;gap:24px"><a href="../">ago19pc.github.io</a><a href="https://github.com/Ago19pc">github</a></span></div></footer>
+
+<script>
+{
+  const AREAS=[
+    {k:'concetti',n:'01',it:['Concetti','Rischio, trasparenza, accountability: cosa vogliono dire.'],en:['Concepts','Risk, transparency, accountability: what they mean.']},
+    {k:'norme',n:'02',it:['Norme','AI Act, standard tecnici, codici di condotta.'],en:['Rules','AI Act, technical standards, codes of conduct.']},
+    {k:'istituzioni',n:'03',it:['Istituzioni','Chi decide, chi controlla, chi risponde.'],en:['Institutions','Who decides, who controls, who answers.']},
+    {k:'casi',n:'04',it:['Casi','Episodi concreti letti con gli strumenti della governance.'],en:['Cases','Real episodes read with the tools of governance.']}
+  ];
+  const UI={it:{latest:'Ultimi saggi',inArea:'Saggi in ',all:'tutti i saggi →',none:'// nessun saggio in quest\'area, per ora',count:n=>n===1?'1 saggio':n+' saggi',read:'lettura'},
+            en:{latest:'Latest essays',inArea:'Essays in ',all:'all essays →',none:'// no essays in this area yet',count:n=>n===1?'1 essay':n+' essays',read:'read'}};
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $=id=>document.getElementById(id);
+  let lang='it',area=null,posts=[];
+  const pick=(p,f)=>lang==='en'&&p[f+'_en']?p[f+'_en']:p[f];
+  function render(){
+    const u=UI[lang];
+    $('areas').innerHTML=AREAS.map(a=>{const c=posts.filter(p=>p.area===a.k).length;const t=a[lang];
+      return `<button type="button" data-k="${a.k}" aria-pressed="${area===a.k}"><span class="n">${a.n}</span><span class="l">${t[0]}</span><span class="d">${t[1]}</span><span class="c">${u.count(c)}</span></button>`}).join('');
+    const ar=AREAS.find(a=>a.k===area);
+    $('listTitle').textContent=ar?u.inArea+ar[lang][0].toLowerCase():u.latest;
+    $('all').hidden=!area; $('all').textContent=u.all;
+    const list=posts.filter(p=>!area||p.area===area);
+    $('rows').innerHTML=list.length?list.map(p=>{const href=esc(p.url||p.slug+'/');const ar=AREAS.find(a=>a.k===p.area);
+      return `<article class="row">
+<span class="date">${esc(p.date)}</span>
+<div class="main"><h3><a href="${href}">${esc(pick(p,'title'))}</a></h3>${pick(p,'excerpt')?`<p>${esc(pick(p,'excerpt'))}</p>`:''}
+<div class="meta">${ar?`<span class="tag">${esc(ar[lang][0].toLowerCase())}</span>`:''}${p.readtime?`<span>${esc(p.readtime)} ${u.read}</span>`:''}${p.langs?`<span>${esc(p.langs)}</span>`:''}</div></div>
+${p.cover?`<a class="thumb" href="${href}" tabindex="-1" aria-hidden="true"><img src="${esc(p.cover)}" alt="" loading="lazy"></a>`:''}
+</article>`}).join(''):`<p class="empty">${u.none}</p>`;
+  }
+  function setLang(l,save){lang=l;document.documentElement.lang=l;
+    document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
+    if(save){try{localStorage.setItem('ng-lang',l)}catch(e){}} render();}
+  document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.set,true)});
+  $('areas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;area=area===b.dataset.k?null:b.dataset.k;render()});
+  $('all').addEventListener('click',()=>{area=null;render()});
+  try{const s=localStorage.getItem('ng-lang');if(s==='it'||s==='en')lang=s}catch(e){}
+  if(location.hash==='#en')lang='en';
+  setLang(lang,false);
+  fetch('posts.json',{cache:'no-cache'}).then(r=>r.ok?r.json():[]).catch(()=>[])
+    .then(d=>{posts=(Array.isArray(d)?d:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));render()});
 }
-requestAnimationFrame(draw);
 </script>
 </body>
 </html>
