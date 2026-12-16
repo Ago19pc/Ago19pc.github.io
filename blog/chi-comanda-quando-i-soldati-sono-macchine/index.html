@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chi comanda quando i soldati sono macchine?</title>
+<meta name="claude:search" content="Pagina di un saggio di blog sulla governance dell'intelligenza artificiale, in italiano, dal titolo Chi comanda quando i soldati sono macchine. Il lettore legge un articolo lungo con indice laterale numerato, una foto d'archivio in apertura, uno schema, un riquadro di definizione e le note con le fonti. Stile tecnico-istituzionale bianco con IBM Plex e accento blu, simile a un policy lab o a un think tank.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1318);--ink:light-dark(#12161C,#E8ECF1);--text:light-dark(#232A33,#D3D9E1);--mute:light-dark(#5B6573,#98A2B0);--line:light-dark(#E3E7ED,#262D36);--acc:light-dark(#0B4FD6,#6A9BFF);--defbg:light-dark(#F4F7FC,#151C27);--defline:light-dark(#DCE5F5,#24324A);--foot:#12161C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc);text-decoration:none}a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding-block:14px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:600;font-size:18px}
+.brand:hover{text-decoration:none}
+nav.main{display:flex;flex-wrap:wrap;font:14px 'IBM Plex Mono',monospace}
+nav.main a{color:var(--ink);padding:12px}
+.hero{padding:clamp(36px,6vw,64px) 0 36px}
+.crumb{margin:0 0 20px;font:14px 'IBM Plex Mono',monospace;color:var(--mute)}
+.crumb a{color:var(--mute)}.crumb b{font-weight:400;color:var(--acc)}
+h1{margin:0;max-width:900px;font-weight:600;font-size:clamp(34px,5.4vw,52px);line-height:1.08;letter-spacing:-0.02em}
+.sub{margin:20px 0 0;max-width:760px;font-size:clamp(18px,2.2vw,21px);line-height:1.55;color:var(--mute)}
+.meta{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px 28px;font:14px 'IBM Plex Mono',monospace;color:var(--mute)}
+.tag{color:var(--acc);border:1px solid var(--defline);padding:2px 10px}
+.lead{margin:0;border-block:1px solid var(--line)}
+.lead img{display:block;width:100%;height:clamp(260px,46vw,560px);object-fit:cover;object-position:center 60%;filter:grayscale(1) contrast(1.05)}
+.lead figcaption{padding:12px 0;font-size:14px;color:var(--mute)}
+.grid{display:flex;flex-wrap:wrap;gap:56px;padding:48px 0 80px}
+.toc{flex:1 1 220px;font-size:15px}
+.toc .lbl{margin:0 0 12px;font:13px 'IBM Plex Mono',monospace;color:var(--mute)}
+.toc ol{margin:0;padding:0;list-style:none;border-left:1px solid var(--line)}
+.toc a{display:flex;gap:10px;padding:8px 16px;color:var(--mute);margin-left:-1px;border-left:2px solid transparent;line-height:1.35}
+.toc a span{font:13px/1.6 'IBM Plex Mono',monospace;color:var(--acc);flex:none}
+.toc a.on{color:var(--ink);border-left-color:var(--acc);font-weight:500}
+.toc a:hover{text-decoration:none;color:var(--ink)}
+@media(min-width:900px){.toc>div{position:sticky;top:24px}}
+article{flex:999 1 560px;max-width:720px;font:19px/1.75 'IBM Plex Serif',Georgia,serif;color:var(--text)}
+article p{margin:0 0 24px}
+article h2{margin:56px 0 16px;font:600 26px/1.3 'IBM Plex Sans',sans-serif;color:var(--ink)}
+article h2:first-child{margin-top:0}
+article h2 .n{font:500 16px 'IBM Plex Mono',monospace;color:var(--acc);margin-right:12px}
+article strong{color:var(--ink);font-weight:600}
+article ul{margin:0 0 24px;padding-left:22px}article li{margin-bottom:12px}
+.footnote-ref{font:13px 'IBM Plex Mono',monospace;margin-left:2px}
+.footnote-ref sup{vertical-align:super;font-size:inherit}
+.def{margin:32px 0;padding:24px 28px;background:var(--defbg);border:1px solid var(--defline);font-family:'IBM Plex Sans',sans-serif}
+.def .lbl{margin:0 0 8px;font:13px 'IBM Plex Mono',monospace;color:var(--acc)}
+.def p:last-child{margin:0;font-size:17px;line-height:1.6;color:var(--ink)}
+.fig{margin:36px 0;font-family:'IBM Plex Sans',sans-serif}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto;color:var(--ink);border:1px solid var(--line);padding:12px}
+.fig figcaption{margin-top:10px;font-size:14px;line-height:1.5;color:var(--mute)}
+.fonti{margin-top:64px;padding-top:24px;border-top:2px solid var(--ink);font-family:'IBM Plex Sans',sans-serif}
+.fonti h2{margin:0 0 16px;font-size:20px}
+.fonti ol{margin:0;padding-left:24px;font-size:15px;line-height:1.6;color:var(--mute)}
+.fonti li{margin-bottom:8px}.fonti p{margin:0}
+.footnote-back{margin-left:6px}
+html[lang=it] [data-l=en],html[lang=en] [data-l=it]{display:none!important}
+.lang{display:flex;border:1px solid var(--line);font:500 13px 'IBM Plex Mono',monospace}
+.lang button{all:unset;cursor:pointer;min-width:44px;min-height:36px;display:grid;place-items:center;color:var(--mute)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.right{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.next{border-top:1px solid var(--line);padding:40px 0 72px}
+.next p{margin:0;font:14px 'IBM Plex Mono',monospace;color:var(--mute)}
+footer{background:var(--foot);color:#C4CBD5}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;padding-block:32px;font:14px 'IBM Plex Mono',monospace}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs></svg>
+<header class="top"><div class="wrap">
+<a class="brand" href="../"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--acc)" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="22" height="22"/><path d="M3 14h22M14 3v22"/></svg>Note di governance</a>
+<div class="right"><nav class="main" aria-label="Sezioni"><a href="../"><span data-l="it">/blog</span><span data-l="en">/blog</span></a><a href="../../">/home</a></nav>
+<div class="lang" role="group" aria-label="Lingua / Language"><button type="button" data-set="it" aria-pressed="true" lang="it" title="Leggi in italiano">IT</button><button type="button" data-set="en" aria-pressed="false" lang="en" title="Read in English">EN</button></div></div>
+</div></header>
+
+<main>
+<section class="hero wrap">
+<div data-l="it"><p class="crumb"><a href="../">blog</a> / <b>istituzioni</b> / chi-comanda-quando-i-soldati-sono-macchine</p>
+<h1>Chi comanda quando i soldati sono macchine?</h1>
+<p class="sub">Il potere ha sempre avuto bisogno dei molti. Robot e intelligenza artificiale possono renderli superflui. La partita sul controllo delle macchine si gioca adesso.</p>
+<div class="meta"><span>Ago</span><span>2026-12-16</span><span>14 min di lettura</span><span class="tag">istituzioni</span></div></div>
+<div data-l="en" lang="en"><p class="crumb"><a href="../">blog</a> / <b>institutions</b> / who-is-in-command-when-the-soldiers-are-machines</p>
+<h1>Who is in command when the soldiers are machines?</h1>
+<p class="sub">Power has always needed the many. Robots and artificial intelligence may make them unnecessary. The contest over who controls the machines is being played now.</p>
+<div class="meta"><span>Ago</span><span>2026-12-16</span><span>14 min read</span><span class="tag">institutions</span></div></div>
+</section>
+
+<figure class="lead">
+<img src="img/suceava-1989.jpg" width="868" height="582" alt="Fotografia in bianco e nero dall'alto: un corteo di manifestanti con bandiere attraversa un incrocio a Suceava, dicembre 1989">
+<figcaption class="wrap"><span data-l="it">Manifestanti all'incrocio Mărășești, Suceava, 23 dicembre 1989. Fotografia esposta in un museo locale,</span><span data-l="en" lang="en">Protesters at the Mărășești crossroads, Suceava, 23 December 1989. Photograph on display in a local museum,</span> <a href="https://commons.wikimedia.org/wiki/File:Protestatari_%C3%AEn_Suceava_(decembrie_1989).jpg">Wikimedia Commons</a>, CC0.</figcaption>
+</figure>
+
+<div class="wrap grid">
+<nav class="toc" aria-label="Indice"><div>
+<p class="lbl" data-l="it">// indice</p><p class="lbl" data-l="en">// contents</p>
+<ol data-l="it">
+<li><a href="#it-il-potere-ha-bisogno-dei-molti"><span>01</span>Il potere ha bisogno dei molti</a></li>
+<li><a href="#it-il-freno-sparisce"><span>02</span>Il freno sparisce</a></li>
+<li><a href="#it-il-nodo-tecnico-la-fiducia-si-sposta"><span>03</span>Il nodo tecnico: la fiducia si sposta</a></li>
+<li><a href="#it-gli-umani-diventano-superflui"><span>04</span>Gli umani diventano superflui</a></li>
+<li><a href="#it-perché-la-rivoluzione-diventa-molto-difficile"><span>05</span>Perché la rivoluzione diventa molto difficile</a></li>
+<li><a href="#it-cosa-si-può-fare-controllare-chi-controlla"><span>06</span>Cosa si può fare: controllare chi controlla</a></li>
+<li><a href="#it-la-partita-si-gioca-adesso"><span>07</span>La partita si gioca adesso</a></li>
+<li><a href="#it-fonti"><span>&nbsp;&nbsp;</span>Fonti</a></li>
+</ol>
+<ol data-l="en" lang="en">
+<li><a href="#en-power-needs-the-many"><span>01</span>Power needs the many</a></li>
+<li><a href="#en-the-brake-disappears"><span>02</span>The brake disappears</a></li>
+<li><a href="#en-the-technical-knot-trust-moves"><span>03</span>The technical knot: trust moves</a></li>
+<li><a href="#en-humans-become-superfluous"><span>04</span>Humans become superfluous</a></li>
+<li><a href="#en-why-revolution-becomes-much-harder"><span>05</span>Why revolution becomes much harder</a></li>
+<li><a href="#en-what-can-be-done-controlling-those-who-control"><span>06</span>What can be done: controlling those who control</a></li>
+<li><a href="#en-the-game-is-being-played-now"><span>07</span>The game is being played now</a></li>
+<li><a href="#en-fonti"><span>&nbsp;&nbsp;</span>Sources</a></li>
+</ol>
+</div></nav>
+<article data-l="it">
+<h2 id="it-il-potere-ha-bisogno-dei-molti"><span class="n">01</span>Il potere ha bisogno dei molti</h2>
+<p>Bucarest, 22 dicembre 1989. Il giorno prima Nicolae Ceaușescu aveva parlato a circa centomila persone dal balcone del Comitato centrale, convinto di ricevere l’ennesima ovazione. Invece la piazza aveva cominciato a fischiare. Da quasi una settimana, dopo le proteste di Timișoara, l’esercito sparava sulla folla. Quella mattina il ministro della Difesa muore in circostanze mai del tutto chiarite, e nel giro di poche ore succede la cosa che nessun apparato di sicurezza può prevedere fino in fondo: i soldati nelle strade passano quasi in blocco dalla parte dei manifestanti. Poco prima di mezzogiorno Ceaușescu fugge in elicottero dal tetto del palazzo. Tre giorni dopo viene processato e fucilato.<a href="#it-fn1" class="footnote-ref" id="it-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>Il regime romeno era uno dei più duri d’Europa, con una polizia politica capillare e un esercito numeroso. Eppure è caduto nel momento in cui chi doveva sparare ha smesso di farlo.</p>
+<p>Non è un caso isolato. È la regola di fondo di ogni potere, anche il più autoritario: nessuno governa da solo. Servono soldati e poliziotti per imporre l’ordine, funzionari per amministrare, lavoratori per produrre la ricchezza che mantiene tutto in piedi. Hannah Arendt lo diceva distinguendo il potere dalla violenza: la violenza può distruggere il potere, ma non può sostituirlo, perché il potere nasce dall’agire insieme di molte persone.<a href="#it-fn2" class="footnote-ref" id="it-fnref2" role="doc-noteref"><sup>2</sup></a> Gene Sharp ne ha fatto la base della sua teoria della resistenza nonviolenta: ogni governo dipende dalla collaborazione dei governati, e quando quella collaborazione viene ritirata il governo vacilla.<a href="#it-fn3" class="footnote-ref" id="it-fnref3" role="doc-noteref"><sup>3</sup></a> Gli studi di Erica Chenoweth e Maria Stephan sulle grandi campagne di resistenza del Novecento mostrano che le defezioni delle forze di sicurezza sono uno dei fattori che più spesso decidono l’esito di una rivolta.<a href="#it-fn4" class="footnote-ref" id="it-fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>Questo freno funziona anche in piccolo, ogni giorno. Il vigile che chiude un occhio, il poliziotto che lascia correre, il giudice che applica una norma in modo da non rovinare la vita a qualcuno. Quando una legge è percepita come ingiusta, prima ancora di essere cambiata viene ammorbidita da chi la deve applicare. In un certo senso l’umanità si protegge da sola, attraverso le persone che stanno dentro le istituzioni.</p>
+<p>Il soldato che abbassa il fucile e il vigile che lascia correre sono due forme dello stesso potere: il potere dei molti di non collaborare.</p>
+<h2 id="it-il-freno-sparisce"><span class="n">02</span>Il freno sparisce</h2>
+<p>Ora immaginiamo che quei soldati siano macchine.</p>
+<p>Non serve fantascienza. Droni armati, robot per la sorveglianza, sistemi che riconoscono volti e comportamenti esistono già, e la loro diffusione nella sicurezza pubblica è solo questione di tempo e di costi. Una macchina non ha una famiglia in mezzo alla folla, non prova vergogna, non esita. Esegue.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 300" role="img" aria-label="Schema: prima il potere passava da soldati e lavoratori che potevano rifiutarsi; con le macchine passa dalle aziende che scrivono il software.">
+<g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="currentColor">
+<text x="20" y="28" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--acc)">ieri</text>
+<rect x="20" y="44" width="120" height="44" fill="none" stroke="currentColor"/><text x="80" y="71" text-anchor="middle">potere</text>
+<path d="M140 66h60" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="204" y="44" width="160" height="44" fill="none" stroke="currentColor"/><text x="284" y="65" text-anchor="middle">soldati, poliziotti,</text><text x="284" y="81" text-anchor="middle">lavoratori</text>
+<path d="M364 66h60" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="394" y="56" text-anchor="middle" font-size="12" fill="var(--acc)">rifiuto</text>
+<rect x="428" y="44" width="120" height="44" fill="none" stroke="currentColor"/><text x="488" y="71" text-anchor="middle">cittadini</text>
+<text x="20" y="168" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--acc)">domani</text>
+<rect x="20" y="184" width="120" height="44" fill="none" stroke="currentColor"/><text x="80" y="211" text-anchor="middle">potere</text>
+<path d="M140 206h60" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="204" y="184" width="160" height="44" fill="var(--acc)" stroke="var(--acc)"/><text x="284" y="205" text-anchor="middle" fill="#fff">aziende: software,</text><text x="284" y="221" text-anchor="middle" fill="#fff">chip, robot</text>
+<path d="M364 206h60" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="428" y="184" width="120" height="44" fill="none" stroke="currentColor"/><text x="488" y="211" text-anchor="middle">cittadini</text>
+<text x="284" y="262" text-anchor="middle" font-size="13">nessun anello che possa dire di no</text>
+</g>
+</svg>
+<figcaption>Dove passava il freno. Ieri tra chi comanda e i cittadini c'erano persone che potevano rifiutarsi; domani ci sono macchine e chi ne scrive il software.</figcaption>
+</figure>
+<p>Il punto non è che le macchine siano cattive. Il punto è che con loro sparisce la possibilità del rifiuto. E il potere, in ultima analisi, non è la legge scritta: è chi ti può costringere a fare cosa. Una legge vale perché, se non la rispetti, qualcuno ti porta in carcere. Se quel qualcuno è una macchina, la domanda decisiva diventa: chi comanda la macchina?</p>
+<p>La risposta istintiva è “lo stato”. Max Weber definiva lo stato proprio come la comunità che rivendica con successo il monopolio dell’uso legittimo della forza fisica.<a href="#it-fn5" class="footnote-ref" id="it-fnref5" role="doc-noteref"><sup>5</sup></a> Ma guardiamo come funzionerebbe in pratica. Lo stato può comprare o noleggiare i robot, come oggi noleggia lo spazio sui server delle grandi aziende tecnologiche. Il software che ci gira sopra, però, lo scrive e lo aggiorna l’azienda che li produce. Lo stato possiede la carrozzeria; il cervello resta altrove.</p>
+<p>Chi controlla robot e algoritmi controlla davvero cosa succede per strada. E se a controllarli sono poche aziende, il monopolio della forza passa di fatto nelle loro mani, anche se formalmente resta allo stato.</p>
+<h2 id="it-il-nodo-tecnico-la-fiducia-si-sposta"><span class="n">03</span>Il nodo tecnico: la fiducia si sposta</h2>
+<p>C’è un’obiezione ragionevole: basta pretendere che il software sia aperto e verificabile. Se il codice è pubblico, chiunque può controllare cosa fa la macchina.</p>
+<p>Il problema è che il codice pubblicato e il codice che gira davvero su una macchina sono due cose diverse. Come fai a sapere che il robot davanti a te esegue esattamente il programma che hai letto, e non una versione modificata?</p>
+<p>La risposta tecnica esiste e si chiama, semplificando, <em>calcolo affidabile</em>. Dentro la macchina c’è un chip speciale, progettato per non poter essere manomesso, che misura il software all’avvio e ne produce una sorta di certificato firmato. Chi vuole verificare chiede alla macchina questo certificato e lo confronta con quello atteso. Se coincidono, il software è quello giusto. Resta da decidere chi custodisce “quello atteso”, e ci torneremo più avanti.</p>
+<div class="def"><p class="lbl">definizione</p><p><strong>Attestazione remota</strong>: Procedura con cui un dispositivo dimostra a un soggetto esterno quale software sta eseguendo, tramite una misura firmata da un chip di sicurezza integrato nell’hardware.</p></div>
+<figure class="fig">
+<img src="img/chip-tpm.jpg" width="960" height="720" alt="Primo piano di un chip di sicurezza nero saldato su una scheda madre verde" loading="lazy">
+<figcaption>Un chip di sicurezza (TPM) su una scheda madre di un portatile. È qui che si sposta la fiducia. Foto: Raimond Spekking, <a href="https://commons.wikimedia.org/wiki/File:HP_Pavilion_14-q030sg_-_motherboard_-_Infineon_SLB9655TT12-1436.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</figcaption>
+</figure>
+<p>Sembra una soluzione, ma guardiamola meglio. Per credere al certificato devo fidarmi del chip. Per fidarmi del chip devo fidarmi di chi l’ha progettato e prodotto. La fiducia non è sparita: si è spostata. Dal codice, che tutti possono leggere, all’hardware, che sanno costruire pochissime aziende al mondo.</p>
+<p>Ogni soluzione tecnica al problema della fiducia finisce così: sposta la fiducia un gradino più in basso, e a ogni gradino i soggetti di cui ci si deve fidare sono di meno. Alla fine la fiducia si sposta e basta. E si concentra.</p>
+<p>Questo apre una domanda che lascio al lettore, perché non ha una risposta semplice. Conviene che ogni stato abbia il proprio produttore di chip, con il rischio che ogni governo controlli le proprie macchine senza che nessuno controlli lui? Oppure un unico produttore sovranazionale, che diventa però un singolo punto da conquistare? O ancora più produttori, sorvegliati da ispettori indipendenti sul modello dell’Agenzia internazionale per l’energia atomica per il nucleare? Ognuna di queste strade ha costi e rischi diversi, e merita un’analisi a parte.</p>
+<h2 id="it-gli-umani-diventano-superflui"><span class="n">04</span>Gli umani diventano superflui</h2>
+<p>Finora ho parlato di chi impugna le armi. Ma il potere dei molti non è mai passato solo da lì. Passava anche dal lavoro.</p>
+<p>Lo sciopero è stato per due secoli lo strumento con cui chi non aveva armi poteva costringere chi governava a trattare. Funzionava per lo stesso motivo del soldato che non spara: senza i lavoratori, la macchina economica si ferma. Se il lavoro lo fanno le macchine, anche questo rifiuto perde forza.</p>
+<p>C’è un modo di leggere il capitalismo che qui diventa utile. Il capitalismo non è solo un sistema per produrre ricchezza: è anche un meccanismo che distribuisce potere attraverso il denaro. E il denaro, finora, doveva passare dalle persone, come stipendio da lavoratori e come spesa da consumatori. Le aziende avevano bisogno di noi due volte: per produrre e per comprare.</p>
+<p>L’obiezione classica a ogni scenario di automazione totale è proprio questa: se nessuno lavora e quindi nessuno guadagna, chi compra? Ma è un’obiezione che vale solo finché il sistema ha bisogno di vendere. In un’economia in cui le macchine producono, si riparano e si costruiscono da sole, chi le possiede non ha più bisogno né di lavoratori né di clienti. Il sistema si autoalimenta. È la stessa dinamica che gli economisti osservano negli stati che vivono di petrolio, dove il governo non dipende dalle tasse dei cittadini e quindi può permettersi di ignorarli. Luke Drago e Rudolf Laine l’hanno chiamata <em>la maledizione dell’intelligenza</em>.<a href="#it-fn6" class="footnote-ref" id="it-fnref6" role="doc-noteref"><sup>6</sup></a> In un mondo così la presenza degli umani diventa, semplicemente, superflua.</p>
+<p>Cosa succede allora alle persone? Uno scenario possibile, non l’unico, è un assegno minimo garantito a tutti per il semplice fatto di esistere. Si può discutere se sia una liberazione dal lavoro o una perdita di potere, e la risposta dipende probabilmente da ciascuno. Ma una cosa è chiara: un assegno minimo è, appunto, minimo. Basta per vivere, non per investire, costruire, rischiare. Se il lavoro era la scala con cui si saliva di classe, togliendo il lavoro si toglie la scala. Forse resterebbe l’arte come via per distinguersi, se nel frattempo non verrà sostituita anche quella.</p>
+<p>Il risultato sarebbe una società con due classi soltanto: una grande classe di persone mantenute, senza possibilità di salire, e una piccolissima classe di proprietari delle aziende che producono robot e intelligenza artificiale. Chi possiede le macchine avrebbe, di fatto, il controllo del pianeta.</p>
+<p>C’è chi propone di risolvere il problema con la proprietà diffusa: i cittadini possiedono quote delle macchine e ricevono dividendi. Ma a guardarla bene è lo stesso assegno, giustificato meglio. Invece di dire “diamo soldi a tutti”, si dice “ci dividiamo i frutti”. Il reddito arriva, il potere no. E c’è il rischio che un reddito minimo garantito faccia leva sulla nostra tendenza ad accontentarci, facendoci accettare una condizione che forse non vorremmo.</p>
+<p>La questione principale non è chi possiede le macchine. È chi le controlla.</p>
+<h2 id="it-perché-la-rivoluzione-diventa-molto-difficile"><span class="n">05</span>Perché la rivoluzione diventa molto difficile</h2>
+<p>Ogni teoria classica del cambiamento radicale, a partire da quella marxista, presuppone una cosa: che la forza, alla fine, stia dalla parte dei molti. I molti lavorano, i molti combattono, i molti possono fermare tutto.</p>
+<p>In un mondo in cui l’ordine pubblico è affidato alle macchine, una rivoluzione non diventa impossibile, ma diventa molto più difficile. Vorrebbe dire armare la popolazione contro i robot, con un esito tutt’altro che scontato.</p>
+<p>E prima ancora di arrivare allo scontro, ci sono i sistemi di controllo passivo, che esistono già oggi. L’analisi dei contenuti che pubblichiamo, la profilazione, la capacità di orientare il dibattito pubblico e perfino le elezioni attraverso i social network. Andreas Hepp parla di <em>mediatizzazione profonda</em>: una società in cui ogni ambito della vita passa attraverso i media digitali e i dati che producono.<a href="#it-fn7" class="footnote-ref" id="it-fnref7" role="doc-noteref"><sup>7</sup></a> In una società così, il dissenso può essere visto, misurato e disinnescato prima di diventare organizzazione.</p>
+<p>Rimane, oggi, un’ultima linea di difesa: le persone che lavorano dentro le aziende che costruiscono queste macchine. Ingegneri, ricercatori, tecnici. Sono loro i nuovi soldati che possono ancora abbassare il fucile: rifiutarsi di costruire certe funzioni, denunciare, scioperare. Ma è una finestra che si sta chiudendo, perché i modelli stanno imparando a fare anche il loro lavoro.</p>
+<h2 id="it-cosa-si-può-fare-controllare-chi-controlla"><span class="n">06</span>Cosa si può fare: controllare chi controlla</h2>
+<p>Se il nodo è il controllo della forza, le soluzioni devono rispondere a una domanda semplice: chi controlla chi?</p>
+<p><strong>Separare i poteri anche sulle macchine.</strong> Le regole su cosa una macchina può fare a un essere umano devono essere decise dalla politica, non dalle aziende. Accanto a chi scrive le regole serve un’autorità tecnica indipendente che verifichi che le macchine le eseguano davvero, con accesso ai chip e al software. E servono giudici delle macchine, accanto ai giudici delle persone: tribunali con la competenza per stabilire cosa è successo quando una macchina ha usato la forza.</p>
+<p><strong>Un nome e un cognome per ogni uso della forza.</strong> Quando una macchina fa del male a qualcuno, il rischio più concreto è che nessuno ne risponda. In filosofia si chiama <em>responsibility gap</em>: con sistemi che imparano e decidono in parte da soli, la responsabilità si disperde tra chi li ha ordinati, chi li ha programmati e chi li ha usati.<a href="#it-fn8" class="footnote-ref" id="it-fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>Per riempire questo vuoto non serve inventare tutto da zero. Possiamo partire da come funziona oggi per il poliziotto. In Italia la responsabilità penale è personale. L’agente che usa la forza è giustificato se adempie a un dovere o se usa le armi nei casi previsti dalla legge, e il giudice valuta se il suo intervento era necessario e proporzionato nella situazione in cui si trovava. Chi esegue un ordine illegittimo ne risponde anch’egli, salvo che lo abbia ritenuto legittimo per errore.<a href="#it-fn9" class="footnote-ref" id="it-fnref9" role="doc-noteref"><sup>9</sup></a> Lo stesso schema può valere per le macchine: dove oggi risponde il poliziotto, domani risponde chi controlla la macchina per strada.</p>
+<p>Con una catena di responsabilità chiara:</p>
+<ul>
+<li><strong>Chi ordina l’uso</strong> è il responsabile finale. Se non specifica bene come la macchina deve comportarsi, le conseguenze delle sue omissioni sono sue, non di chi l’ha programmata.</li>
+<li><strong>Chi controlla la macchina sul campo</strong> risponde quando prende decisioni fuori dal manuale. Il suo primo dovere è semplice: se sa che in una certa condizione la macchina non è pronta, non deve mandarla in campo. E deve avere sempre un <em>kill switch</em>, la possibilità di fermare tutto all’ultimo istante.</li>
+<li><strong>Chi produce il software</strong> risponde se la macchina non fa ciò che le è stato chiesto, né una cosa di più né una di meno. Per le macchine che imparano, il produttore deve dichiarare in quali condizioni le ha provate: se sbagliano dentro quelle condizioni, la colpa è sua; se vengono usate fuori, è di chi le ha mandate lì.</li>
+<li><strong>Chi autorizza il sistema</strong> risponde quando lo approva senza avere i mezzi per verificarlo, quando ignora rischi noti, o quando non lo ritira dopo gli incidenti. Il caso del Boeing 737 MAX, in cui l’autorità dell’aviazione civile statunitense aveva delegato parte della certificazione allo stesso costruttore, mostra cosa succede quando il controllore si fida troppo del controllato.<a href="#it-fn10" class="footnote-ref" id="it-fnref10" role="doc-noteref"><sup>10</sup></a></li>
+</ul>
+<p>C’è però una trappola. Attribuire la colpa a chi controllava la macchina in quel momento è la via più semplice, e a volte è giusta. Ma se una persona sorveglia cento macchine contemporaneamente, e ognuna decide in una frazione di secondo, quel controllo è una finzione. Madeleine Clare Elish ha chiamato questo fenomeno <em>moral crumple zone</em>: come la carrozzeria di un’auto assorbe l’urto per proteggere chi sta dentro, l’operatore umano assorbe la colpa per proteggere il sistema.<a href="#it-fn11" class="footnote-ref" id="it-fnref11" role="doc-noteref"><sup>11</sup></a> Per evitarlo servono un limite fissato per legge al numero di macchine per operatore, come accade per i controllori di volo, il diritto di fermare la macchina senza subire conseguenze, e una regola di base: nel dubbio, la macchina si ferma e chiede.</p>
+<p>C’è poi una domanda che lascio aperta. Il vigile che chiude un occhio è un pezzo di umanità dentro le istituzioni. Questa clemenza va programmata nelle macchine? E allora chi decide in anticipo chi la merita? Oppure deve restare sempre nelle mani di un essere umano?</p>
+<p><strong>Una scatola nera che nessuno possa manomettere.</strong> Per giudicare serve sapere cosa è successo: cosa ha visto la macchina, cosa ha mostrato all’operatore, cosa ha deciso. Serve una scatola nera, come sugli aerei. Ma chi la custodisce? Non può essere solo lo stato né solo l’azienda, perché entrambi hanno interessi propri e possono essere corrotti. Sdoppiare i dati tra i due non basta, perché non protegge dal caso peggiore: stato e azienda d’accordo contro i cittadini. La tecnica offre una risposta: la blockchain. Ogni registrazione produce un’impronta digitale, un codice che cambia se il dato viene toccato anche di una virgola, e quell’impronta viene scritta subito su un registro distribuito, copiato su molti nodi indipendenti e che nessuno può riscrivere da solo. I dati restano riservati, ma diventano in un certo senso pubblici: chiunque può verificare che non siano stati alterati, e nessuno può farlo in silenzio, nemmeno stato e azienda d’accordo. Una copia completa va affidata a un soggetto indipendente da entrambi.</p>
+<p>Lo stesso principio vale per il software. Tutto ciò che deve restare originale, cioè le versioni ufficiali dei programmi autorizzati a girare sulle macchine, va registrato su sistemi distribuiti di questo tipo. È il riferimento con cui confrontare il certificato del chip di cui parlavamo: se l’impronta del software che gira non coincide con quella scritta sul registro, la macchina non è quella autorizzata. La fiducia nel chip resta, ma almeno il riferimento non lo custodisce più chi ha interesse a cambiarlo.</p>
+<h2 id="it-la-partita-si-gioca-adesso"><span class="n">07</span>La partita si gioca adesso</h2>
+<p>Nel dicembre del 1989 a Bucarest bastò che i soldati smettessero di sparare. Nessuna tecnologia, nessuna strategia: solo persone che, a un certo punto, hanno deciso di non collaborare.</p>
+<p>Questo freno ha protetto l’umanità per tutta la sua storia, spesso senza che ce ne accorgessimo. Le macchine possono toglierlo, e non per cattiveria: semplicemente perché non ne hanno bisogno.</p>
+<p>Ma niente di tutto questo è già scritto. Le macchine non sono ancora ovunque, le regole non sono ancora fissate, le aziende hanno ancora bisogno dei loro ingegneri e gli stati dei loro elettori. Questa è la fase critica: quella in cui si decide chi controllerà la forza quando la forza non avrà più bisogno di noi.</p>
+<p>A chi lavora in questo campo, nella tecnologia, nel diritto, nella politica, spetta una responsabilità precisa: costruire adesso i controlli, le catene di responsabilità e le garanzie che domani sarà troppo tardi per imporre. La partita non è chiusa. Si gioca adesso, prima che le macchine siano ovunque.</p>
+<section class="fonti" id="it-fonti"><h2>Fonti</h2>
+<ol>
+<li id="it-fn1"><p>Ricostruzione degli eventi da <a href="https://www.wikiwand.com/en/Romanian_Revolution">Romanian Revolution</a> e <a href="https://en.wikipedia.org/wiki/Vasile_Milea">Vasile Milea</a>, Wikipedia. Le proteste iniziarono a Timișoara il 16 dicembre 1989; Ceaușescu fu giustiziato il 25 dicembre.<a href="#it-fnref1" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn2"><p>Hannah Arendt, <em>Sulla violenza</em>, 1970.<a href="#it-fnref2" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn3"><p>Gene Sharp, <em>The Politics of Nonviolent Action</em>, 1973.<a href="#it-fnref3" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn4"><p>Erica Chenoweth e Maria J. Stephan, <em>Why Civil Resistance Works: The Strategic Logic of Nonviolent Conflict</em>, Columbia University Press, 2011.<a href="#it-fnref4" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn5"><p>Max Weber, <em>La politica come professione</em>, 1919.<a href="#it-fnref5" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn6"><p>Luke Drago e Rudolf Laine, <a href="https://intelligence-curse.ai/intelligence-curse.pdf">The Intelligence Curse</a>, 2025. Sul tema anche Jan Kulveit e altri, <a href="https://arxiv.org/abs/2501.16946">Gradual Disempowerment</a>, 2025.<a href="#it-fnref6" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn7"><p>Andreas Hepp, <a href="https://www.routledge.com/Deep-Mediatization/Hepp/p/book/9781138024991">Deep Mediatization</a>, Routledge, 2020.<a href="#it-fnref7" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn8"><p>Andreas Matthias, <a href="https://link.springer.com/doi/10.1007/s10676-004-3422-1">The responsibility gap: Ascribing responsibility for the actions of learning automata</a>, <em>Ethics and Information Technology</em>, 2004.<a href="#it-fnref8" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn9"><p>Costituzione italiana, art. 27; Codice penale, <a href="https://miolegale.it/codici/codice-penale/art-51/">art. 51</a> (adempimento di un dovere e ordine illegittimo) e <a href="https://brocardi.it/codice-penale/libro-primo/titolo-iii/capo-i/art53.html">art. 53</a> (uso legittimo delle armi).<a href="#it-fnref9" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn10"><p>U.S. DOT Office of Inspector General, <a href="https://www.oversight.gov/reports/audit/weaknesses-faas-certification-and-delegation-processes-hindered-its-oversight-737-max">Weaknesses in FAA’s Certification and Delegation Processes Hindered Its Oversight of the 737 MAX 8</a>, 2021; <a href="https://www.npr.org/2020/09/16/913426448/congressional-inquiry-faults-boeing-and-faa-failures-for-deadly-737-max-plane-cr">inchiesta del Congresso</a>, NPR, 2020.<a href="#it-fnref10" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="it-fn11"><p>Madeleine Clare Elish, <a href="https://doaj.org/article/97ff6743ea7a44a5ade2a04fd2c57a3c">Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction</a>, <em>Engaging Science, Technology, and Society</em>, 2019.<a href="#it-fnref11" class="footnote-back" role="doc-backlink">↩</a></p></li>
+</ol></section>
+</article>
+<article data-l="en" lang="en">
+<h2 id="en-power-needs-the-many"><span class="n">01</span>Power needs the many</h2>
+<p>Bucharest, 22 December 1989. The day before, Nicolae Ceaușescu had addressed some hundred thousand people from the balcony of the Central Committee, expecting yet another ovation. Instead the square had started to jeer. For almost a week, since the protests in Timișoara, the army had been firing on crowds. That morning the defence minister dies in circumstances that have never been fully explained, and within hours something happens that no security apparatus can ever fully predict: the soldiers in the streets go over, almost as one, to the side of the protesters. Shortly before noon Ceaușescu flees by helicopter from the roof of the building. Three days later he is tried and shot.<a href="#en-fn1" class="footnote-ref" id="en-fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>The Romanian regime was one of the harshest in Europe, with a pervasive secret police and a large army. Yet it fell the moment those who were supposed to shoot stopped doing so.</p>
+<p>This is not an isolated case. It is the underlying rule of all power, even the most authoritarian: nobody governs alone. It takes soldiers and police officers to impose order, officials to administer, workers to produce the wealth that keeps everything standing. Hannah Arendt made the point by distinguishing power from violence: violence can destroy power, but it cannot replace it, because power arises from many people acting together.<a href="#en-fn2" class="footnote-ref" id="en-fnref2" role="doc-noteref"><sup>2</sup></a> Gene Sharp built his theory of nonviolent resistance on it: every government depends on the cooperation of the governed, and when that cooperation is withdrawn, the government falters.<a href="#en-fn3" class="footnote-ref" id="en-fnref3" role="doc-noteref"><sup>3</sup></a> Erica Chenoweth and Maria Stephan’s studies of the great resistance campaigns of the twentieth century show that defections by the security forces are among the factors that most often decide the outcome of an uprising.<a href="#en-fn4" class="footnote-ref" id="en-fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>The same brake works on a small scale, every day. The traffic warden who turns a blind eye, the officer who lets it go, the judge who applies a rule in a way that does not ruin someone’s life. When a law is seen as unjust, it gets softened by those who must enforce it long before it is changed. In a sense, humanity protects itself through the people who sit inside its institutions.</p>
+<p>The soldier who lowers his rifle and the warden who lets it go are two forms of the same power: the power of the many to refuse to cooperate.</p>
+<h2 id="en-the-brake-disappears"><span class="n">02</span>The brake disappears</h2>
+<p>Now imagine that those soldiers are machines.</p>
+<p>No science fiction is needed. Armed drones, surveillance robots, systems that recognise faces and behaviour already exist, and their spread into public security is only a matter of time and cost. A machine has no family in the crowd, feels no shame, does not hesitate. It executes.</p>
+<figure class="fig">
+<svg viewBox="0 0 640 300" role="img" aria-label="Diagram: power used to pass through soldiers and workers who could refuse; with machines it passes through the companies that write the software.">
+<g font-family="IBM Plex Sans, sans-serif" font-size="14" fill="currentColor">
+<text x="20" y="28" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--acc)">yesterday</text>
+<rect x="20" y="44" width="120" height="44" fill="none" stroke="currentColor"/><text x="80" y="71" text-anchor="middle">power</text>
+<path d="M140 66h60" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="204" y="44" width="160" height="44" fill="none" stroke="currentColor"/><text x="284" y="65" text-anchor="middle">soldiers, police,</text><text x="284" y="81" text-anchor="middle">workers</text>
+<path d="M364 66h60" stroke="currentColor" stroke-dasharray="4 4"/>
+<text x="394" y="56" text-anchor="middle" font-size="12" fill="var(--acc)">refusal</text>
+<rect x="428" y="44" width="120" height="44" fill="none" stroke="currentColor"/><text x="488" y="71" text-anchor="middle">citizens</text>
+<text x="20" y="168" font-family="IBM Plex Mono, monospace" font-size="13" fill="var(--acc)">tomorrow</text>
+<rect x="20" y="184" width="120" height="44" fill="none" stroke="currentColor"/><text x="80" y="211" text-anchor="middle">power</text>
+<path d="M140 206h60" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="204" y="184" width="160" height="44" fill="var(--acc)" stroke="var(--acc)"/><text x="284" y="205" text-anchor="middle" fill="#fff">companies: software,</text><text x="284" y="221" text-anchor="middle" fill="#fff">chips, robots</text>
+<path d="M364 206h60" stroke="currentColor" marker-end="url(#ar)"/>
+<rect x="428" y="184" width="120" height="44" fill="none" stroke="currentColor"/><text x="488" y="211" text-anchor="middle">citizens</text>
+<text x="284" y="262" text-anchor="middle" font-size="13">no link that can say no</text>
+</g>
+</svg>
+<figcaption>Where the brake used to be. Yesterday, between those in power and citizens stood people who could refuse; tomorrow there are machines and whoever writes their software.</figcaption>
+</figure>
+<p>The point is not that machines are evil. The point is that with them the possibility of refusal disappears. And power, in the end, is not the written law: it is who can force you to do what. A law holds because, if you break it, someone takes you to prison. If that someone is a machine, the decisive question becomes: who commands the machine?</p>
+<p>The instinctive answer is “the state”. Max Weber defined the state precisely as the community that successfully claims the monopoly of the legitimate use of physical force.<a href="#en-fn5" class="footnote-ref" id="en-fnref5" role="doc-noteref"><sup>5</sup></a> But let us look at how it would work in practice. The state can buy or lease the robots, just as today it rents space on the servers of large technology companies. The software that runs on them, however, is written and updated by the company that makes them. The state owns the bodywork; the brain lives elsewhere.</p>
+<p>Whoever controls robots and algorithms really controls what happens in the street. And if a handful of companies control them, the monopoly of force passes into their hands in practice, even if formally it stays with the state.</p>
+<h2 id="en-the-technical-knot-trust-moves"><span class="n">03</span>The technical knot: trust moves</h2>
+<p>There is a reasonable objection: just require the software to be open and verifiable. If the code is public, anyone can check what the machine does.</p>
+<p>The problem is that published code and the code actually running on a machine are two different things. How do you know that the robot in front of you runs exactly the program you read, and not a modified version?</p>
+<p>The technical answer exists and is called, roughly, <em>trusted computing</em>. Inside the machine there is a special chip, designed to be tamper-proof, that measures the software at start-up and produces a kind of signed certificate. Whoever wants to check asks the machine for this certificate and compares it with the expected one. If they match, the software is the right one. Who keeps “the expected one” is a question we will come back to.</p>
+<div class="def"><p class="lbl">definition</p><p><strong>Remote attestation</strong>: A procedure by which a device proves to an outside party which software it is running, by means of a measurement signed by a security chip built into the hardware.</p></div>
+<figure class="fig">
+<img src="img/chip-tpm.jpg" width="960" height="720" alt="Close-up of a black security chip soldered onto a green motherboard" loading="lazy">
+<figcaption>A security chip (TPM) on a laptop motherboard. This is where trust moves to. Photo: Raimond Spekking, <a href="https://commons.wikimedia.org/wiki/File:HP_Pavilion_14-q030sg_-_motherboard_-_Infineon_SLB9655TT12-1436.jpg">Wikimedia Commons</a>, CC BY-SA 4.0.</figcaption>
+</figure>
+<p>It looks like a solution, but look closer. To believe the certificate I have to trust the chip. To trust the chip I have to trust whoever designed and made it. Trust has not disappeared: it has moved. From the code, which anyone can read, to the hardware, which only a very few companies in the world know how to build.</p>
+<p>Every technical solution to the problem of trust ends the same way: it pushes trust one step further down, and at each step there are fewer parties one must trust. In the end, trust simply moves. And it concentrates.</p>
+<p>This opens a question I leave to the reader, because it has no simple answer. Should each state have its own chip maker, at the risk that every government controls its own machines with no one controlling it? Or a single supranational producer, which then becomes a single point to capture? Or several producers, watched by independent inspectors on the model of the International Atomic Energy Agency for nuclear power? Each path has different costs and risks, and deserves an analysis of its own.</p>
+<h2 id="en-humans-become-superfluous"><span class="n">04</span>Humans become superfluous</h2>
+<p>So far I have talked about those who bear arms. But the power of the many never ran only through them. It also ran through work.</p>
+<p>For two centuries the strike was the tool with which those who had no weapons could force those in power to negotiate. It worked for the same reason as the soldier who does not shoot: without workers, the economic machine stops. If machines do the work, this refusal loses its force too.</p>
+<p>There is a way of reading capitalism that becomes useful here. Capitalism is not only a system for producing wealth: it is also a mechanism that distributes power through money. And money, until now, had to pass through people, as wages for workers and as spending for consumers. Companies needed us twice: to produce and to buy.</p>
+<p>The classic objection to every scenario of total automation is exactly this: if nobody works and therefore nobody earns, who buys? But the objection only holds as long as the system needs to sell. In an economy where machines produce, repair and build themselves, those who own them no longer need either workers or customers. The system feeds itself. It is the same dynamic economists observe in oil states, where the government does not depend on citizens’ taxes and can therefore afford to ignore them. Luke Drago and Rudolf Laine have called it <em>the intelligence curse</em>.<a href="#en-fn6" class="footnote-ref" id="en-fnref6" role="doc-noteref"><sup>6</sup></a> In such a world the presence of humans becomes, quite simply, superfluous.</p>
+<p>What happens to people, then? One possible scenario, not the only one, is a minimum allowance guaranteed to everyone simply for existing. One can argue whether this is liberation from work or a loss of power, and the answer probably depends on each of us. But one thing is clear: a minimum allowance is, precisely, minimal. It is enough to live on, not to invest, build or take risks. If work was the ladder for climbing between classes, removing work removes the ladder. Art might remain as a way to stand out, unless it too is replaced in the meantime.</p>
+<p>The result would be a society with only two classes: a large class of people who are provided for, with no way up, and a tiny class of owners of the companies that make robots and artificial intelligence. Whoever owns the machines would, in practice, control the planet.</p>
+<p>Some propose solving the problem through broad ownership: citizens hold shares in the machines and receive dividends. But on closer inspection it is the same allowance, better justified. Instead of saying “we give everyone money”, one says “we share the fruits”. The income arrives; the power does not. And there is a risk that a guaranteed minimum income plays on our tendency to settle, leading us to accept a condition we might not want.</p>
+<p>The main question is not who owns the machines. It is who controls them.</p>
+<h2 id="en-why-revolution-becomes-much-harder"><span class="n">05</span>Why revolution becomes much harder</h2>
+<p>Every classic theory of radical change, starting with the Marxist one, assumes one thing: that force, in the end, lies with the many. The many work, the many fight, the many can stop everything.</p>
+<p>In a world where public order is entrusted to machines, revolution does not become impossible, but it becomes much harder. It would mean arming the population against robots, with an outcome that is anything but certain.</p>
+<p>And even before any confrontation, there are the systems of passive control that already exist today. Analysis of what we post, profiling, the ability to steer public debate and even elections through social networks. Andreas Hepp speaks of <em>deep mediatization</em>: a society in which every area of life passes through digital media and the data they produce.<a href="#en-fn7" class="footnote-ref" id="en-fnref7" role="doc-noteref"><sup>7</sup></a> In such a society, dissent can be seen, measured and defused before it becomes organisation.</p>
+<p>Today one last line of defence remains: the people who work inside the companies that build these machines. Engineers, researchers, technicians. They are the new soldiers who can still lower their rifles: refuse to build certain features, blow the whistle, strike. But it is a window that is closing, because the models are learning to do their work too.</p>
+<h2 id="en-what-can-be-done-controlling-those-who-control"><span class="n">06</span>What can be done: controlling those who control</h2>
+<p>If the crux is control of force, the solutions must answer a simple question: who controls whom?</p>
+<p><strong>Separate powers for machines too.</strong> The rules on what a machine may do to a human being must be set by politics, not by companies. Alongside those who write the rules, an independent technical authority is needed to verify that the machines actually follow them, with access to the chips and the software. And we need judges of machines, alongside judges of people: courts with the expertise to establish what happened when a machine used force.</p>
+<p><strong>A name for every use of force.</strong> When a machine harms someone, the most concrete risk is that nobody answers for it. Philosophers call it the <em>responsibility gap</em>: with systems that learn and partly decide for themselves, responsibility is scattered among those who ordered them, those who programmed them and those who used them.<a href="#en-fn8" class="footnote-ref" id="en-fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>To fill this gap we do not need to invent everything from scratch. We can start from how things work today for a police officer. In Italy criminal liability is personal. An officer who uses force is justified if performing a duty or using weapons in the cases provided for by law, and the judge assesses whether the intervention was necessary and proportionate in the situation at hand. Whoever carries out an unlawful order is also liable, unless they believed it lawful by mistake.<a href="#en-fn9" class="footnote-ref" id="en-fnref9" role="doc-noteref"><sup>9</sup></a> The same scheme can apply to machines: where today the officer answers, tomorrow the person controlling the machine in the street answers.</p>
+<p>With a clear chain of responsibility:</p>
+<ul>
+<li><strong>Whoever orders the use</strong> is ultimately responsible. If they do not specify clearly how the machine must behave, the consequences of their omissions are theirs, not the programmer’s.</li>
+<li><strong>Whoever controls the machine in the field</strong> answers when they make decisions outside the manual. Their first duty is simple: if they know the machine is not ready for a given condition, they must not deploy it. And they must always have a <em>kill switch</em>, the ability to stop everything at the last moment.</li>
+<li><strong>Whoever produces the software</strong> answers if the machine does not do what it was asked, no more and no less. For machines that learn, the producer must declare the conditions under which they were tested: if they fail within those conditions, the fault is the producer’s; if they are used outside them, it belongs to whoever sent them there.</li>
+<li><strong>Whoever authorises the system</strong> answers when approving it without the means to verify it, when ignoring known risks, or when failing to withdraw it after incidents. The Boeing 737 MAX case, in which the US civil aviation authority had delegated part of the certification to the manufacturer itself, shows what happens when the regulator trusts the regulated too much.<a href="#en-fn10" class="footnote-ref" id="en-fnref10" role="doc-noteref"><sup>10</sup></a></li>
+</ul>
+<p>There is a trap, though. Blaming whoever was controlling the machine at that moment is the easiest route, and sometimes the right one. But if one person oversees a hundred machines at once, each deciding in a fraction of a second, that control is a fiction. Madeleine Clare Elish called this the <em>moral crumple zone</em>: just as a car’s crumple zone absorbs the impact to protect the people inside, the human operator absorbs the blame to protect the system.<a href="#en-fn11" class="footnote-ref" id="en-fnref11" role="doc-noteref"><sup>11</sup></a> Avoiding it requires a legal limit on the number of machines per operator, as for air traffic controllers, the right to stop a machine without penalty, and a basic rule: when in doubt, the machine stops and asks.</p>
+<p>Then there is a question I leave open. The warden who turns a blind eye is a piece of humanity inside our institutions. Should this leniency be programmed into machines? Then who decides in advance who deserves it? Or should it always remain in human hands?</p>
+<p><strong>A black box no one can tamper with.</strong> To judge, we need to know what happened: what the machine saw, what it showed the operator, what it decided. We need a black box, as on aircraft. But who keeps it? It cannot be the state alone or the company alone, because both have their own interests and both can be corrupted. Splitting the data between the two is not enough, because it does not protect against the worst case: state and company colluding against citizens. Technology offers an answer: the blockchain. Every recording produces a digital fingerprint, a code that changes if the data is altered by so much as a comma, and that fingerprint is immediately written to a distributed ledger, copied across many independent nodes, that nobody can rewrite alone. The data stays confidential, but becomes public in a sense: anyone can verify it has not been altered, and nobody can alter it quietly, not even state and company together. A full copy should go to a party independent of both.</p>
+<p>The same principle applies to software. Everything that must remain original, that is, the official versions of the programs authorised to run on the machines, should be registered on distributed systems of this kind. This is the reference against which to check the chip’s certificate we discussed: if the fingerprint of the running software does not match the one written on the ledger, the machine is not the authorised one. Trust in the chip remains, but at least the reference is no longer kept by those with an interest in changing it.</p>
+<h2 id="en-the-game-is-being-played-now"><span class="n">07</span>The game is being played now</h2>
+<p>In December 1989 in Bucharest, it was enough for the soldiers to stop shooting. No technology, no strategy: just people who, at a certain point, decided not to cooperate.</p>
+<p>This brake has protected humanity throughout its history, often without our noticing. Machines can remove it, and not out of malice: simply because they do not need it.</p>
+<p>But none of this is written yet. Machines are not yet everywhere, the rules are not yet set, companies still need their engineers and states still need their voters. This is the critical phase: the one in which we decide who will control force when force no longer needs us.</p>
+<p>Those who work in this field, in technology, law and politics, bear a precise responsibility: to build now the controls, the chains of responsibility and the safeguards that tomorrow will be too late to impose. The game is not over. It is being played now, before machines are everywhere.</p>
+<section class="fonti" id="en-fonti"><h2>Sources</h2>
+<ol>
+<li id="en-fn1"><p>Account of events from <a href="https://www.wikiwand.com/en/Romanian_Revolution">Romanian Revolution</a> and <a href="https://en.wikipedia.org/wiki/Vasile_Milea">Vasile Milea</a>, Wikipedia. The protests began in Timișoara on 16 December 1989; Ceaușescu was executed on 25 December.<a href="#en-fnref1" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn2"><p>Hannah Arendt, <em>On Violence</em>, 1970.<a href="#en-fnref2" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn3"><p>Gene Sharp, <em>The Politics of Nonviolent Action</em>, 1973.<a href="#en-fnref3" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn4"><p>Erica Chenoweth and Maria J. Stephan, <em>Why Civil Resistance Works: The Strategic Logic of Nonviolent Conflict</em>, Columbia University Press, 2011.<a href="#en-fnref4" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn5"><p>Max Weber, <em>Politics as a Vocation</em>, 1919.<a href="#en-fnref5" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn6"><p>Luke Drago and Rudolf Laine, <a href="https://intelligence-curse.ai/intelligence-curse.pdf">The Intelligence Curse</a>, 2025. See also Jan Kulveit et al., <a href="https://arxiv.org/abs/2501.16946">Gradual Disempowerment</a>, 2025.<a href="#en-fnref6" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn7"><p>Andreas Hepp, <a href="https://www.routledge.com/Deep-Mediatization/Hepp/p/book/9781138024991">Deep Mediatization</a>, Routledge, 2020.<a href="#en-fnref7" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn8"><p>Andreas Matthias, <a href="https://link.springer.com/doi/10.1007/s10676-004-3422-1">The responsibility gap: Ascribing responsibility for the actions of learning automata</a>, <em>Ethics and Information Technology</em>, 2004.<a href="#en-fnref8" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn9"><p>Italian Constitution, art. 27; Italian Criminal Code, <a href="https://miolegale.it/codici/codice-penale/art-51/">art. 51</a> (performance of a duty and unlawful orders) and <a href="https://brocardi.it/codice-penale/libro-primo/titolo-iii/capo-i/art53.html">art. 53</a> (lawful use of weapons).<a href="#en-fnref9" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn10"><p>U.S. DOT Office of Inspector General, <a href="https://www.oversight.gov/reports/audit/weaknesses-faas-certification-and-delegation-processes-hindered-its-oversight-737-max">Weaknesses in FAA’s Certification and Delegation Processes Hindered Its Oversight of the 737 MAX 8</a>, 2021; <a href="https://www.npr.org/2020/09/16/913426448/congressional-inquiry-faults-boeing-and-faa-failures-for-deadly-737-max-plane-cr">congressional inquiry</a>, NPR, 2020.<a href="#en-fnref10" class="footnote-back" role="doc-backlink">↩</a></p></li>
+<li id="en-fn11"><p>Madeleine Clare Elish, <a href="https://doaj.org/article/97ff6743ea7a44a5ade2a04fd2c57a3c">Moral Crumple Zones: Cautionary Tales in Human-Robot Interaction</a>, <em>Engaging Science, Technology, and Society</em>, 2019.<a href="#en-fnref11" class="footnote-back" role="doc-backlink">↩</a></p></li>
+</ol></section>
+</article>
+</div>
+
+<section class="wrap next"><p><a href="../"><span data-l="it">← tutti gli articoli del blog</span><span data-l="en">← all blog posts</span></a></p></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Agostino Contemi · Note di governance</span><span style="display:flex;gap:24px"><a href="../">blog</a><a href="../../">ago19pc.github.io</a><a href="https://github.com/Ago19pc">github</a></span></div></footer>
+
+<script>
+{
+  const T={it:'Chi comanda quando i soldati sono macchine?',en:'Who is in command when the soldiers are machines?'};
+  const btns=[...document.querySelectorAll('.lang button')];
+  function setLang(l,save){
+    document.documentElement.lang=l; document.title=T[l];
+    btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l)));
+    if(save){ try{localStorage.setItem('ng-lang',l)}catch(e){} }
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{setLang(b.dataset.set,true);window.scrollTo({top:0})}));
+  let start='it';
+  try{ const s=localStorage.getItem('ng-lang'); if(s==='it'||s==='en') start=s; }catch(e){}
+  if(location.hash==='#en') start='en';
+  setLang(start,false);
+  const links=[...document.querySelectorAll('.toc a')];
+  const secs=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const spy=new IntersectionObserver(es=>{
+    for(const e of es){ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id)); } }
+  },{rootMargin:'0px 0px -70% 0px'});
+  secs.forEach(s=>spy.observe(s));
+}
+</script>
+</body>
+</html>
