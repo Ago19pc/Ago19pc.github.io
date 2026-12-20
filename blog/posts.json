@@ -2,10 +2,13 @@
   {
     "slug": "chi-comanda-quando-i-soldati-sono-macchine",
     "title": "Chi comanda quando i soldati sono macchine?",
+    "title_en": "Who is in command when the soldiers are machines?",
     "date": "2026-12-16",
-    "excerpt": "Il potere ha sempre avuto bisogno dei molti. Robot e intelligenza artificiale possono renderli superflui. La partita sul controllo delle macchine si gioca adesso. (IT / EN)",
-    "tags": ["Istituzioni", "Robotica", "Responsabilità"],
+    "area": "istituzioni",
+    "excerpt": "Il potere ha sempre avuto bisogno dei molti. Robot e intelligenza artificiale possono renderli superflui. La partita sul controllo delle macchine si gioca adesso.",
+    "excerpt_en": "Power has always needed the many. Robots and artificial intelligence may make them unnecessary. The contest over who controls the machines is being played now.",
     "readtime": "14 min",
+    "langs": "IT · EN",
     "cover": "chi-comanda-quando-i-soldati-sono-macchine/img/suceava-1989.jpg"
   }
 ]
