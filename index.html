@@ -55,6 +55,17 @@ blockquote{margin:0 0 26px;font:300 clamp(24px,2.8vw,36px)/1.2 Sora,sans-serif;c
 .link{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--acc);padding-bottom:2px}
 .link::after{content:" →";display:inline-block;transition:transform .2s var(--ease)}
 .link:hover::after{transform:translateX(4px)}
+.vcard{display:block;margin:0 0 22px;border:1px solid rgba(63,240,208,.35);border-radius:14px;overflow:hidden;background:linear-gradient(135deg,rgba(63,240,208,.08),rgba(255,90,122,.04));color:inherit;text-decoration:none;transition:border-color .3s,transform .3s var(--ease)}
+.vcard:hover,.vcard:focus-visible{border-color:var(--acc);transform:translateY(-2px);outline:none}
+.vcard .vw{position:relative;aspect-ratio:16/9;background:#05070a}
+.vcard video{display:block;width:100%;height:100%;object-fit:cover}
+.vcard .vgo{position:absolute;right:12px;bottom:12px;font:500 12px 'IBM Plex Mono',monospace;padding:5px 10px;border-radius:999px;background:rgba(5,7,10,.75);border:1px solid rgba(255,255,255,.2);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s var(--ease)}
+.vcard:hover .vgo,.vcard:focus-visible .vgo{opacity:1;transform:none}
+.vcard .vb{padding:16px 20px 18px}
+.vcard .fk{font:500 12px 'IBM Plex Mono',monospace;color:var(--acc);margin-bottom:6px}
+.vcard h3{font:400 26px/1.15 Sora,sans-serif;margin:0 0 8px;letter-spacing:-.015em}
+.vcard p{font-size:15px;margin:0 0 12px}
+.vcard .fl{border-bottom-color:var(--acc)}
 .feat{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:20px;margin:0 0 22px;border:1px solid rgba(255,90,122,.35);border-radius:14px;background:linear-gradient(135deg,rgba(255,90,122,.1),rgba(63,240,208,.04));color:inherit;text-decoration:none;transition:border-color .3s,transform .3s var(--ease)}
 .feat:hover{border-color:var(--hot);transform:translateY(-2px)}
 .feat .fk{font:500 12px 'IBM Plex Mono',monospace;color:var(--hot);margin-bottom:6px}
@@ -178,6 +189,14 @@ footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size
  <div class="tag rv">Projects · neural network</div>
  <h2 class="rv">Things I've built</h2>
  <p class="hint rv">Hover a project to run it through the network.</p>
+<a class="vcard rv" href="https://github.com/Ago19pc/llama-launcher" target="_blank" rel="noopener" data-h="-.2,.1" data-o="5" aria-label="Llama Launcher on GitHub">
+  <div class="vw"><video src="videos/llama-launcher.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><span class="vgo">Open on GitHub ↗</span></div>
+  <div class="vb"><div class="fk">New · Local AI desktop app</div>
+  <h3>Llama Launcher</h3>
+  <p>A desktop launcher for llama.cpp: pick a model from a gallery, check RAM and VRAM before starting, press Start and open OpenCode connected to it. It also does live monitoring, a built-in chat, Hugging Face downloads and an optional local voice mode.</p>
+  <div class="fm"><span>Python</span><span>llama.cpp</span><span>OpenCode</span><span>Windows · macOS · Linux</span></div>
+  <span class="fl">View on GitHub</span></div>
+ </a>
 <a class="feat rv" href="https://github.com/Ago19pc/keccak" data-h="-.3,-.15" data-o="0">
   <div class="kgrid" id="kgrid" aria-hidden="true"></div>
   <div><div class="fk">Featured · Post-quantum crypto</div>
@@ -241,6 +260,7 @@ footer{position:relative;z-index:3;padding:0 clamp(20px,6vw,96px) 30px;font-size
 <script>
 {
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce)document.querySelectorAll('.vcard video').forEach(v=>{v.removeAttribute('autoplay');v.pause()});
 const cv=document.getElementById('gl'),fc=document.getElementById('fib'),oc=document.getElementById('ov');
 const gl=cv.getContext('webgl',{antialias:false});
 const nc=document.getElementById('nn');
@@ -340,7 +360,7 @@ if(kg){kg.innerHTML='<i></i>'.repeat(25);const cells=[...kg.children];let st=Arr
  paint();if(!reduce)setInterval(()=>{const n=st.slice();for(let x=0;x<5;x++)for(let y=0;y<5;y++){n[y*5+x]=st[((2*x+3*y)%5)*5+y]}st=n.map((v,i)=>(v+st[(i+1)%25]*.618+(i===0?.13:0))%1);paint()},700)}
 
 // ---- neural network that the brain turns into ----
-const OUTS=['Keccak SIMD','Codex Naturalis','TaroccDrop (qShare)','Gym bot','Chess · DB · Pizzeria'];
+const OUTS=['Keccak SIMD','Codex Naturalis','TaroccDrop (qShare)','Gym bot','Chess · DB · Pizzeria','Llama Launcher'];
 const LAYERS=[6,9,10,8,OUTS.length];let actO=-1;
 const NN=[],NE=[],NP=[];
 {const rr=(a=>()=>(a=(a*16807)%2147483647)/2147483647)(5);
@@ -378,7 +398,7 @@ function drawNet(k,now){
   ['input','hidden','hidden','hidden','output'].forEach((t,l)=>{const[px,py]=toS(-.8+l*(1.2/(LAYERS.length-1)),-.8);nx.fillText(t,px,py)});nx.globalAlpha=1}
 }
 // hotspot from project hover
-document.querySelectorAll('.proj li,.feat,.pm').forEach(li=>{const[a,b]=li.dataset.h.split(',').map(Number);
+document.querySelectorAll('.proj li,.vcard,.feat,.pm').forEach(li=>{const[a,b]=li.dataset.h.split(',').map(Number);
  const oi=+li.dataset.o;const on=()=>{thx=a;thy=b;hoverH=true;actO=oi;fireOut(oi)},off=()=>{hoverH=false;actO=-1};
  li.addEventListener('pointerenter',on);li.addEventListener('focus',on);li.addEventListener('pointerleave',off);li.addEventListener('pointerleave',off);li.addEventListener('blur',off)});
 // reveal text
