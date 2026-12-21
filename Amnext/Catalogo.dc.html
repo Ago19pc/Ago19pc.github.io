@@ -48,7 +48,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <p class="rv" style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #B9C7D6; animation-delay: .2s">Sistemi modulari video laparoscopici multidisciplinari con tecnologia Full HD, 3D e 4K, strumentario, soluzioni per la chirurgia bariatrica e modelli per il training.</p>
 </div>
 <div class="rv" style="display: flex; gap: 10px; animation-delay: .3s">
-<a href="#info" style="color: #061423; background: #8DC7D8; font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 14px; text-decoration: none">Richiedi informazioni</a>
+<a href="#info" style="color: #061423; background: #8DC7D8; font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 14px; text-decoration: none">Richiedi informazioni / preventivo</a>
 </div>
 </div>
 <div class="rv" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; animation-delay: .35s">
@@ -76,14 +76,25 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
 <sc-for list="{{g.items}}" as="p" hint-placeholder-count="3">
-<a href="Prodotto.dc.html" class="lift" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 20px; overflow: hidden; color: #0B1F33; text-decoration: none">
-<div style="aspect-ratio: 16 / 10; background: linear-gradient(135deg, #E6F1F8, #F8FAFC); display: flex; align-items: center; justify-content: center; position: relative"><svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="#8DC7D8" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><circle cx="12" cy="12" r="3"></circle></svg><span style="position: absolute; top: 12px; left: 12px; font-size: 11.5px; font-weight: 700; color: #04558A; background: #FFFFFF; border-radius: 999px; padding: 4px 10px">Scheda completa</span></div>
-<div style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto">
+<article class="lift" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 20px; overflow: hidden; color: #0B1F33">
+<div style="aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: #EEF3F8">
+<div style="display: flex; height: 100%; transform: translateX({{p.tx}}); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
+<sc-for list="{{p.imgs}}" as="im" hint-placeholder-count="2"><img src="{{im}}" alt="{{p.name}}" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block"></sc-for>
+</div>
+<a href="Prodotto.dc.html" style="position: absolute; top: 12px; left: 12px; font-size: 11.5px; font-weight: 700; color: #04558A; background: #FFFFFF; border-radius: 999px; padding: 5px 11px; text-decoration: none; box-shadow: 0 4px 14px rgba(6,20,35,0.12)">Scheda completa</a>
+<sc-if value="{{p.multi}}">
+<button type="button" onClick="{{p.prev}}" aria-label="Immagine precedente" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.92); box-shadow: 0 4px 14px rgba(6,20,35,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #061423"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button type="button" onClick="{{p.next}}" aria-label="Immagine successiva" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.92); box-shadow: 0 4px 14px rgba(6,20,35,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #061423"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px"><sc-for list="{{p.dots}}" as="d" hint-placeholder-count="2"><span style="height: 6px; width: {{d.w}}; border-radius: 6px; background: {{d.bg}}; transition: width .3s"></span></sc-for></div>
+<span style="position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; font-weight: 700; color: #FFFFFF; background: rgba(6,20,35,0.6); border-radius: 999px; padding: 3px 8px">{{p.pos}}</span>
+</sc-if>
+</div>
+<a href="Prodotto.dc.html" style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; color: #0B1F33; text-decoration: none">
 <span style="font-size: 12.5px; color: #5B6675">[Produttore] · {{p.code}}</span>
 <span style="font-family: Saira, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.2">{{p.name}}</span>
 <span style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #0468A8; font-weight: 600">Specifiche · Video · Assistente AI<svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
-</div>
 </a>
+</article>
 </sc-for>
 </div>
 </section>
@@ -98,10 +109,10 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <h2 style="position: relative; margin: 0 0 24px; font-family: Saira, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em">Video</h2>
 <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
 <sc-for list="{{videos}}" as="v" hint-placeholder-count="3">
-<a href="#" class="lift" style="display: flex; gap: 14px; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 14px; color: #FFFFFF; text-decoration: none">
-<span style="flex: 0 0 96px; height: 64px; border-radius: 12px; background: linear-gradient(135deg, #0B2A44, #0468A8); display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="#FFFFFF" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
-<span><span style="display: block; font-family: Saira, sans-serif; font-weight: 700; font-size: 17px">{{v.title}}</span><span style="display: block; font-size: 13px; line-height: 1.45; color: #B9C7D6">{{v.text}}</span></span>
-</a>
+<figure style="margin: 0; display: flex; flex-direction: column; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden">
+<video src="{{v.src}}" poster="{{v.poster}}" controls muted loop playsinline preload="metadata" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0B2A44"></video>
+<figcaption style="padding: 14px 16px 16px"><span style="display: block; font-family: Saira, sans-serif; font-weight: 700; font-size: 17px">{{v.title}}</span><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #B9C7D6">{{v.text}}</span></figcaption>
+</figure>
 </sc-for>
 </div>
 </div>
@@ -111,7 +122,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <section id="info" class="sr" style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 100px">
 <div style="background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 32px; padding: 44px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 320px">
-<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -0.02em">Richiedi informazioni sulla linea Laparoscopia</h2>
+<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -0.02em">Richiedi informazioni / preventivo</h2>
 <p style="margin: 14px 0 0; font-size: 16px; line-height: 1.6; color: #4A5668">Un nostro specialista ti ricontatta per dimostrazioni, preventivi e documentazione.</p>
 </div>
 <form style="flex: 999 1 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
@@ -127,7 +138,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <dc-import name="Footer" hint-size="100%,640px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
 class Component extends DCLogic {
   renderVals() {
     const names = ['Anestesia','Chirurgia cardiovascolare','Chirurgia toracica','Content management','Diagnostica per immagini','Ginecologia','Igiene','Imaging','Laparoscopia','Otorinolaringoiatria','Proctologia','Sale operatorie','Sistemi di retrazione','Urologia','Usato'];
@@ -138,16 +149,27 @@ class Component extends DCLogic {
     });
     const subNames = ['Sistemi video Full HD, 3D, 4K', 'Strumentario laparoscopico', 'Chirurgia bariatrica', 'Modelli per training'];
     const subs = subNames.map((name, i) => ({ name, n: 'A' + (i + 1) }));
+    const I = { colonna: 'img/7c6c59be131c54a53321fc4d93e43176.webp', lap36: 'img/0723cf24a77f850d3c6deff9e741df2e.webp', lap44: 'img/bf2058c6490b93839f58eca15f79491a.webp', ul178: 'img/c5b4402bf2324553d97d4816c8cf7f0a.webp', lap4: 'img/16a194a12fa81ce10033c4ffd100b07d.webp', modt4: 'img/4ef22e14c6caca3c8ac8cc948ea3baeb.webp', ve: 'img/1fae90ef7bfe7a29b9c32b00f6628005.webp' };
+    const ix = (this.state && this.state.ix) || {};
+    const prod = (name, code, imgs) => {
+      const n = imgs.length, i = ((ix[code] || 0) % n + n) % n;
+      const go = d => () => this.setState({ ix: Object.assign({}, ix, { [code]: i + d }) });
+      return { name, code, imgs, multi: n > 1, tx: (-i * 100) + '%', pos: (i + 1) + ' / ' + n,
+        dots: imgs.map((_, k) => ({ w: k === i ? '18px' : '6px', bg: k === i ? '#FFFFFF' : 'rgba(255,255,255,0.55)' })),
+        prev: go(-1), next: go(1) };
+    };
     const groups = [
       { n: 'A1', name: 'Sistemi modulari video laparoscopici', count: '3 prodotti', items: [
-        { name: 'Colonna video 4K con registrazione', code: 'VC-4K' }, { name: 'Sistema di visione 3D', code: 'VS-3D' }, { name: 'Insufflatore ad alto flusso INS-50', code: 'INS-50HF' } ] },
+        prod('Colonna video 4K con registrazione', 'VC-4K', [I.colonna, I.ve, I.lap44]), prod('Sistema di visione 3D', 'VS-3D', [I.ve, I.colonna]), prod('Insufflatore ad alto flusso INS-50', 'INS-50HF', [I.colonna, I.lap44]) ] },
       { n: 'A2', name: 'Strumentario laparoscopico', count: '3 prodotti', items: [
-        { name: 'Ottica rigida 10 mm, 30°', code: 'OPT-1030' }, { name: 'Pinza bipolare articolata 5 mm', code: 'BP-5A' }, { name: 'Trocar ottico 5–12 mm', code: 'TRC-512' } ] }
+        prod('Ottica rigida 10 mm, 30°', 'OPT-1030', [I.lap36, I.lap44, I.ul178]), prod('Pinza bipolare articolata 5 mm', 'BP-5A', [I.ul178, I.lap36]), prod('Trocar ottico 5–12 mm', 'TRC-512', [I.lap4, I.lap44]) ] },
+      { n: 'A4', name: 'Modelli per training', count: '1 prodotto', items: [
+        prod('Simulatore per training laparoscopico', 'TRN-T4', [I.modt4, I.lap36]) ] }
     ];
     const videos = [
-      { title: 'YUSHU', text: 'Demo sull’utilizzo delle guaine cover Yushu Healthcare.' },
-      { title: 'CARESS FLOW', text: 'Sistema brevettato per 6 patologie ginecologiche.' },
-      { title: 'Electro Lube', text: 'Soluzione antiescara per l’elettrochirurgia.' }
+      { title: 'YUSHU', text: 'Demo sull’utilizzo delle guaine cover Yushu Healthcare.', src: 'img/ce805e1c944a5e3e648e2a9e6c6d480b.mp4', poster: 'img/e36da4a8dce079dba1bf6f84801b6ae6.jpg' },
+      { title: 'CARESS FLOW', text: 'Sistema brevettato per 6 patologie ginecologiche. (estratto)', src: 'img/4bb34e4ad33becb4a47bb35d102646e8.mp4', poster: 'img/fd3e4eba5306091c39a0670d6a0b7c87.jpg' },
+      { title: 'Electro Lube', text: 'Soluzione antiescara per l’elettrochirurgia.', src: 'img/5d75819fd261bf5f08adc7f16cf38b4c.mp4', poster: 'img/77571dfd8865fe326e3df5a36eda1617.jpg' }
     ];
     return { cats, subs, groups, videos };
   }

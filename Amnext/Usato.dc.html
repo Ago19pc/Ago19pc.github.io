@@ -84,8 +84,8 @@ class Component extends DCLogic {
       { type: 'Testa telecamera', name: 'Testa telecamera Karl Storz modello 22200020 Image 1 Hub', desc: 'Image 1 Hub Karl Storz.' },
       { type: 'Testa telecamera', name: 'Testa telecamera Karl Storz modello 22201020 Image 1 Hub', desc: 'Image 1 Hub Karl Storz con risoluzione HD.' }
     ];
-    const ids = ['15672c75b51c12d516a39f324a743d80','2f3bde0c38be9de0714e6a108c6ac9ed','5b6c20f6172d43fac4b1b03cf7d4f25d','43c8a771bfdf62954e0a3d41feb0d099','e64bce1cdb7d022d94048acb552f9a70','123c9fcce61a17f9342153d92c00ff8f','95d6e779f3f568f84fe3822f8e9a1a69'];
-    return { items: items.map((u, i) => ({ ...u, img: 'img/' + ids[i] + '.webp' })) };
+    const ids = ['15672c75b51c12d516a39f324a743d80.webp','2f3bde0c38be9de0714e6a108c6ac9ed.webp','5b6c20f6172d43fac4b1b03cf7d4f25d.webp','43c8a771bfdf62954e0a3d41feb0d099.webp','e64bce1cdb7d022d94048acb552f9a70.webp','123c9fcce61a17f9342153d92c00ff8f.webp','95d6e779f3f568f84fe3822f8e9a1a69.webp'];
+    return { items: items.map((u, i) => ({ ...u, img: 'img/' + ids[i] })) };
   }
 }
 </script>
