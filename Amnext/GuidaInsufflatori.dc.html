@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Next – Guida all’acquisto, insufflatori</title>
 <script src="./support.js"></script>
 </head>
@@ -27,13 +28,16 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 @supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 .lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
 .lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+.pg{container:pg/inline-size}
+/* Telefono: valgono solo quando la pagina è larga meno di 760 px */
+@container pg (max-width: 760px){[style*="font-size: 120px"],[style*="font-size: 96px"],[style*="font-size: 84px"],[style*="font-size: 80px"],[style*="font-size: 76px"]{font-size:42px!important;line-height:1.02!important;letter-spacing:-0.03em!important}[style*="font-size: 64px"]{font-size:38px!important;line-height:1.04!important}[style*="font-size: 52px"],[style*="font-size: 48px"],[style*="font-size: 46px"],[style*="font-size: 44px"]{font-size:31px!important;line-height:1.08!important}[style*="font-size: 40px"],[style*="font-size: 38px"]{font-size:27px!important;line-height:1.12!important}[style*="font-size: 34px"],[style*="font-size: 32px"],[style*="font-size: 30px"]{font-size:25px!important}h1,h2,h3{overflow-wrap:break-word}h3{hyphens:auto}[style*="padding: 44px;"]{padding:24px!important}[style*="border-radius: 32px"],[style*="border-radius: 36px"]{border-radius:22px!important}[style*="padding: 64px;"]{padding:26px 22px!important}[style*="min-height: 200px"][style*="gap: 40px"]{min-height:0!important;gap:18px!important;padding:20px!important}[style*="width: 64%"]{width:100%!important;opacity:.32!important}[style*="max-width: 1280px"],[style*="max-width: 1240px"]{padding-left:20px!important;padding-right:20px!important}[style*="max-width: 1280px"][style*="padding: 120px "],[style*="max-width: 1280px"][style*="padding: 100px "],[style*="max-width: 1280px"][style*="padding: 96px "],[style*="max-width: 1280px"][style*="padding: 90px "],[style*="max-width: 1280px"][style*="padding: 84px "],[style*="max-width: 1280px"][style*="padding: 80px "],[style*="max-width: 1280px"][style*="padding: 72px "],[style*="max-width: 1280px"][style*="padding: 60px "]{padding-top:52px!important}[style*="32px 110px"],[style*="32px 170px"]{padding-bottom:64px!important}[style*="32px 80px"],[style*="32px 72px"]{padding-bottom:48px!important}.car{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}.car::-webkit-scrollbar{display:none}.car>ul{transform:none!important;gap:12px!important}.car>ul>li{flex:0 0 82%!important;scroll-snap-align:start}.cb{display:none!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
 .chip{font:inherit;cursor:pointer;min-height:40px;border-radius:999px;padding:8px 14px;font-size:14px}
 :focus-visible{outline:3px solid #0468A8;outline-offset:2px}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<div class="pg" style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
 <dc-import name="Nav" active="prodotti" hint-size="100%,110px"></dc-import>
 
 <section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">

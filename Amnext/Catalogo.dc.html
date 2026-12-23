@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Next – Prodotti, Laparoscopia</title>
 <script src="./support.js"></script>
 </head>
@@ -27,6 +28,10 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 @supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 .lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
 .lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+.pg{container:pg/inline-size}
+/* Telefono: valgono solo quando la pagina è larga meno di 760 px */
+@container pg (max-width: 760px){[style*="font-size: 120px"],[style*="font-size: 96px"],[style*="font-size: 84px"],[style*="font-size: 80px"],[style*="font-size: 76px"]{font-size:42px!important;line-height:1.02!important;letter-spacing:-0.03em!important}[style*="font-size: 64px"]{font-size:38px!important;line-height:1.04!important}[style*="font-size: 52px"],[style*="font-size: 48px"],[style*="font-size: 46px"],[style*="font-size: 44px"]{font-size:31px!important;line-height:1.08!important}[style*="font-size: 40px"],[style*="font-size: 38px"]{font-size:27px!important;line-height:1.12!important}[style*="font-size: 34px"],[style*="font-size: 32px"],[style*="font-size: 30px"]{font-size:25px!important}h1,h2,h3{overflow-wrap:break-word}h3{hyphens:auto}[style*="padding: 44px;"]{padding:24px!important}[style*="border-radius: 32px"],[style*="border-radius: 36px"]{border-radius:22px!important}[style*="padding: 64px;"]{padding:26px 22px!important}[style*="min-height: 200px"][style*="gap: 40px"]{min-height:0!important;gap:18px!important;padding:20px!important}[style*="width: 64%"]{width:100%!important;opacity:.32!important}[style*="max-width: 1280px"],[style*="max-width: 1240px"]{padding-left:20px!important;padding-right:20px!important}[style*="max-width: 1280px"][style*="padding: 120px "],[style*="max-width: 1280px"][style*="padding: 100px "],[style*="max-width: 1280px"][style*="padding: 96px "],[style*="max-width: 1280px"][style*="padding: 90px "],[style*="max-width: 1280px"][style*="padding: 84px "],[style*="max-width: 1280px"][style*="padding: 80px "],[style*="max-width: 1280px"][style*="padding: 72px "],[style*="max-width: 1280px"][style*="padding: 60px "]{padding-top:52px!important}[style*="32px 110px"],[style*="32px 170px"]{padding-bottom:64px!important}[style*="32px 80px"],[style*="32px 72px"]{padding-bottom:48px!important}.car{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}.car::-webkit-scrollbar{display:none}.car>ul{transform:none!important;gap:12px!important}.car>ul>li{flex:0 0 82%!important;scroll-snap-align:start}.cb{display:none!important}}
+/*tel-Catalogo*/@container pg (max-width: 760px){.car>ul>li[style*="flex: 0 0 340px"]{min-height:220px!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
 .chip{font:inherit;cursor:pointer;min-height:40px;border-radius:999px;padding:8px 14px;font-size:14px}
@@ -34,7 +39,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 .glink{transition:background .25s,color .25s}.glink:hover{background:#0468A8!important;color:#FFFFFF!important}.glink .garw{transition:transform .25s}.glink:hover .garw{transform:translateX(3px)}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<div class="pg" style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
 <dc-import name="Nav" active="prodotti" hint-size="100%,110px"></dc-import>
 
 <section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
@@ -64,11 +69,11 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <section aria-labelledby="tipi-t" style="margin-bottom: 52px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 18px">
 <h2 id="tipi-t" style="margin: 0; font-family: Saira, sans-serif; font-size: 30px; letter-spacing: -0.02em">Tipi di prodotto</h2>
-<div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 14px; color: #4A5668; margin-right: 6px">{{tPos}}</span>
-<button type="button" aria-label="Tipi precedenti" onClick="{{tPrev}}" disabled="{{tPrevOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{tPrevOp}}">←</button>
-<button type="button" aria-label="Tipi successivi" onClick="{{tNext}}" disabled="{{tNextOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #FFFFFF; background: #0468A8; border: 1px solid #0468A8; opacity: {{tNextOp}}">→</button></div>
+<div style="display: flex; gap: 8px; align-items: center"><span class="cb" style="font-size: 14px; color: #4A5668; margin-right: 6px">{{tPos}}</span>
+<button type="button" class="cb" aria-label="Tipi precedenti" onClick="{{tPrev}}" disabled="{{tPrevOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{tPrevOp}}">←</button>
+<button type="button" class="cb" aria-label="Tipi successivi" onClick="{{tNext}}" disabled="{{tNextOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #FFFFFF; background: #0468A8; border: 1px solid #0468A8; opacity: {{tNextOp}}">→</button></div>
 </div>
-<div style="overflow: hidden; border-radius: 20px">
+<div class="car" style="overflow: hidden; border-radius: 20px">
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; transform: translateX({{tX}}); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
 <sc-for list="{{types}}" as="c" hint-placeholder-count="6">
 <li style="flex: 0 0 340px; background: #061423; color: #FFFFFF; border-radius: 20px; overflow: hidden; position: relative; min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end">
@@ -96,12 +101,12 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </div>
 <div style="display: flex; gap: 8px; align-items: center">
 <sc-if value="{{g.ready}}"><a href="{{g.all}}" style="font-size: 14.5px; font-weight: 600; text-decoration: underline; margin-right: 8px">Vedi tutti, con filtri e confronto <span aria-hidden="true">→</span></a></sc-if>
-<span style="font-size: 13.5px; color: #4A5668; margin-right: 4px">{{g.pos}}</span>
-<button type="button" aria-label="{{g.prevLbl}}" onClick="{{g.prev}}" disabled="{{g.prevOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{g.prevOp}}">←</button>
-<button type="button" aria-label="{{g.nextLbl}}" onClick="{{g.next}}" disabled="{{g.nextOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{g.nextOp}}">→</button>
+<span class="cb" style="font-size: 13.5px; color: #4A5668; margin-right: 4px">{{g.pos}}</span>
+<button type="button" class="cb" aria-label="{{g.prevLbl}}" onClick="{{g.prev}}" disabled="{{g.prevOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{g.prevOp}}">←</button>
+<button type="button" class="cb" aria-label="{{g.nextLbl}}" onClick="{{g.next}}" disabled="{{g.nextOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{g.nextOp}}">→</button>
 </div>
 </div>
-<div style="overflow: hidden">
+<div class="car" style="overflow: hidden">
 <ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; transform: translateX({{g.x}}); transition: transform .45s cubic-bezier(.2,.7,.2,1)">
 <sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
 <li style="flex: 0 0 280px; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column" class="lift">

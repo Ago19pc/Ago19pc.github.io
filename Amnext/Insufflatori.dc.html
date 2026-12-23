@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Next – Prodotti, Insufflatori</title>
 <script src="./support.js"></script>
 </head>
@@ -27,13 +28,17 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 @supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 .lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
 .lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
+.pg{container:pg/inline-size}
+/* Telefono: valgono solo quando la pagina è larga meno di 760 px */
+@container pg (max-width: 760px){[style*="font-size: 120px"],[style*="font-size: 96px"],[style*="font-size: 84px"],[style*="font-size: 80px"],[style*="font-size: 76px"]{font-size:42px!important;line-height:1.02!important;letter-spacing:-0.03em!important}[style*="font-size: 64px"]{font-size:38px!important;line-height:1.04!important}[style*="font-size: 52px"],[style*="font-size: 48px"],[style*="font-size: 46px"],[style*="font-size: 44px"]{font-size:31px!important;line-height:1.08!important}[style*="font-size: 40px"],[style*="font-size: 38px"]{font-size:27px!important;line-height:1.12!important}[style*="font-size: 34px"],[style*="font-size: 32px"],[style*="font-size: 30px"]{font-size:25px!important}h1,h2,h3{overflow-wrap:break-word}h3{hyphens:auto}[style*="padding: 44px;"]{padding:24px!important}[style*="border-radius: 32px"],[style*="border-radius: 36px"]{border-radius:22px!important}[style*="padding: 64px;"]{padding:26px 22px!important}[style*="min-height: 200px"][style*="gap: 40px"]{min-height:0!important;gap:18px!important;padding:20px!important}[style*="width: 64%"]{width:100%!important;opacity:.32!important}[style*="max-width: 1280px"],[style*="max-width: 1240px"]{padding-left:20px!important;padding-right:20px!important}[style*="max-width: 1280px"][style*="padding: 120px "],[style*="max-width: 1280px"][style*="padding: 100px "],[style*="max-width: 1280px"][style*="padding: 96px "],[style*="max-width: 1280px"][style*="padding: 90px "],[style*="max-width: 1280px"][style*="padding: 84px "],[style*="max-width: 1280px"][style*="padding: 80px "],[style*="max-width: 1280px"][style*="padding: 72px "],[style*="max-width: 1280px"][style*="padding: 60px "]{padding-top:52px!important}[style*="32px 110px"],[style*="32px 170px"]{padding-bottom:64px!important}[style*="32px 80px"],[style*="32px 72px"]{padding-bottom:48px!important}.car{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}.car::-webkit-scrollbar{display:none}.car>ul{transform:none!important;gap:12px!important}.car>ul>li{flex:0 0 82%!important;scroll-snap-align:start}.cb{display:none!important}}
+/*tel-Insufflatori*/@container pg (max-width: 760px){.fl-tog{display:inline-flex!important}.fl-body[data-f="closed"]{display:none!important}aside[aria-label="Filtri"]{padding:16px!important;gap:14px!important}.ans{flex-direction:column;gap:3px!important}.ans li{min-width:0}article{gap:12px!important}.cmp-bar{display:flex!important}.cmp-hint{display:block!important}.cmp-sc{overflow-x:auto;border-radius:16px}.cmpt{width:max-content;min-width:100%;font-size:14px!important;overflow:visible!important}.cmpt [role="row"]{grid-template-columns:128px!important;grid-auto-flow:column;grid-auto-columns:160px}.cmpt [role="row"]>span{padding:10px 12px!important}.cmpt [role="row"]>span:first-child{position:sticky;left:0;z-index:1;background:inherit;box-shadow:1px 0 0 #DDE5EE}.cmpt [role="row"]:first-child{background:#FFFFFF}section[aria-labelledby="cmp"]{padding:20px!important;border-radius:22px!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
 .chip{font:inherit;cursor:pointer;min-height:40px;border-radius:999px;padding:8px 14px;font-size:14px}
 :focus-visible{outline:3px solid #0468A8;outline-offset:2px}
 </style>
 </helmet>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<div class="pg" style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
 <dc-import name="Nav" active="prodotti" hint-size="100%,110px"></dc-import>
 
 <section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
@@ -54,6 +59,8 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
 <aside aria-label="Filtri" style="flex: 1 1 280px; max-width: 100%; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="margin: 0; font-family: Saira, sans-serif; font-size: 20px">Filtri</h2><button type="button" onClick="{{reset}}" style="font: inherit; font-size: 14px; color: #0468A8; background: none; border: 0; cursor: pointer; text-decoration: underline; min-height: 32px">Azzera</button></div>
+<button type="button" class="fl-tog" onClick="{{ftog}}" aria-expanded="{{fexp}}" style="display: none; font: inherit; font-size: 15px; font-weight: 600; color: #061423; background: #F4F7FB; border: 1px solid #C9D2DC; border-radius: 12px; padding: 0 16px; min-height: 48px; align-items: center; justify-content: space-between; cursor: pointer">{{flbl}}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{fchev}}"></path></svg></button>
+<div class="fl-body" data-f="{{fstate}}" style="display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{filters}}" as="f" hint-placeholder-count="5">
 <fieldset style="border: 0; margin: 0; padding: 0">
 <legend style="font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A5668; margin-bottom: 10px">{{f.label}}</legend>
@@ -65,6 +72,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </fieldset>
 </sc-for>
 <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #4A5668; border-top: 1px solid #EEF2F6; padding-top: 14px">I filtri cambiano in base al tipo di prodotto. Valori di esempio: nel sito verranno dalle schede tecniche dei fabbricanti.</p>
+</div>
 </aside>
 
 <section aria-labelledby="ris" style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
@@ -76,7 +84,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <div style="flex: 1 1 260px; min-width: 0">
 <p style="margin: 0; font-size: 12.5px; color: #4A5668"><span style="font-weight: 600; color: #5B6675; background: #EEF2F6; padding: 1px 6px; border-radius: 4px">Esempio</span> · Cod. {{r.code}} · Classe {{r.cls}}</p>
 <h3 style="margin: 4px 0 6px; font-family: Saira, sans-serif; font-size: 17px; font-weight: 600">{{r.name}}</h3>
-<ul aria-label="Risposte ai criteri" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: #2B3A4E">
+<ul class="ans" aria-label="Risposte ai criteri" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; color: #2B3A4E">
 <sc-for list="{{r.ans}}" as="x" hint-placeholder-count="4"><li><span style="color: #4A5668">{{x.t}}:</span> <span style="font-weight: 600; color: {{x.fg}}; font-style: {{x.fs}}">{{x.v}}</span></li></sc-for>
 </ul>
 </div>
@@ -86,6 +94,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </div>
 </article>
 </sc-for>
+<sc-if value="{{hasSel}}"><a href="#cmp" class="cmp-bar" style="display: none; position: sticky; bottom: 12px; z-index: 4; align-items: center; justify-content: space-between; gap: 12px; color: #FFFFFF; background: #061423; border-radius: 14px; padding: 0 18px; min-height: 52px; font-weight: 600; font-size: 15px; box-shadow: 0 12px 30px rgba(6,20,35,0.35); text-decoration: none">{{barLbl}}<span style="color: #8DC7D8">Vedi il confronto ↓</span></a></sc-if>
 </section>
 </div>
 
@@ -96,7 +105,9 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </div>
 <sc-if value="{{noCmp}}"><p style="margin: 0; color: #C3CCD7; font-size: 15px">Premi "Confronta" su almeno 2 prodotti dello stesso tipo per vederli affiancati.</p></sc-if>
 <sc-if value="{{hasCmp}}">
-<div role="table" aria-label="Confronto prodotti" style="background: #FFFFFF; border-radius: 16px; overflow: hidden; color: #0B1F33; font-size: 14.5px">
+<p class="cmp-hint" style="display: none; margin: 0 0 10px; font-size: 13.5px; color: #B9C7D6">Scorri la tabella di lato per vedere tutti i prodotti →</p>
+<div class="cmp-sc" style="border-radius: 16px">
+<div role="table" class="cmpt" aria-label="Confronto prodotti" style="background: #FFFFFF; border-radius: 16px; overflow: hidden; color: #0B1F33; font-size: 14.5px">
 <div role="row" style="display: grid; grid-template-columns: {{cols}}; border-bottom: 1px solid #DDE5EE">
 <span role="columnheader" style="padding: 14px 18px; font-size: 13px; font-weight: 700; color: #4A5668">Caratteristica</span>
 <sc-for list="{{cmpHead}}" as="h" hint-placeholder-count="2"><span role="columnheader" style="padding: 14px 18px; font-family: Saira, sans-serif; font-weight: 700; font-size: 15px">{{h}}</span></sc-for>
@@ -105,6 +116,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <span role="rowheader" style="padding: 11px 18px; color: #4A5668">{{c.label}}</span>
 <sc-for list="{{c.vals}}" as="v" hint-placeholder-count="2"><span role="cell" style="padding: 11px 18px; font-weight: 600">{{v}}</span></sc-for>
 </div></sc-for>
+</div>
 </div>
 </sc-if>
 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 22px">
@@ -229,9 +241,14 @@ class Component extends DCLogic {
         toggle: () => { if (on) this.setState({ cmp: cmp.filter(c => c !== it.code) }); else if (!full) this.setState({ cmp: [...cmp, it.code] }); } };
     });
     const sel = C.items.filter(it => cmp.includes(it.code));
+    const nOn = Object.values(f).reduce((a, x) => a + x.length, 0);
+    const fopen = !!(this.state && this.state.fopen);
     const cmpRows = G.map(g => { const vals = sel.map(it => answer(it, g) ?? NA); return { label: g.t, vals, bg: new Set(vals).size > 1 ? '#FFF6DB' : '#FFFFFF' }; });
     return { catName: C.name, intro: INTRO[cat], guide, tabs, filters, rows, empty: list.length === 0, count: list.length + (list.length === 1 ? ' prodotto' : ' prodotti') + ' di esempio',
-      reset: () => this.setState({ f: {} }), noCmp: sel.length < 2, hasCmp: sel.length >= 2,
+      reset: () => this.setState({ f: {} }), fstate: fopen ? 'open' : 'closed', fexp: String(fopen), ftog: () => this.setState({ fopen: !fopen }),
+      flbl: (fopen ? 'Nascondi i filtri' : 'Mostra i filtri') + (nOn ? ' · ' + nOn + (nOn === 1 ? ' attivo' : ' attivi') : ''), fchev: fopen ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6',
+      hasSel: sel.length > 0, barLbl: sel.length === 1 ? '1 prodotto scelto, aggiungine un altro' : sel.length + ' prodotti nel confronto',
+      noCmp: sel.length < 2, hasCmp: sel.length >= 2,
       cmpTitle: sel.length >= 2 ? '· ' + sel.length + ' prodotti' : '', cmpHead: sel.map(it => it.code), cmpRows, cols: '220px repeat(' + Math.max(sel.length, 1) + ', minmax(0, 1fr))' };
   }
 }
