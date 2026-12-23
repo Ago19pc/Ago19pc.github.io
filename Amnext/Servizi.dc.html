@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Next – Servizi</title>
 <script src="./support.js"></script>
 </head>
@@ -28,15 +27,11 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 @supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 .lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
 .lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
-.pg{container:pg/inline-size}
-/* Telefono: valgono solo quando la pagina è larga meno di 760 px */
-@container pg (max-width: 760px){[style*="font-size: 120px"],[style*="font-size: 96px"],[style*="font-size: 84px"],[style*="font-size: 80px"],[style*="font-size: 76px"]{font-size:42px!important;line-height:1.02!important;letter-spacing:-0.03em!important}[style*="font-size: 64px"]{font-size:38px!important;line-height:1.04!important}[style*="font-size: 52px"],[style*="font-size: 48px"],[style*="font-size: 46px"],[style*="font-size: 44px"]{font-size:31px!important;line-height:1.08!important}[style*="font-size: 40px"],[style*="font-size: 38px"]{font-size:27px!important;line-height:1.12!important}[style*="font-size: 34px"],[style*="font-size: 32px"],[style*="font-size: 30px"]{font-size:25px!important}h1,h2,h3{overflow-wrap:break-word}h3{hyphens:auto}[style*="padding: 44px;"]{padding:24px!important}[style*="border-radius: 32px"],[style*="border-radius: 36px"]{border-radius:22px!important}[style*="padding: 64px;"]{padding:26px 22px!important}[style*="min-height: 200px"][style*="gap: 40px"]{min-height:0!important;gap:18px!important;padding:20px!important}[style*="width: 64%"]{width:100%!important;opacity:.32!important}[style*="max-width: 1280px"],[style*="max-width: 1240px"]{padding-left:20px!important;padding-right:20px!important}[style*="max-width: 1280px"][style*="padding: 120px "],[style*="max-width: 1280px"][style*="padding: 100px "],[style*="max-width: 1280px"][style*="padding: 96px "],[style*="max-width: 1280px"][style*="padding: 90px "],[style*="max-width: 1280px"][style*="padding: 84px "],[style*="max-width: 1280px"][style*="padding: 80px "],[style*="max-width: 1280px"][style*="padding: 72px "],[style*="max-width: 1280px"][style*="padding: 60px "]{padding-top:52px!important}[style*="32px 110px"],[style*="32px 170px"]{padding-bottom:64px!important}[style*="32px 80px"],[style*="32px 72px"]{padding-bottom:48px!important}.car{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}.car::-webkit-scrollbar{display:none}.car>ul{transform:none!important;gap:12px!important}.car>ul>li{flex:0 0 82%!important;scroll-snap-align:start}.cb{display:none!important}}
-/*tel-Servizi*/@container pg (max-width: 760px){.svc{grid-template-columns:minmax(0,1fr)!important;gap:16px!important;padding:24px!important}.svc>img{max-width:100%;justify-self:start}.svc>img[style*="595"]{max-width:200px}.svc h2{margin-top:12px!important}.svc>div{font-size:15.5px!important;line-height:1.6!important}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
 </style>
 </helmet>
-<div class="pg" style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
 <dc-import name="Nav" active="servizi" hint-size="100%,110px"></dc-import>
 <section style="position: relative; background: #061423; color: #FFFFFF; overflow: hidden">
 <img src="img/9083c12dec7890b881ff2c8a93f8487b.webp" alt="" aria-hidden="true" style="position: absolute; top: 0; right: 0; width: 64%; height: 100%; object-fit: cover; object-position: center 35%; opacity: 0.6; animation: kb 26s ease-in-out infinite alternate"><div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, #061423 34%, rgba(6,20,35,0.72) 58%, rgba(6,20,35,0.3) 100%), linear-gradient(0deg, rgba(6,20,35,0.85), rgba(6,20,35,0) 45%)"></div><svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" style="position: absolute; left: 0; bottom: 6px; width: 100%; height: 70px; opacity: 0.8"><path d="M0 70 H760 L788 70 L806 28 L826 106 L846 10 L868 92 L886 70 H1120 L1144 70 L1160 46 L1178 86 L1196 70 H1440" fill="none" stroke="#8DC7D8" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="1600" style="animation: ecg 6s ease-in-out infinite"></path></svg>
@@ -52,7 +47,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </section>
 <section style="max-width: 1280px; margin: 0 auto; padding: 90px 32px 40px; display: flex; flex-direction: column; gap: 20px">
 <sc-for list="{{items}}" as="s" hint-placeholder-count="4">
-<article class="sr svc" style="display: grid; grid-template-columns: 260px minmax(0, 1fr) {{s.iw}}; align-items: start; gap: 28px 48px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid {{s.bd}}; border-radius: 32px; padding: 44px; position: relative; overflow: hidden">
+<article class="sr" style="display: grid; grid-template-columns: 260px minmax(0, 1fr) {{s.iw}}; align-items: start; gap: 28px 48px; background: {{s.bg}}; color: {{s.fg}}; border: 1px solid {{s.bd}}; border-radius: 32px; padding: 44px; position: relative; overflow: hidden">
 <div style="min-width: 0">
 <span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 96px; line-height: 0.8; letter-spacing: -0.05em; color: {{s.num}}">{{s.n}}</span>
 <h2 style="margin: 22px 0 0; font-family: Saira, sans-serif; font-weight: 700; letter-spacing: -0.03em; font-size: 44px">{{s.title}}</h2>

@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AM Next – Home</title>
 <script src="./support.js"></script>
 </head>
@@ -32,14 +31,10 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 @supports (animation-timeline: view()){.sr{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 28%}}
 .lift{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}.lift:hover{transform:translateY(-8px);box-shadow:0 28px 60px rgba(4,104,168,.18);border-color:#8DC7D8}
 .lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
-.pg{container:pg/inline-size}
-/* Telefono: valgono solo quando la pagina è larga meno di 760 px */
-@container pg (max-width: 760px){[style*="font-size: 120px"],[style*="font-size: 96px"],[style*="font-size: 84px"],[style*="font-size: 80px"],[style*="font-size: 76px"]{font-size:42px!important;line-height:1.02!important;letter-spacing:-0.03em!important}[style*="font-size: 64px"]{font-size:38px!important;line-height:1.04!important}[style*="font-size: 52px"],[style*="font-size: 48px"],[style*="font-size: 46px"],[style*="font-size: 44px"]{font-size:31px!important;line-height:1.08!important}[style*="font-size: 40px"],[style*="font-size: 38px"]{font-size:27px!important;line-height:1.12!important}[style*="font-size: 34px"],[style*="font-size: 32px"],[style*="font-size: 30px"]{font-size:25px!important}h1,h2,h3{overflow-wrap:break-word}h3{hyphens:auto}[style*="padding: 44px;"]{padding:24px!important}[style*="border-radius: 32px"],[style*="border-radius: 36px"]{border-radius:22px!important}[style*="padding: 64px;"]{padding:26px 22px!important}[style*="min-height: 200px"][style*="gap: 40px"]{min-height:0!important;gap:18px!important;padding:20px!important}[style*="width: 64%"]{width:100%!important;opacity:.32!important}[style*="max-width: 1280px"],[style*="max-width: 1240px"]{padding-left:20px!important;padding-right:20px!important}[style*="max-width: 1280px"][style*="padding: 120px "],[style*="max-width: 1280px"][style*="padding: 100px "],[style*="max-width: 1280px"][style*="padding: 96px "],[style*="max-width: 1280px"][style*="padding: 90px "],[style*="max-width: 1280px"][style*="padding: 84px "],[style*="max-width: 1280px"][style*="padding: 80px "],[style*="max-width: 1280px"][style*="padding: 72px "],[style*="max-width: 1280px"][style*="padding: 60px "]{padding-top:52px!important}[style*="32px 110px"],[style*="32px 170px"]{padding-bottom:64px!important}[style*="32px 80px"],[style*="32px 72px"]{padding-bottom:48px!important}.car{overflow-x:auto!important;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -20px;padding:0 20px;scroll-padding:0 20px}.car::-webkit-scrollbar{display:none}.car>ul{transform:none!important;gap:12px!important}.car>ul>li{flex:0 0 82%!important;scroll-snap-align:start}.cb{display:none!important}}
-/*tel-Main*/@container pg (max-width: 760px){.stats{grid-template-columns:1fr 1fr!important}.stats>div{padding:18px!important;border-right:0!important;border-bottom:1px solid #EDF1F6}.stats>div:nth-child(odd){border-right:1px solid #EDF1F6!important}.stats>div:nth-last-child(-n+2){border-bottom:0}.stats>div>p:first-child{font-size:32px!important}.stats>div>p:last-child{font-size:13px!important}.cats{grid-template-columns:1fr 1fr!important;gap:10px!important}.cats>a{min-height:128px!important;padding:14px!important;border-radius:16px!important}.cats>a>div>span{width:40px!important;height:40px!important;border-radius:12px!important}.cats>a>div>span>img{width:24px;height:24px}.cats>a>span>span:last-child{font-size:15.5px!important;hyphens:auto;overflow-wrap:anywhere}}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 </style>
 </helmet>
-<div class="pg" style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
 <dc-import name="Nav" active="home" hint-size="100%,110px"></dc-import>
 
 <!-- HERO: carosello sale operatorie realizzate -->
@@ -91,7 +86,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 
 <!-- NUMERI -->
 <section style="max-width: 1280px; margin: -56px auto 0; padding: 0 32px; position: relative">
-<div class="rv stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 24px; box-shadow: 0 24px 60px rgba(6,20,35,0.10); animation-delay: .5s">
+<div class="rv" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 24px; box-shadow: 0 24px 60px rgba(6,20,35,0.10); animation-delay: .5s">
 <div style="padding: 28px 30px; border-right: 1px solid #EDF1F6"><p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: #0468A8">37+</p><p style="margin: 8px 0 0; font-size: 14.5px; color: #4A5668">anni di attività, dal 1989</p></div>
 <div style="padding: 28px 30px; border-right: 1px solid #EDF1F6"><p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: #0468A8">15</p><p style="margin: 8px 0 0; font-size: 14.5px; color: #4A5668">linee di prodotti specialistici</p></div>
 <div style="padding: 28px 30px; border-right: 1px solid #EDF1F6"><p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 48px; line-height: 1; color: #0468A8">2</p><p style="margin: 8px 0 0; font-size: 14.5px; color: #4A5668">regioni servite: Puglia e Basilicata</p></div>
@@ -118,7 +113,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <div><p style="margin: 0 0 12px; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #0468A8">Linee di prodotti</p><h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 44px; letter-spacing: -0.03em">15 aree specialistiche</h2></div>
 <p style="margin: 0; font-size: 16px; color: #4A5668; max-width: 420px">Ogni linea raccoglie schede tecniche complete, video e documentazione dei produttori.</p>
 </div>
-<div class="cats" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px">
 <sc-for list="{{cats}}" as="c" hint-placeholder-count="15">
 <a href="{{c.href}}" class="lift" style="position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 178px; padding: 22px; border-radius: 20px; background: {{c.bg}}; border: 1px solid {{c.bd}}; color: {{c.fg}}; text-decoration: none; overflow: hidden">
 <div style="display: flex; justify-content: space-between; align-items: flex-start"><span style="display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: {{c.ibg}}"><img src="{{c.icon}}" alt="" width="30" height="30" style="display: block"></span><svg class="arw" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></div>
