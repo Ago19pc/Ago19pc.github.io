@@ -29,6 +29,9 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 .lift:hover .arw{transform:translate(4px,-4px)}.arw{transition:transform .35s}
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08) translateX(-1.5%)}}
+.chip{font:inherit;cursor:pointer;min-height:40px;border-radius:999px;padding:8px 14px;font-size:14px}
+:focus-visible{outline:3px solid #0468A8;outline-offset:2px}
+.glink{transition:background .25s,color .25s}.glink:hover{background:#0468A8!important;color:#FFFFFF!important}.glink .garw{transition:transform .25s}.glink:hover .garw{transform:translateX(3px)}
 </style>
 </helmet>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B1F33; background: #F4F7FB; overflow: hidden">
@@ -39,87 +42,85 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <div aria-hidden="true" style="position: absolute; width: 620px; height: 620px; right: -140px; top: -300px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.55), rgba(4,104,168,0) 65%); animation: glow 9s ease-in-out infinite"></div>
 <svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position: absolute; right: 18%; top: 30%; animation: drift 12s ease-in-out infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(141,199,216,0.35)"></path></svg>
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; right: 34%; bottom: 22%; animation: drift 9s ease-in-out 1s infinite"><path d="M9 2h6v7h7v6h-7v7H9v-7H2V9h7z" fill="rgba(235,191,56,0.6)"></path></svg>
-<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 48px 32px 72px">
-<nav aria-label="Percorso" class="rv" style="font-size: 14px; color: #B9C7D6; display: flex; gap: 10px"><a href="Main.dc.html" style="color: #8DC7D8">Home</a><span aria-hidden="true">/</span><a href="Main.dc.html" style="color: #8DC7D8">Prodotti</a><span aria-hidden="true">/</span><span aria-current="page">Laparoscopia</span></nav>
-<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: end; justify-content: space-between; margin-top: 22px">
-<div style="max-width: 760px">
-<p class="rv" style="margin: 0 0 10px; font-family: Saira, sans-serif; font-weight: 700; font-size: 15px; color: #8DC7D8; animation-delay: .05s">Linea 09 / 15</p>
-<h1 class="rv" style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 84px; line-height: 0.95; letter-spacing: -0.04em; animation-delay: .1s">Laparoscopia</h1>
-<p class="rv" style="margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: #B9C7D6; animation-delay: .2s">Sistemi modulari video laparoscopici multidisciplinari con tecnologia Full HD, 3D e 4K, strumentario, soluzioni per la chirurgia bariatrica e modelli per il training.</p>
-</div>
-<div class="rv" style="display: flex; gap: 10px; animation-delay: .3s">
-<a href="#info" style="color: #061423; background: #8DC7D8; font-weight: 600; font-size: 15px; padding: 14px 20px; border-radius: 14px; text-decoration: none">Richiedi informazioni / preventivo</a>
-</div>
-</div>
-<div class="rv" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; animation-delay: .35s">
-<sc-for list="{{subs}}" as="s" hint-placeholder-count="4">
-<a href="#lista" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 10px 16px; font-size: 14.5px; text-decoration: none; backdrop-filter: blur(10px)"><span style="font-family: Saira, sans-serif; font-weight: 700; color: #8DC7D8">{{s.n}}</span>{{s.name}}</a>
-</sc-for>
-</div>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 44px 32px 56px">
+<nav aria-label="Percorso" style="font-size: 14px; color: #B9C7D6; display: flex; gap: 10px"><a href="Main.dc.html" style="color: #8DC7D8">Home</a><span aria-hidden="true">/</span><a href="Main.dc.html" style="color: #8DC7D8">Prodotti</a><span aria-hidden="true">/</span><span aria-current="page">Laparoscopia</span></nav>
+<p style="margin: 22px 0 10px; font-family: Saira, sans-serif; font-weight: 700; font-size: 15px; color: #8DC7D8">Linea 09 / 15 · Laparoscopia</p>
+<h1 class="rv" style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 84px; line-height: 0.95; letter-spacing: -0.04em">Laparoscopia</h1>
+<p style="margin: 16px 0 0; max-width: 760px; font-size: 17px; line-height: 1.6; color: #B9C7D6">Sistemi modulari video laparoscopici multidisciplinari con tecnologia Full HD, 3D e 4K, strumentario, soluzioni per la chirurgia bariatrica e modelli per il training. Per ogni tipo di prodotto trovi i modelli e la guida all'acquisto.</p>
 </div>
 </section>
 
-<div style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 40px; display: flex; flex-wrap: wrap; gap: 36px; align-items: flex-start">
-<nav aria-label="Linee di prodotti" class="sr" style="flex: 1 1 240px; max-width: 100%; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 22px; padding: 14px">
-<p style="margin: 6px 10px 10px; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #5B6675">Prodotti</p>
-<sc-for list="{{cats}}" as="c" hint-placeholder-count="15">
-<a href="{{c.href}}" style="display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; font-size: 14.5px; font-weight: {{c.w}}; color: {{c.fg}}; background: {{c.bg}}; text-decoration: none"><span style="font-family: Saira, sans-serif; font-weight: 700; font-size: 12px; width: 20px; color: {{c.num}}">{{c.n}}</span>{{c.name}}</a>
-</sc-for>
-</nav>
-
-<main id="lista" style="flex: 999 1 680px; min-width: 0; display: flex; flex-direction: column; gap: 48px">
-<sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
-<section class="sr">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; border-bottom: 1px solid #DDE5EE; padding-bottom: 14px">
-<h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 28px; letter-spacing: -0.02em"><span style="color: #0468A8">{{g.n}}</span> {{g.name}}</h2>
-<span style="font-size: 14px; color: #5B6675">{{g.count}}</span>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
-<sc-for list="{{g.items}}" as="p" hint-placeholder-count="3">
-<article class="lift" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 20px; overflow: hidden; color: #0B1F33">
-<div style="aspect-ratio: 16 / 10; position: relative; overflow: hidden; background: #EEF3F8">
-<div style="display: flex; height: 100%; transform: translateX({{p.tx}}); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
-<sc-for list="{{p.imgs}}" as="im" hint-placeholder-count="2"><img src="{{im}}" alt="{{p.name}}" style="flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; display: block"></sc-for>
-</div>
-<a href="Prodotto.dc.html" style="position: absolute; top: 12px; left: 12px; font-size: 11.5px; font-weight: 700; color: #04558A; background: #FFFFFF; border-radius: 999px; padding: 5px 11px; text-decoration: none; box-shadow: 0 4px 14px rgba(6,20,35,0.12)">Scheda completa</a>
-<sc-if value="{{p.multi}}">
-<button type="button" onClick="{{p.prev}}" aria-label="Immagine precedente" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.92); box-shadow: 0 4px 14px rgba(6,20,35,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #061423"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
-<button type="button" onClick="{{p.next}}" aria-label="Immagine successiva" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 999px; border: 0; background: rgba(255,255,255,0.92); box-shadow: 0 4px 14px rgba(6,20,35,0.18); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #061423"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
-<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; gap: 6px"><sc-for list="{{p.dots}}" as="d" hint-placeholder-count="2"><span style="height: 6px; width: {{d.w}}; border-radius: 6px; background: {{d.bg}}; transition: width .3s"></span></sc-for></div>
-<span style="position: absolute; right: 10px; bottom: 8px; font-size: 11.5px; font-weight: 700; color: #FFFFFF; background: rgba(6,20,35,0.6); border-radius: 999px; padding: 3px 8px">{{p.pos}}</span>
+<main style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 72px">
+<section aria-label="Cerca un prodotto" style="background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 20px; padding: 20px 22px; margin-bottom: 36px">
+<label for="q" style="display: block; font-family: Saira, sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 10px">Sai già cosa cerchi? Cerca per nome o codice</label>
+<input id="q" type="search" value="{{q}}" onInput="{{onQ}}" placeholder="Es. INS-50, ottica 30°, colonna 4K" autocomplete="off" style="width: 100%; box-sizing: border-box; font: inherit; font-size: 16px; min-height: 48px; padding: 10px 14px; border: 1px solid #9AA8B8; border-radius: 12px; color: #0B1F33; background: #FFFFFF">
+<sc-if value="{{hasQ}}">
+<p style="margin: 12px 0 8px; font-size: 14px; color: #4A5668">{{qCount}}</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{hits}}" as="h" hint-placeholder-count="2"><li style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid #E3EAF1; border-radius: 10px; padding: 10px 12px"><span style="font-size: 14.5px"><strong style="font-weight: 600">{{h.name}}</strong> <span style="color: #4A5668">· {{h.code}} · {{h.type}}</span> <span style="font-size: 12px; font-weight: 600; color: #5B6675; background: #EEF2F6; padding: 1px 6px; border-radius: 4px">Esempio</span></span><sc-if value="{{h.ready}}"><a href="Insufflatori.dc.html" style="font-size: 14px; font-weight: 600; text-decoration: underline">Vai al prodotto</a></sc-if><sc-if value="{{h.wip}}"><span style="font-size: 13.5px; color: #6B7684">Pagina in preparazione</span></sc-if></li></sc-for>
+</ul>
 </sc-if>
+</section>
+<section aria-labelledby="tipi-t" style="margin-bottom: 52px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 18px">
+<h2 id="tipi-t" style="margin: 0; font-family: Saira, sans-serif; font-size: 30px; letter-spacing: -0.02em">Tipi di prodotto</h2>
+<div style="display: flex; gap: 8px; align-items: center"><span style="font-size: 14px; color: #4A5668; margin-right: 6px">{{tPos}}</span>
+<button type="button" aria-label="Tipi precedenti" onClick="{{tPrev}}" disabled="{{tPrevOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{tPrevOp}}">←</button>
+<button type="button" aria-label="Tipi successivi" onClick="{{tNext}}" disabled="{{tNextOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #FFFFFF; background: #0468A8; border: 1px solid #0468A8; opacity: {{tNextOp}}">→</button></div>
 </div>
-<a href="Prodotto.dc.html" style="padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1 1 auto; color: #0B1F33; text-decoration: none">
-<span style="font-size: 12.5px; color: #5B6675">[Produttore] · {{p.code}}</span>
-<span style="font-family: Saira, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.2">{{p.name}}</span>
-<span style="margin-top: auto; padding-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #0468A8; font-weight: 600">Specifiche · Video · Assistente AI<svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span>
-</a>
-</article>
+<div style="overflow: hidden; border-radius: 20px">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; transform: translateX({{tX}}); transition: transform .5s cubic-bezier(.2,.7,.2,1)">
+<sc-for list="{{types}}" as="c" hint-placeholder-count="6">
+<li style="flex: 0 0 340px; background: #061423; color: #FFFFFF; border-radius: 20px; overflow: hidden; position: relative; min-height: 250px; display: flex; flex-direction: column; justify-content: flex-end">
+<img src="{{c.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(6,20,35,.05) 10%, rgba(6,20,35,.7) 45%, rgba(6,20,35,.95) 78%)"></div>
+<div style="position: relative; padding: 20px; display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0; align-self: flex-start; font-size: 12.5px; color: #FFFFFF; font-weight: 600; background: rgba(6,20,35,.82); border: 1px solid rgba(141,199,216,.45); border-radius: 999px; padding: 3px 10px">{{c.count}}</p>
+<h3 style="margin: 0; font-family: Saira, sans-serif; font-size: 23px; font-weight: 600">{{c.name}}</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #D5DEE8">{{c.text}}</p>
+<a href="{{c.anchor}}" style="margin-top: 8px; align-self: flex-start; font-size: 14.5px; font-weight: 600; color: #061423; background: #8DC7D8; border-radius: 10px; padding: 9px 14px">Vedi i prodotti <span aria-hidden="true">↓</span></a>
+</div>
+</li>
 </sc-for>
+</ul>
+</div>
+</section>
+
+<sc-for list="{{sections}}" as="g" hint-placeholder-count="6">
+<section id="{{g.id}}" aria-labelledby="{{g.id}}-t" style="margin-bottom: 44px; scroll-margin-top: 80px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 18px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #DDE5EE">
+<div style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px">
+<h2 id="{{g.id}}-t" style="margin: 0; font-family: Saira, sans-serif; font-size: 26px; letter-spacing: -0.01em"><span style="color: #0468A8">{{g.n}}</span> {{g.name}}</h2>
+<sc-if value="{{g.ready}}"><a href="{{g.guide}}" class="glink" style="display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #0468A8; background: #FFFFFF; border: 2px solid #0468A8; border-radius: 999px; padding: 8px 14px 8px 12px; min-height: 40px; box-sizing: border-box"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h7"/></svg><span style="text-decoration: underline; text-underline-offset: 3px">Guida all'acquisto: come si sceglie</span><svg class="garw" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></sc-if>
+<sc-if value="{{g.wip}}"><span style="font-size: 14px; color: #6B7684">Guida all'acquisto in preparazione</span></sc-if>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<sc-if value="{{g.ready}}"><a href="{{g.all}}" style="font-size: 14.5px; font-weight: 600; text-decoration: underline; margin-right: 8px">Vedi tutti, con filtri e confronto <span aria-hidden="true">→</span></a></sc-if>
+<span style="font-size: 13.5px; color: #4A5668; margin-right: 4px">{{g.pos}}</span>
+<button type="button" aria-label="{{g.prevLbl}}" onClick="{{g.prev}}" disabled="{{g.prevOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{g.prevOp}}">←</button>
+<button type="button" aria-label="{{g.nextLbl}}" onClick="{{g.next}}" disabled="{{g.nextOff}}" style="font: inherit; width: 44px; height: 44px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; color: #0B1F33; background: #FFFFFF; border: 1px solid #C9D2DC; opacity: {{g.nextOp}}">→</button>
+</div>
+</div>
+<div style="overflow: hidden">
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; gap: 20px; transform: translateX({{g.x}}); transition: transform .45s cubic-bezier(.2,.7,.2,1)">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="4">
+<li style="flex: 0 0 280px; background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column" class="lift">
+<sc-if value="{{it.hasImg}}"><img src="{{it.img}}" alt="" style="width: 100%; height: 170px; object-fit: cover; display: block"></sc-if><sc-if value="{{it.noImg}}"><div style="height: 170px; background: repeating-linear-gradient(135deg, #EEF2F6 0 12px, #E6ECF2 12px 24px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #5B6675"><svg aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><circle cx="9" cy="11" r="2"></circle><path d="M21 16l-5-5-8 8"></path></svg><span style="font-size: 12.5px; font-weight: 600">Foto del prodotto in arrivo</span></div></sc-if>
+<div style="padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+<p style="margin: 0; font-size: 12.5px; color: #4A5668"><span style="font-weight: 600; color: #5B6675; background: #EEF2F6; padding: 1px 6px; border-radius: 4px">Esempio</span> · Cod. {{it.code}}</p>
+<h3 style="margin: 0; font-family: Saira, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.25">{{it.name}}</h3>
+<p style="margin: 0; font-size: 13.5px; color: #2B3A4E">{{it.spec}}</p>
+<a href="Prodotto.dc.html" style="margin-top: auto; padding-top: 8px; font-size: 14.5px; font-weight: 600; text-decoration: underline">Scheda prodotto <span aria-hidden="true">→</span></a>
+</div>
+</li>
+</sc-for>
+</ul>
 </div>
 </section>
 </sc-for>
-</main>
-</div>
 
 <!-- VIDEO -->
-<section style="max-width: 1280px; margin: 0 auto; padding: 40px 32px">
-<div class="sr" style="background: #061423; color: #FFFFFF; border-radius: 32px; padding: 44px; position: relative; overflow: hidden">
-<div aria-hidden="true" style="position: absolute; width: 500px; height: 500px; right: -120px; bottom: -280px; border-radius: 999px; background: radial-gradient(circle, rgba(4,104,168,0.6), rgba(4,104,168,0) 65%); animation: glow 10s ease-in-out infinite"></div>
-<h2 style="position: relative; margin: 0 0 24px; font-family: Saira, sans-serif; font-weight: 700; font-size: 34px; letter-spacing: -0.02em">Video</h2>
-<div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px">
-<sc-for list="{{videos}}" as="v" hint-placeholder-count="3">
-<figure style="margin: 0; display: flex; flex-direction: column; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; overflow: hidden">
-<video src="{{v.src}}" poster="{{v.poster}}" controls muted loop playsinline preload="metadata" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #0B2A44"></video>
-<figcaption style="padding: 14px 16px 16px"><span style="display: block; font-family: Saira, sans-serif; font-weight: 700; font-size: 17px">{{v.title}}</span><span style="display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: #B9C7D6">{{v.text}}</span></figcaption>
-</figure>
-</sc-for>
-</div>
-</div>
-</section>
-
-<!-- RICHIESTA INFORMAZIONI -->
-<section id="info" class="sr" style="max-width: 1280px; margin: 0 auto; padding: 40px 32px 100px">
+<section id="info" style="margin-top: 12px; scroll-margin-top: 80px">
 <div style="background: #FFFFFF; border: 1px solid #DDE5EE; border-radius: 32px; padding: 44px; display: flex; flex-wrap: wrap; gap: 40px">
 <div style="flex: 1 1 320px">
 <h2 style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 38px; line-height: 1.05; letter-spacing: -0.02em">Richiedi informazioni / preventivo</h2>
@@ -134,44 +135,54 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 </form>
 </div>
 </section>
-
+</main>
 <dc-import name="Footer" hint-size="100%,640px"></dc-import>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4810}}'>
 class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', t: 0, off: {} }; }
   renderVals() {
-    const names = ['Anestesia','Chirurgia cardiovascolare','Chirurgia toracica','Content management','Diagnostica per immagini','Ginecologia','Igiene','Imaging','Laparoscopia','Otorinolaringoiatria','Proctologia','Sale operatorie','Sistemi di retrazione','Urologia','Usato'];
-    const cats = names.map((name, i) => {
-      const on = name === 'Laparoscopia';
-      return { name, n: String(i + 1).padStart(2, '0'), href: name === 'Usato' ? 'Usato.dc.html' : 'Catalogo.dc.html',
-        fg: on ? '#FFFFFF' : '#0B1F33', bg: on ? '#061423' : 'transparent', num: on ? '#8DC7D8' : '#0468A8', w: on ? 600 : 400 };
+    const B = 'img/', I = { col: B+'7c6c59be131c54a53321fc4d93e43176.webp', ve: B+'1fae90ef7bfe7a29b9c32b00f6628005.webp', lap36: B+'0723cf24a77f850d3c6deff9e741df2e.webp', lap44: B+'bf2058c6490b93839f58eca15f79491a.webp', lap4: B+'16a194a12fa81ce10033c4ffd100b07d.webp', ul178: B+'c5b4402bf2324553d97d4816c8cf7f0a.webp', modt4: B+'4ef22e14c6caca3c8ac8cc948ea3baeb.webp' };
+    const R = { 'FRB-5C': B+'d94571fe20db5c5134a21df6ebb52e94.webp', 'INS-30': B+'726214887b8144dba23087899b8444f9.webp', 'INS-40': B+'61182ba3745ea0cc411b62d7b5ef15ff.webp', 'INS-45P': B+'ed61e1d6e2028435a92a2a7273877e13.webp', 'INS-50U': B+'505938f43a976287ab6e5156b2b1ad74.webp', 'INS-55B': B+'9fdd53ba129e26c128ef64aa767b96e9.webp', 'OPT-0500': B+'3b74ec0056346fb94564d90b952f6bd1.webp', 'OPT-0530': B+'cf7d5d09732e363dd129e05905edef3a.webp', 'OPT-1045': B+'f448bdeb9c3c78ddb176a501ad70ade0.webp', 'PNZ-5F': B+'1cad99def5ed0b7e0335f587d6d4dd01.webp', 'TRC-05R': B+'96429b03a173476d157d9a573fd01e9a.webp', 'VC-4KF': B+'c035483ad726457f5e273859169c8129.webp', 'VC-4KR': B+'bd8026f62100330a87b6d1d8f053252b.webp', 'VC-FHD': B+'65cb2585a219d57a351b1a5ee0577281.webp', 'VS-3D': B+'395cf2bc5105ad9a36db718b8fce3532.webp' };
+    const T = [
+      { k: 'ins', name: 'Insufflatori', img: I.col, text: 'Gonfiano l\u2019addome con CO2 e ne mantengono la pressione.', guide: 'GuidaInsufflatori.dc.html', all: 'Insufflatori.dc.html',
+        items: [['INS-50HF','Insufflatore ad alto flusso','50 L/min · 1–30 mmHg',I.col],['INS-40','Insufflatore con evacuazione fumi','40 L/min · evacuazione fumi'],['INS-30','Insufflatore compatto','30 L/min · 1–25 mmHg'],['INS-55B','Insufflatore per chirurgia bariatrica','55 L/min · 1–30 mmHg'],['INS-45P','Insufflatore con modalità pediatrica','45 L/min · modalità pediatrica'],['INS-50U','Insufflatore con umidificazione','50 L/min · gas umidificato']] },
+      { k: 'video', name: 'Sistemi video e colonne', img: I.ve, text: 'Telecamera, processore, luce e monitor per vedere il campo operatorio.',
+        items: [['VC-4K','Colonna video 4K con registrazione','4K · registrazione integrata',I.ve],['VS-3D','Sistema di visione 3D','3D · monitor 32"'],['VC-FHD','Videocamera Full HD compatta','Full HD · monitor 27"'],['VC-4KR','Piattaforma 4K con registratore','4K · uscita IP'],['VC-4KF','Colonna 4K con fluorescenza','4K · imaging a fluorescenza']] },
+      { k: 'ott', name: 'Ottiche', img: I.lap36, text: 'Lenti rigide inserite nel trocar: diametro e angolo decidono cosa si vede.',
+        items: [['OPT-1030','Ottica rigida 10 mm, 30°','10 mm · 30° · autoclavabile',I.lap36],['OPT-1000','Ottica rigida 10 mm, 0°','10 mm · 0° · autoclavabile',I.lap44],['OPT-0530','Ottica rigida 5 mm, 30°','5 mm · 30° · autoclavabile'],['OPT-1045','Ottica rigida 10 mm, 45°','10 mm · 45°'],['OPT-0500','Ottica rigida 5 mm, 0°','5 mm · 0° · autoclavabile']] },
+      { k: 'trc', name: 'Trocar e accessi', img: I.lap4, text: 'Le porte d\u2019ingresso per ottiche e strumenti nella parete addominale.',
+        items: [['TRC-512','Trocar ottico 5–12 mm','5–12 mm · punta ottica',I.lap4],['TRC-05R','Trocar riutilizzabile 5 mm','5 mm · riutilizzabile']] },
+      { k: 'str', name: 'Strumentario', img: I.ul178, text: 'Pinze, forbici e strumenti bipolari per operare in laparoscopia.',
+        items: [['BP-5A','Pinza bipolare articolata 5 mm','5 mm · articolata',I.ul178],['FRB-5C','Forbice curva 5 mm','5 mm · monopolare'],['PNZ-5F','Pinza da presa fenestrata 5 mm','5 mm · atraumatica']] },
+      { k: 'trn', name: 'Modelli per training', img: I.modt4, text: 'Simulatori per allenare la manualità fuori dalla sala operatoria.',
+        items: [['TRN-T4','Simulatore per training laparoscopico','Box trainer · 4 porte',I.modt4]] }
+    ];
+    const st = this.state || {}, off = st.off || {};
+    const VIS = 4, TV = 3, CW = 360, PW = 300;
+    const tMax = Math.max(0, T.length - TV), t = Math.min(st.t || 0, tMax);
+    const types = T.map(x => ({ name: x.name, img: x.img, text: x.text, anchor: '#sez-' + x.k, count: x.items.length + (x.items.length === 1 ? ' prodotto' : ' prodotti') + ' di esempio' }));
+    const sections = T.map((x, i) => {
+      const n = x.items.length, max = Math.max(0, n - VIS), o = Math.min(off[x.k] || 0, max), r = !!x.guide;
+      const go = d => () => this.setState({ off: Object.assign({}, off, { [x.k]: Math.max(0, Math.min(max, o + d)) }) });
+      return { id: 'sez-' + x.k, n: String(i + 1).padStart(2, '0'), name: x.name, ready: r, wip: !r, guide: x.guide || '', all: x.all || '',
+        items: x.items.map(([code, name, spec, img0]) => { const img = R[code] || img0; return { code, name, spec, img: img || '', hasImg: !!img, noImg: !img }; }), x: (-o * PW) + 'px',
+        pos: n > VIS ? (o + 1) + '–' + Math.min(o + VIS, n) + ' di ' + n : n + (n === 1 ? ' prodotto' : ' prodotti'),
+        prev: go(-1), next: go(1), prevOff: o <= 0, nextOff: o >= max, prevOp: o <= 0 ? '0.35' : '1', nextOp: o >= max ? '0.35' : '1',
+        prevLbl: 'Prodotti precedenti: ' + x.name, nextLbl: 'Prodotti successivi: ' + x.name };
     });
-    const subNames = ['Sistemi video Full HD, 3D, 4K', 'Strumentario laparoscopico', 'Chirurgia bariatrica', 'Modelli per training'];
-    const subs = subNames.map((name, i) => ({ name, n: 'A' + (i + 1) }));
-    const I = { colonna: 'img/7c6c59be131c54a53321fc4d93e43176.webp', lap36: 'img/0723cf24a77f850d3c6deff9e741df2e.webp', lap44: 'img/bf2058c6490b93839f58eca15f79491a.webp', ul178: 'img/c5b4402bf2324553d97d4816c8cf7f0a.webp', lap4: 'img/16a194a12fa81ce10033c4ffd100b07d.webp', modt4: 'img/4ef22e14c6caca3c8ac8cc948ea3baeb.webp', ve: 'img/1fae90ef7bfe7a29b9c32b00f6628005.webp' };
-    const ix = (this.state && this.state.ix) || {};
-    const prod = (name, code, imgs) => {
-      const n = imgs.length, i = ((ix[code] || 0) % n + n) % n;
-      const go = d => () => this.setState({ ix: Object.assign({}, ix, { [code]: i + d }) });
-      return { name, code, imgs, multi: n > 1, tx: (-i * 100) + '%', pos: (i + 1) + ' / ' + n,
-        dots: imgs.map((_, k) => ({ w: k === i ? '18px' : '6px', bg: k === i ? '#FFFFFF' : 'rgba(255,255,255,0.55)' })),
-        prev: go(-1), next: go(1) };
-    };
-    const groups = [
-      { n: 'A1', name: 'Sistemi modulari video laparoscopici', count: '3 prodotti', items: [
-        prod('Colonna video 4K con registrazione', 'VC-4K', [I.colonna, I.ve, I.lap44]), prod('Sistema di visione 3D', 'VS-3D', [I.ve, I.colonna]), prod('Insufflatore ad alto flusso INS-50', 'INS-50HF', [I.colonna, I.lap44]) ] },
-      { n: 'A2', name: 'Strumentario laparoscopico', count: '3 prodotti', items: [
-        prod('Ottica rigida 10 mm, 30°', 'OPT-1030', [I.lap36, I.lap44, I.ul178]), prod('Pinza bipolare articolata 5 mm', 'BP-5A', [I.ul178, I.lap36]), prod('Trocar ottico 5–12 mm', 'TRC-512', [I.lap4, I.lap44]) ] },
-      { n: 'A4', name: 'Modelli per training', count: '1 prodotto', items: [
-        prod('Simulatore per training laparoscopico', 'TRN-T4', [I.modt4, I.lap36]) ] }
-    ];
-    const videos = [
-      { title: 'YUSHU', text: 'Demo sull’utilizzo delle guaine cover Yushu Healthcare.', src: 'img/ce805e1c944a5e3e648e2a9e6c6d480b.mp4', poster: 'img/e36da4a8dce079dba1bf6f84801b6ae6.jpg' },
-      { title: 'CARESS FLOW', text: 'Sistema brevettato per 6 patologie ginecologiche. (estratto)', src: 'img/4bb34e4ad33becb4a47bb35d102646e8.mp4', poster: 'img/fd3e4eba5306091c39a0670d6a0b7c87.jpg' },
-      { title: 'Electro Lube', text: 'Soluzione antiescara per l’elettrochirurgia.', src: 'img/5d75819fd261bf5f08adc7f16cf38b4c.mp4', poster: 'img/77571dfd8865fe326e3df5a36eda1617.jpg' }
-    ];
-    return { cats, subs, groups, videos };
+    const P = T.flatMap(x => x.items.map(([c, n]) => [c, n, x.name, x.k]));
+    const q = st.q || '';
+    const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const words = norm(q).split(' ').filter(Boolean);
+    const hits = words.length ? P.filter(([c, n, ty]) => { const h = norm(c + ' ' + c.replace(/-/g, '') + ' ' + n + ' ' + ty); return words.every(w => h.includes(w)); })
+      .map(([code, name, type, k]) => ({ code, name, type, ready: k === 'ins', wip: k !== 'ins' })) : [];
+    return { types, sections, tX: (-t * CW) + 'px', tPos: (t + 1) + '–' + Math.min(t + TV, T.length) + ' di ' + T.length,
+      tPrev: () => this.setState({ t: Math.max(0, t - 1) }), tNext: () => this.setState({ t: Math.min(tMax, t + 1) }),
+      tPrevOff: t <= 0, tNextOff: t >= tMax, tPrevOp: t <= 0 ? '0.35' : '1', tNextOp: t >= tMax ? '0.35' : '1',
+      q, onQ: e => this.setState({ q: e.target.value }), hasQ: words.length > 0, hits,
+      qCount: hits.length ? hits.length + (hits.length === 1 ? ' risultato' : ' risultati') : 'Nessun risultato. Prova con un altro nome o codice.' };
   }
 }
 </script>

@@ -152,7 +152,7 @@ input::placeholder,textarea::placeholder{color:#7C8A9A}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px">
 <sc-for list="{{videos}}" as="v" hint-placeholder-count="3">
 <a href="#" class="lift" style="display: block; border-radius: 22px; overflow: hidden; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: #FFFFFF; text-decoration: none">
-<div style="aspect-ratio: 16 / 9; background: linear-gradient(135deg, #0B2A44, #0468A8); display: flex; align-items: center; justify-content: center"><span style="width: 64px; height: 64px; border-radius: 999px; background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(255,255,255,0.15)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0468A8" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></div>
+<div style="aspect-ratio: 16 / 9; position: relative; background: linear-gradient(135deg, #0B2A44, #0468A8); display: flex; align-items: center; justify-content: center"><img src="{{v.poster}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><span aria-hidden="true" style="position: absolute; inset: 0; background: rgba(6,20,35,0.28)"></span><span style="position: relative; width: 64px; height: 64px; border-radius: 999px; background: rgba(255,255,255,0.95); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 0 10px rgba(255,255,255,0.15)"><svg width="24" height="24" viewBox="0 0 24 24" fill="#0468A8" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span></div>
 <div style="padding: 18px 20px 22px"><p style="margin: 0; font-family: Saira, sans-serif; font-weight: 700; font-size: 20px">{{v.title}}</p><p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #B9C7D6">{{v.text}}</p></div>
 </a>
 </sc-for>
@@ -209,9 +209,9 @@ class Component extends DCLogic {
       { n: '4', title: 'Formazione', icon: ico('Formazione', '#8DC7D8'), tag: 'Trasferiamo le giuste competenze', text: 'Formazione post-vendita con team aggiornati direttamente dai produttori.' }
     ];
     const videos = [
-      { title: 'YUSHU', text: 'Demo del Prof. Paolo Castelnuovo sull’utilizzo delle guaine cover Yushu Healthcare.' },
-      { title: 'CARESS FLOW', text: 'Sistema brevettato per il trattamento di 6 patologie ginecologiche.' },
-      { title: 'Electro Lube', text: 'Soluzione antiescara per la strumentazione elettrochirurgica della sala operatoria.' }
+      { title: 'YUSHU', poster: 'img/e36da4a8dce079dba1bf6f84801b6ae6.jpg', text: 'Demo del Prof. Paolo Castelnuovo sull’utilizzo delle guaine cover Yushu Healthcare.' },
+      { title: 'CARESS FLOW', poster: 'img/fd3e4eba5306091c39a0670d6a0b7c87.jpg', text: 'Sistema brevettato per il trattamento di 6 patologie ginecologiche.' },
+      { title: 'Electro Lube', poster: 'img/77571dfd8865fe326e3df5a36eda1617.jpg', text: 'Soluzione antiescara per la strumentazione elettrochirurgica della sala operatoria.' }
     ];
     const news = [
       { img: 'img/a299575d76f8f41e7fc5e9810e5cf593.webp', d: '07', m: 'apr', title: 'IEA · 24° Congresso Nazionale', where: '28–30 maggio 2025 · Roma, Campus Bio-Medico' },
